@@ -871,9 +871,20 @@ def get_lecture_efficiency_analytics():
     summary="Calculate dynamic exam pacing and daily target cards",
     description="Computes target cards/day up to January 2027 exams taking into account free days, joker days, and revision buffers.",
 )
-def get_exam_pacing_endpoint(target_date: Optional[date] = None) -> ExamPacingResponse:
+def get_exam_pacing_endpoint(
+    target_date: Optional[date] = None,
+    rep_budget: Optional[int] = Query(None, description="Triage daily repetition budget (default 350; >=9000 = unlimited)"),
+    focus_mode: str = Query("smart", description="Triage focus mode ('smart' or 'all')"),
+    r_threshold: float = Query(0.80, description="FSRS retrievability cutoff"),
+) -> ExamPacingResponse:
     """Retrieve daily pacing metrics, remaining learning days, and daily target volume."""
-    res = calculate_exam_pacing(target_date=target_date, user_id="student")
+    res = calculate_exam_pacing(
+        target_date=target_date,
+        user_id="student",
+        rep_budget=rep_budget,
+        focus_mode=focus_mode,
+        r_threshold=r_threshold,
+    )
     return ExamPacingResponse(**res)
 
 
@@ -1279,6 +1290,9 @@ def get_daily_rhythm_endpoint(
     include_lecture: bool = Query(True, description="Whether to include lecture/podcast blocks"),
     removed_blocks: Optional[str] = Query(None, description="Comma-separated block IDs to omit"),
     custom_order: Optional[str] = Query(None, description="Comma-separated block IDs in custom user order"),
+    rep_budget: Optional[int] = Query(None, description="Triage daily repetition budget (default 350; >=9000 = unlimited)"),
+    focus_mode: str = Query("smart", description="Triage focus mode ('smart' or 'all')"),
+    r_threshold: float = Query(0.80, description="FSRS retrievability cutoff"),
 ):
     """Returns the dynamic scientific study schedule for the student."""
     t_date = None
@@ -1294,8 +1308,9 @@ def get_daily_rhythm_endpoint(
     cal_events = [CalendarEvent(**e) for e in events_raw] if events_raw else []
 
     from app.services.anki_desktop_sync import read_live_anki_desktop_state
+    from app.services.anki_backlog_triage import get_triage_rep_quota
+    from app.services.semester_config import DEFAULT_DAILY_REP_BUDGET
     today = date.today()
-    today_iso = today.isoformat()
     t_date_iso = t_date.isoformat()
 
     if t_date > today:
@@ -1305,13 +1320,13 @@ def get_daily_rhythm_endpoint(
             fc = get_workload_forecast()
             days_map = {d.get("date"): d.get("total_due", 0) for d in fc.get("days", []) if isinstance(d, dict)}
             if t_date_iso in days_map:
-                due_today = int(days_map[t_date_iso])
+                raw_due_today = int(days_map[t_date_iso])
             elif t_date.weekday() == 6:  # Sunday rest day
-                due_today = 0
+                raw_due_today = 0
             else:
-                due_today = int(round(fc.get("average_daily_due", 80.3)))
+                raw_due_today = int(round(fc.get("average_daily_due", 80.3)))
         except Exception:
-            due_today = 0
+            raw_due_today = 0
         reps_reviewed = 0
         anki_first_rev = None
         anki_last_rev = None
@@ -1328,16 +1343,33 @@ def get_daily_rhythm_endpoint(
                 due_val = days_map.get(t_date_iso, 0)
             except Exception:
                 due_val = 0
-        due_today = int(due_val) if due_val is not None else 0
+        raw_due_today = int(due_val) if due_val is not None else 0
         reps_reviewed = int(anki_st.get("repetition_cards_count", 0))
         anki_first_rev = anki_st.get("first_review_time")
         anki_last_rev = anki_st.get("last_review_time")
+
+    # Align daily repetitions with Triage 3.0 budget (default 350, plus A1 Vortag overflow if any)
+    quota = get_triage_rep_quota(
+        raw_due=raw_due_today,
+        reps_done=reps_reviewed,
+        rep_budget=rep_budget,
+        focus_mode=focus_mode,
+        r_threshold=r_threshold,
+        use_live_triage=(t_date == today),
+    )
+    due_today = quota["rep_open"]
+    effective_budget_cap = quota["rep_budget_applied"]
+    if t_date == today and quota.get("from_triage"):
+        baseline_cap = quota["rep_target"]
+    else:
+        baseline_cap = effective_budget_cap
 
     # Freeze and preserve planned daily baseline so reviews done during the day never shrink block duration or shift Feierabend
     planned_due = repository.get_or_set_daily_baseline_due(
         target_date=t_date.isoformat(),
         current_due=due_today,
         reviewed_reps=reps_reviewed,
+        max_cap=baseline_cap,
     )
     
     from app.services.curriculum_roadmap_service import get_daily_curriculum_assignment
@@ -1353,7 +1385,7 @@ def get_daily_rhythm_endpoint(
     rem_list = [b.strip() for b in removed_blocks.split(",") if b.strip()] if isinstance(removed_blocks, str) and removed_blocks else None
     order_list = [b.strip() for b in custom_order.split(",") if b.strip()] if isinstance(custom_order, str) and custom_order else None
 
-    return generate_daily_science_rhythm(
+    rhythm = generate_daily_science_rhythm(
         target_date=t_date,
         events=cal_events,
         cards_due_today=planned_due,
@@ -1369,6 +1401,11 @@ def get_daily_rhythm_endpoint(
         anki_last_review_time=anki_last_rev,
         is_manual_start=is_manual_start,
     )
+    if isinstance(rhythm, dict):
+        rhythm["raw_due_today"] = raw_due_today
+        rhythm["triage_rep_target"] = quota["rep_target"]
+        rhythm["rep_budget_applied"] = effective_budget_cap if effective_budget_cap is not None else 9999
+    return rhythm
 
 
 @router.post(

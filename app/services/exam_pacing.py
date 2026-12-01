@@ -15,7 +15,7 @@ from app.db.repository import (
     save_exam,
     save_pacing_config,
 )
-from app.services.semester_config import SEMESTER_START_DATE
+from app.services.semester_config import SEMESTER_START_DATE, DEFAULT_DAILY_REP_BUDGET
 
 
 
@@ -24,7 +24,13 @@ WEEKDAY_NAMES_DE = [
 ]
 
 
-def calculate_exam_pacing(target_date: Optional[date] = None, user_id: str = "student") -> Dict[str, Any]:
+def calculate_exam_pacing(
+    target_date: Optional[date] = None,
+    user_id: str = "student",
+    rep_budget: Optional[int] = None,
+    focus_mode: str = "smart",
+    r_threshold: float = 0.80,
+) -> Dict[str, Any]:
     """
     Calculate dynamic study pacing up to the first exam deadline.
     Considers configured rest days (e.g. Sundays), spontaneous joker dates,
@@ -279,24 +285,47 @@ def calculate_exam_pacing(target_date: Optional[date] = None, user_id: str = "st
         retention_quality = min(1.0, max(0.5, retention))
         exam_readiness_score = round(overall_progress_percentage * retention_quality, 1)
 
-    # 6. Real Anki Due Reviews & Weakness Metrics
-    due_reviews = 0
+    # 6. Real Anki Due Reviews & Weakness Metrics (aligned with Triage 3.0 daily budget, default 350)
+    raw_due_reviews = 0
+    reps_done_today = 0
     weakness_summary = None
     try:
         from app.services.anki_desktop_sync import get_cached_desktop_sync_state
         cached_sync = get_cached_desktop_sync_state(target_date_str=curr_date_str)
         if cached_sync and cached_sync.get("due_today_count") is not None:
-            due_reviews = int(cached_sync.get("due_today_count", 0))
+            raw_due_reviews = int(cached_sync.get("due_today_count", 0))
+            reps_done_today = int(cached_sync.get("repetition_cards_count", 0) or 0)
     except Exception:
         pass
 
-    if due_reviews == 0:
+    if raw_due_reviews == 0:
         try:
             from app.services.anki_weakness_service import get_anki_due_and_weaknesses
             anki_info = get_anki_due_and_weaknesses()
-            due_reviews = anki_info.get("due_reviews_count", 0)
+            raw_due_reviews = anki_info.get("due_reviews_count", 0)
         except Exception:
-            due_reviews = 0
+            raw_due_reviews = 0
+
+    try:
+        from app.services.anki_backlog_triage import get_triage_rep_quota
+        rep_quota = get_triage_rep_quota(
+            raw_due=raw_due_reviews,
+            reps_done=reps_done_today,
+            rep_budget=rep_budget,
+            focus_mode=focus_mode,
+            r_threshold=r_threshold,
+            use_live_triage=(curr_date == date.today()),
+        )
+        due_reviews = rep_quota["rep_open"]
+        triage_rep_target = rep_quota["rep_target"]
+        rep_budget_applied = rep_quota["rep_budget_applied"]
+    except Exception:
+        eff_b = None if (rep_budget is not None and rep_budget >= 9000) else (
+            max(10, int(rep_budget)) if rep_budget is not None else DEFAULT_DAILY_REP_BUDGET
+        )
+        triage_rep_target = min(eff_b, raw_due_reviews + reps_done_today) if eff_b is not None else (raw_due_reviews + reps_done_today)
+        due_reviews = min(raw_due_reviews, max(0, triage_rep_target - reps_done_today))
+        rep_budget_applied = eff_b
 
     try:
         from app.services.anki_weakness_service import get_anki_due_and_weaknesses
@@ -308,7 +337,7 @@ def calculate_exam_pacing(target_date: Optional[date] = None, user_id: str = "st
     except Exception:
         pass
 
-    total_daily_cards_needed = daily_target_cards + due_reviews
+    total_daily_cards_needed = daily_target_cards + triage_rep_target
 
     # Dynamic Tailored Advice reflecting actual backlog or surplus
     if is_rest_day:
@@ -347,6 +376,9 @@ def calculate_exam_pacing(target_date: Optional[date] = None, user_id: str = "st
         "remaining_curriculum_cards": remaining_curriculum_cards,
         "daily_target_cards": daily_target_cards,
         "due_reviews_today": due_reviews,
+        "raw_due_reviews_today": raw_due_reviews,
+        "triage_rep_target": triage_rep_target,
+        "rep_budget_applied": rep_budget_applied,
         "total_daily_cards_needed": total_daily_cards_needed,
         "weakness_summary": weakness_summary,
         "cards_completed_today": cards_completed_today,

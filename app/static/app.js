@@ -254,6 +254,7 @@ function goToToday() {
   loadAnkiWeaknesses();
   loadCurriculumToday();
   loadAnkiDesktopStatus();
+  if (typeof loadBacklogTriage === 'function') loadBacklogTriage(typeof currentTriageBudget !== 'undefined' ? currentTriageBudget : 350);
   loadScienceRhythm(todayIso);
 }
 
@@ -304,6 +305,7 @@ function init() {
   loadStatsComparison();
   loadAnkiWeaknesses();
   loadAnkiDesktopStatus();
+  if (typeof loadBacklogTriage === 'function') loadBacklogTriage(typeof currentTriageBudget !== 'undefined' ? currentTriageBudget : 350);
   loadOlatStatus();
   loadEfficiencyAnalytics();
   loadAnkiWebStatus();
@@ -368,6 +370,7 @@ function init() {
       const now = new Date();
       const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       if (typeof loadAnkiDesktopStatus === 'function') loadAnkiDesktopStatus();
+      if (typeof loadBacklogTriage === 'function') loadBacklogTriage(typeof currentTriageBudget !== 'undefined' ? currentTriageBudget : 350);
       if (state.targetDate === todayIso && typeof loadScienceRhythm === 'function') {
         loadScienceRhythm(todayIso);
       }
@@ -1371,14 +1374,17 @@ async function runAnkiConnectSync() {
       const oldCount = _ankiDueCount;
       _ankiDueCount = data.due_count;
 
-      // Badges aktualisieren
+      // Badges aktualisieren (Triage-ausgerichtet, Standard 350)
       updateAnkiDueBadges(_ankiDueCount);
 
-      // Plan-Verschiebung prüfen
-      checkAndShiftPlan(_ankiDueCount);
+      // Plan-Verschiebung prüfen auf Basis des offenen Triage-Tagesziels
+      const repMetrics = typeof getEffectiveRepetitionMetrics === 'function'
+        ? getEffectiveRepetitionMetrics(_ankiDueCount)
+        : { repOpen: _ankiDueCount };
+      checkAndShiftPlan(repMetrics.repOpen);
 
       if (oldCount !== null && oldCount !== _ankiDueCount) {
-        console.log(`[AnkiSync] Due: ${oldCount} → ${_ankiDueCount}`);
+        console.log(`[AnkiSync] Due: ${oldCount} → ${_ankiDueCount} (Triage offen: ${repMetrics.repOpen})`);
       }
     }
   } catch (err) {
@@ -1386,28 +1392,43 @@ async function runAnkiConnectSync() {
   }
 }
 
-/** Aktualisiert alle Due-Badges in der App */
-function updateAnkiDueBadges(dueCount) {
+/** Aktualisiert alle Due-Badges in der App (synchronisiert mit Triage 3.0 Tagesziel) */
+function updateAnkiDueBadges(rawDueOverride) {
+  const m = typeof getEffectiveRepetitionMetrics === 'function'
+    ? getEffectiveRepetitionMetrics(rawDueOverride)
+    : { rawDue: Number(rawDueOverride || 0), repOpen: Number(rawDueOverride || 0), repTarget: Number(rawDueOverride || 0), isTriageCapped: false };
+  const displayCount = m.repOpen;
+  const rawTotal = m.rawDue;
+
   const els = ['navBadgeDue', 'sideBadgeDue', 'pacingDueReviewsDisplay', 'pacingDueReviewsVal'];
   els.forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
     if (id === 'navBadgeDue') {
-      el.textContent = dueCount;
-      el.style.display = dueCount > 0 ? '' : 'none';
+      el.textContent = displayCount;
+      el.style.display = displayCount > 0 ? '' : 'none';
+      el.title = m.isTriageCapped ? `Triage-Ziel heute: ${displayCount} offen (${rawTotal} gesamt in Anki)` : `${displayCount} fällig`;
     } else if (id === 'sideBadgeDue') {
-      el.textContent = `${dueCount} fällig`;
+      el.textContent = `${displayCount} fällig`;
+      el.title = m.isTriageCapped ? `Triage-Ziel heute: ${displayCount} offen (${rawTotal} gesamt in Anki)` : `${displayCount} fällig`;
     } else {
-      el.textContent = dueCount;
+      el.textContent = displayCount;
     }
   });
   const headerSync = document.getElementById('headerSyncText');
-  if (headerSync) headerSync.textContent = `Anki: ${dueCount} fällig`;
+  if (headerSync) {
+    headerSync.textContent = `Anki: ${displayCount} fällig`;
+    headerSync.title = m.isTriageCapped
+      ? `Heutiges Triage-Ziel: ${displayCount} offen (${rawTotal} gesamt im Anki-Backlog)`
+      : `Anki: ${displayCount} fällig`;
+  }
 
   const weaknessPill = document.getElementById('weaknessDuePill');
   if (weaknessPill) {
     const lrn = state.learningCardsCount || 0;
-    weaknessPill.textContent = `${dueCount} fällig (${lrn} Lernphase, ${dueCount} Review)`;
+    weaknessPill.textContent = m.isTriageCapped
+      ? `${displayCount} heute (Triage-Ziel • ${rawTotal} gesamt in Anki)`
+      : `${displayCount} fällig (${lrn} Lernphase, ${displayCount} Review)`;
   }
 }
 
@@ -1696,7 +1717,10 @@ let currentPacingData = null;
 
 async function loadExamPacing() {
   try {
-    const res = await fetch(`${API_BASE}/exam/pacing?target_date=${state.targetDate}`);
+    const cap = (typeof currentTriageBudget !== 'undefined' && currentTriageBudget) ? currentTriageBudget : 350;
+    const mode = (typeof currentTriageFocusMode !== 'undefined' && currentTriageFocusMode) ? currentTriageFocusMode : 'smart';
+    const rVal = (typeof currentTriageRThreshold !== 'undefined' && currentTriageRThreshold) ? currentTriageRThreshold : 0.80;
+    const res = await fetch(`${API_BASE}/exam/pacing?target_date=${state.targetDate}&rep_budget=${cap}&focus_mode=${encodeURIComponent(mode)}&r_threshold=${rVal}`);
     if (!res.ok) return;
     const data = await res.json();
     currentPacingData = data;
@@ -1704,6 +1728,87 @@ async function loadExamPacing() {
   } catch (err) {
     console.debug('Error loading exam pacing:', err);
   }
+}
+
+function getEffectiveRepetitionMetrics(rawDueOverride) {
+  const desktop = state.ankiDesktopData;
+  const pacing = currentPacingData;
+  const now = new Date();
+  const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const isViewingToday = !state.targetDate || state.targetDate === todayIso;
+
+  const triageData = (typeof latestTriageData !== 'undefined') ? latestTriageData : null;
+
+  const rawDue = rawDueOverride != null
+    ? Math.max(0, Number(rawDueOverride) || 0)
+    : (desktop && desktop.due_today_count != null
+        ? Math.max(0, Number(desktop.due_today_count) || 0)
+        : (pacing && pacing.raw_due_reviews_today != null
+            ? Math.max(0, Number(pacing.raw_due_reviews_today) || 0)
+            : (isViewingToday && triageData && triageData.total_due_today != null
+                ? Math.max(0, Number(triageData.total_due_today) || 0)
+                : (pacing && pacing.due_reviews_today != null
+                    ? Math.max(0, Number(pacing.due_reviews_today) || 0)
+                    : 0))));
+
+  const desktopRepsDone = desktop && desktop.repetition_cards_count != null
+    ? Math.max(0, Number(desktop.repetition_cards_count) || 0)
+    : 0;
+
+  const activeBudget = (typeof currentTriageBudget !== 'undefined' && currentTriageBudget)
+    ? parseInt(currentTriageBudget, 10)
+    : 350;
+  const budgetCap = (activeBudget > 0 && activeBudget < 9000) ? activeBudget : null;
+
+  const triageMatchesBudget = Boolean(
+    isViewingToday
+    && triageData
+    && triageData.effective_today_target != null
+    && (
+      (budgetCap === null && Number(triageData.max_capacity || 0) >= 9000)
+      || (budgetCap !== null && Number(triageData.max_capacity || 0) === budgetCap)
+    )
+  );
+
+  if (triageMatchesBudget) {
+    const triageAlready = Math.max(0, Number(triageData.already_repeated_today) || 0);
+    const repsDone = Math.max(desktopRepsDone, triageAlready);
+    const a1Overflow = Math.max(0, Number(triageData.a1_overflow_cards) || 0);
+    const rawWorkload = repsDone + rawDue;
+    let repTarget = Math.max(0, Number(triageData.effective_today_target) || 0);
+    if (a1Overflow === 0 && rawWorkload > 0) {
+      repTarget = Math.min(repTarget, rawWorkload);
+    }
+    const remBudget = Math.max(0, Number(triageData.remaining_budget_today) || 0);
+    const accumulated = Math.max(0, Number(triageData.budget_accumulated_cards) || 0);
+    const triageOpen = (remBudget > 0 || a1Overflow > 0) ? accumulated : 0;
+    const extraDoneSinceTriage = Math.max(0, desktopRepsDone - triageAlready);
+    const repOpen = rawDue === 0 ? 0 : Math.min(rawDue, Math.max(0, triageOpen - extraDoneSinceTriage));
+    return {
+      rawDue,
+      repsDone,
+      repTarget,
+      repOpen,
+      a1Overflow,
+      budgetCap,
+      isTriageCapped: rawDue > repOpen,
+      fromTriage: true,
+    };
+  }
+
+  const rawWorkload = desktopRepsDone + rawDue;
+  const repTarget = budgetCap !== null ? Math.min(budgetCap, rawWorkload) : rawWorkload;
+  const repOpen = rawDue === 0 ? 0 : Math.min(rawDue, Math.max(0, repTarget - desktopRepsDone));
+  return {
+    rawDue,
+    repsDone: desktopRepsDone,
+    repTarget,
+    repOpen,
+    a1Overflow: 0,
+    budgetCap,
+    isTriageCapped: rawDue > repOpen,
+    fromTriage: false,
+  };
 }
 
 function updateMissionKpiStrip() {
@@ -1720,16 +1825,22 @@ function updateMissionKpiStrip() {
   const newTargetEl = document.getElementById('pacingNewTargetVal');
   if (newTargetEl) newTargetEl.textContent = baseNew;
 
-  // Live Counts from Anki Desktop
+  // Live Counts from Anki Desktop + Triage 3.0 Daily Repetition Budget (default 350)
   const newDone = desktop ? (desktop.new_cards_count != null ? desktop.new_cards_count : (desktop.today_reviewed_count || 0)) : (pacing ? (pacing.cards_completed_today || 0) : 0);
-  const repsDone = desktop ? (desktop.repetition_cards_count || 0) : 0;
-  const repsDue = desktop ? (desktop.due_today_count != null ? desktop.due_today_count : 0) : (pacing ? (pacing.due_reviews_today || 0) : 0);
+  const repMetrics = getEffectiveRepetitionMetrics();
+  const repsDone = repMetrics.repsDone;
+  const repsDue = repMetrics.repOpen;
+  const repTarget = repMetrics.repTarget;
+  const rawRepsDue = repMetrics.rawDue;
+  const a1Overflow = repMetrics.a1Overflow;
+  const isTriageCapped = repMetrics.isTriageCapped;
+
   const totalReviews = desktop ? (desktop.total_reviews_count || (newDone + repsDone)) : (newDone + repsDone);
   const mins = desktop ? (desktop.effective_study_minutes || desktop.today_session_time_minutes || desktop.today_time_minutes || 0) : 0;
   const cardTimerMins = desktop ? (desktop.today_time_minutes || 0) : 0;
   const sessionMins = desktop ? (desktop.today_session_time_minutes || 0) : 0;
 
-  const totalTarget = baseNew + repsDone + repsDue;
+  const totalTarget = baseNew + repTarget;
   const totalDone = newDone + repsDone;
 
   // 2. Box 2: Heute erledigt
@@ -1748,13 +1859,15 @@ function updateMissionKpiStrip() {
   if (targetMini) targetMini.textContent = totalTarget;
 
   if (splitReviewsVal) {
-    splitReviewsVal.textContent = repsDone;
+    splitReviewsVal.textContent = `${repsDone} / ${repTarget}`;
   }
   if (splitReviewsSub) {
-    if (repsDue === 0 && repsDone > 0) {
+    if (repsDue === 0 && (repsDone > 0 || repTarget > 0)) {
       splitReviewsSub.innerHTML = `<span style="color: #3fb950; font-weight: 600;">alle erledigt</span>`;
+    } else if (repsDue > 0 && a1Overflow > 0) {
+      splitReviewsSub.textContent = `noch ${repsDue} offen (+${a1Overflow} A1)`;
     } else if (repsDue > 0) {
-      splitReviewsSub.textContent = `${repsDone} erledigt (${repsDue} offen)`;
+      splitReviewsSub.textContent = `noch ${repsDue} offen`;
     } else {
       splitReviewsSub.textContent = `0 fällig`;
     }
@@ -1784,7 +1897,7 @@ function updateMissionKpiStrip() {
       remainingSub.textContent = `Alles erledigt! ${totalDone} Karten gemeistert.`;
       remainingSub.style.color = '#3fb950';
     } else if (repsDue === 0) {
-      remainingSub.textContent = `Noch ${remainingNew} neue Karten offen (alle ${repsDone} Repetitionen erledigt!)`;
+      remainingSub.textContent = `Noch ${remainingNew} neue Karten offen (alle ${repTarget} Repetitionen erledigt!)`;
       remainingSub.style.color = '#58a6ff';
     } else {
       remainingSub.textContent = `Noch ${remainingNew} neue + ${repsDue} Wiederholungen offen`;
@@ -1831,7 +1944,7 @@ function updateMissionKpiStrip() {
   }
 
 
-  // 3. Box 3: Fällig in Anki
+  // 3. Box 3: Fällig in Anki (synchronisiert mit Triage 3.0 Tagesziel)
   const dueDisp = document.getElementById('pacingDueReviewsDisplay');
   const dueSub = document.getElementById('pacingDueReviewsSub');
   if (dueDisp) {
@@ -1839,9 +1952,21 @@ function updateMissionKpiStrip() {
   }
   if (dueSub) {
     if (repsDue === 0 && repsDone > 0) {
-      dueSub.innerHTML = `<span style="color: #3fb950; font-weight: 600;">Alle erledigt! (${repsDone} revidiert)</span>`;
+      if (rawRepsDue > 0) {
+        dueSub.innerHTML = `<span style="color: #3fb950; font-weight: 600;">Tagesziel (${repTarget}) erledigt!</span> <span style="color: var(--text-dim);">• ${rawRepsDue} rotieren</span>`;
+      } else {
+        dueSub.innerHTML = `<span style="color: #3fb950; font-weight: 600;">Alle erledigt! (${repsDone} revidiert)</span>`;
+      }
     } else if (repsDue === 0) {
-      dueSub.innerHTML = `<span style="color: #3fb950; font-weight: 600;">Keine Reviews fällig</span>`;
+      if (rawRepsDue > 0) {
+        dueSub.innerHTML = `<span style="color: #3fb950; font-weight: 600;">0 nötig</span> <span style="color: var(--text-dim);">• ${rawRepsDue} stabil</span>`;
+      } else {
+        dueSub.innerHTML = `<span style="color: #3fb950; font-weight: 600;">Keine Reviews fällig</span>`;
+      }
+    } else if (a1Overflow > 0) {
+      dueSub.textContent = `Triage-Ziel ${repTarget} (inkl. +${a1Overflow} A1)`;
+    } else if (isTriageCapped) {
+      dueSub.textContent = `Triage-Ziel ${repTarget} • ${rawRepsDue} gesamt`;
     } else {
       dueSub.textContent = `Repetition • ${repsDue} fällig`;
     }
@@ -1882,7 +2007,13 @@ function renderExamPacing(data) {
     }
   }
 
-  // 3. Update Unified Mission KPI Strip
+  // 3. Progress Bar & Advice (set backend baseline first, then sync with live Triage KPI strip)
+  const adviceEl = document.getElementById('pacingAdviceText');
+  if (adviceEl && data.advice) {
+    adviceEl.textContent = data.advice;
+  }
+
+  // 4. Update Unified Mission KPI Strip
   updateMissionKpiStrip();
 
   const targetSub = document.getElementById('pacingTargetSub');
@@ -1906,12 +2037,6 @@ function renderExamPacing(data) {
   if (readinessVal) readinessVal.textContent = `${data.exam_readiness_score}%`;
   if (bufferDays && data.revision_buffer_days != null) bufferDays.textContent = data.revision_buffer_days;
   if (bufferSub) bufferSub.textContent = `${data.revision_buffer_days} Tage Puffer ab ${data.revision_start_date}`;
-
-  // 4. Progress Bar & Advice
-  const adviceEl = document.getElementById('pacingAdviceText');
-  if (adviceEl && data.advice) {
-    adviceEl.textContent = data.advice;
-  }
 }
 
 // Quick progress actions
@@ -2094,29 +2219,11 @@ async function loadAnkiWeaknesses() {
     const dueCount = hasLiveDesktopDue
       ? Number(state.ankiDesktopData.due_today_count)
       : (data.due_reviews_count || 0);
+    const repMetrics = typeof getEffectiveRepetitionMetrics === 'function'
+      ? getEffectiveRepetitionMetrics(dueCount)
+      : { rawDue: dueCount, repOpen: dueCount, repTarget: dueCount, isTriageCapped: false };
     if (!hasLiveDesktopDue) {
-      const dueEl = document.getElementById('pacingDueReviewsVal');
-      if (dueEl) {
-        dueEl.textContent = dueCount;
-      }
-      const dueDisp = document.getElementById('pacingDueReviewsDisplay');
-      if (dueDisp) {
-        dueDisp.textContent = dueCount;
-      }
-
-      const headerSyncText = document.getElementById('headerSyncText');
-      if (headerSyncText) {
-        headerSyncText.textContent = `Anki Live: ${dueCount} fällig`;
-      }
-      const sideBadgeDue = document.getElementById('sideBadgeDue');
-      if (sideBadgeDue) {
-        sideBadgeDue.textContent = `${dueCount} fällig`;
-      }
-      const navBadgeDue = document.getElementById('navBadgeDue');
-      if (navBadgeDue) {
-        navBadgeDue.textContent = dueCount;
-        navBadgeDue.style.display = dueCount > 0 ? 'inline-flex' : 'none';
-      }
+      updateAnkiDueBadges(dueCount);
     }
 
     // Update KPI strip safely without clobbering live Anki data
@@ -2132,7 +2239,7 @@ async function loadAnkiWeaknesses() {
     state.allAnkiTopics = data.all_topics || [];
 
     if (strip && stripBody) {
-      const hasWeakness = (data.weakness_topics && data.weakness_topics.length > 0) || dueCount > 0;
+      const hasWeakness = (data.weakness_topics && data.weakness_topics.length > 0) || repMetrics.repOpen > 0;
       const btnToggle = document.getElementById('btnToggleWeaknessSummary');
       const footerStats = document.getElementById('deckTreeFooterStats');
       if (footerStats && state.allAnkiTopics.length > 0) {
@@ -2142,7 +2249,9 @@ async function loadAnkiWeaknesses() {
       if (hasWeakness) {
         strip.style.display = 'block';
         if (duePill) {
-          duePill.textContent = `${dueCount} fällig (${data.learning_cards_count || 0} Lernphase, ${data.review_cards_count || 0} Review)`;
+          duePill.textContent = repMetrics.isTriageCapped
+            ? `${repMetrics.repOpen} heute (Triage-Ziel • ${repMetrics.rawDue} gesamt in Anki)`
+            : `${repMetrics.repOpen} fällig (${data.learning_cards_count || 0} Lernphase, ${data.review_cards_count || 0} Review)`;
         }
 
         // Only show acute weaknesses (top 3) in the collapsible preview strip
@@ -4193,6 +4302,8 @@ async function setTriageFocusMode(mode, btnElement) {
   try { localStorage.setItem('sl_triage_focus_mode', currentTriageFocusMode); } catch (e) {}
   syncTriageControlButtons();
   await loadBacklogTriage(currentTriageBudget);
+  if (typeof loadExamPacing === 'function') loadExamPacing();
+  if (typeof loadScienceRhythm === 'function') loadScienceRhythm();
 }
 
 async function setTriageRThreshold(rVal, btnElement) {
@@ -4201,6 +4312,8 @@ async function setTriageRThreshold(rVal, btnElement) {
   try { localStorage.setItem('sl_triage_r_threshold', String(currentTriageRThreshold)); } catch (e) {}
   syncTriageControlButtons();
   await loadBacklogTriage(currentTriageBudget);
+  if (typeof loadExamPacing === 'function') loadExamPacing();
+  if (typeof loadScienceRhythm === 'function') loadScienceRhythm();
 }
 
 async function toggleBacklogTriageModal() {
@@ -4236,10 +4349,14 @@ async function setTriageBudget(capacity, btnElement) {
     const capLabel = effectiveCap >= 9000 ? '9999 (Alle)' : String(effectiveCap);
     ipadTip.innerHTML = `📱 <strong>Tipp iPad (AnkiMobile):</strong> Stapel-Limit im Filterstapel passend auf <strong>${capLabel}</strong> stellen.`;
   }
+  if (typeof updateMissionKpiStrip === 'function') updateMissionKpiStrip();
+  if (typeof updateAnkiDueBadges === 'function') updateAnkiDueBadges();
   await loadBacklogTriage(effectiveCap);
   if (currentForecastData) {
     renderWorkloadForecast(currentForecastData);
   }
+  if (typeof loadExamPacing === 'function') loadExamPacing();
+  if (typeof loadScienceRhythm === 'function') loadScienceRhythm();
 }
 
 async function applyCustomTriageBudget() {
@@ -4451,6 +4568,8 @@ async function loadBacklogTriage(maxCapacity = 350) {
     }
     latestTriageData = data;
     renderDailyProfBriefing(data);
+    if (typeof updateMissionKpiStrip === 'function') updateMissionKpiStrip();
+    if (typeof updateAnkiDueBadges === 'function') updateAnkiDueBadges();
 
     const isSmart = (data.focus_mode || currentTriageFocusMode) === 'smart';
     const rPct = Math.round(((data.r_threshold != null ? data.r_threshold : currentTriageRThreshold)) * 100);
@@ -5379,8 +5498,12 @@ async function loadScienceRhythm(targetDate) {
   const localOrder = JSON.parse(localStorage.getItem(orderKey) || '[]');
   const orderQuery = localOrder.length ? `&custom_order=${encodeURIComponent(localOrder.join(','))}` : '';
 
+  const triageBudgetParam = (typeof currentTriageBudget !== 'undefined' && currentTriageBudget) ? currentTriageBudget : 350;
+  const triageModeParam = (typeof currentTriageFocusMode !== 'undefined' && currentTriageFocusMode) ? currentTriageFocusMode : 'smart';
+  const triageRParam = (typeof currentTriageRThreshold !== 'undefined' && currentTriageRThreshold) ? currentTriageRThreshold : 0.80;
+
   try {
-    const res = await fetch(`/api/v1/schedule/daily-rhythm?target_date=${dateStr}${startQuery}&lunch_duration=${lunchDur}&include_lecture=${incLec}${remQuery}${orderQuery}`);
+    const res = await fetch(`/api/v1/schedule/daily-rhythm?target_date=${dateStr}${startQuery}&lunch_duration=${lunchDur}&include_lecture=${incLec}${remQuery}${orderQuery}&rep_budget=${triageBudgetParam}&focus_mode=${encodeURIComponent(triageModeParam)}&r_threshold=${triageRParam}`);
     if (!res.ok) return;
     const data = await res.json();
 

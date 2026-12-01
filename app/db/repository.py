@@ -637,15 +637,24 @@ def get_or_set_daily_baseline_due(
     current_due: int,
     reviewed_reps: int = 0,
     user_id: str = "student",
+    max_cap: Optional[int] = None,
 ) -> int:
     """
     Guarantees that the daily planned repetition quota for a given date never shrinks
     as the student reviews cards during the day.
+    When `max_cap` is provided (e.g. Triage 3.0 daily budget 350 or A1-adjusted target),
+    clamps both new and previously stored uncapped baselines to `max(max_cap, reviewed_reps)`.
     Persists baselines to disk snapshot for zero data loss across Render deployments.
     """
-    total_candidate = max(int(current_due or 0) + int(reviewed_reps or 0), int(current_due or 0))
+    reviewed_int = max(0, int(reviewed_reps or 0))
+    total_candidate = max(int(current_due or 0) + reviewed_int, int(current_due or 0))
     if total_candidate < 0:
         total_candidate = 0
+
+    effective_cap: Optional[int] = None
+    if max_cap is not None:
+        effective_cap = max(max(0, int(max_cap)), reviewed_int)
+        total_candidate = min(total_candidate, effective_cap)
 
     with get_db_connection() as conn:
         cursor = conn.cursor()
@@ -672,6 +681,8 @@ def get_or_set_daily_baseline_due(
                 final_due = max(disk_baseline, total_candidate)
             else:
                 final_due = total_candidate
+            if effective_cap is not None:
+                final_due = min(final_due, effective_cap)
             cursor.execute("""
                 INSERT INTO rhythm_daily_baselines (user_id, source_date, planned_due_cards, updated_at)
                 VALUES (?, ?, ?, CURRENT_TIMESTAMP);
@@ -685,6 +696,9 @@ def get_or_set_daily_baseline_due(
             final_due = total_candidate if total_candidate > 0 else (disk_baseline if disk_baseline is not None else stored_due)
         else:
             final_due = max(stored_due, total_candidate)
+
+        if effective_cap is not None:
+            final_due = min(final_due, effective_cap)
 
         if final_due != stored_due:
             cursor.execute("""

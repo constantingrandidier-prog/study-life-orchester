@@ -11,6 +11,7 @@ from typing import Any, Dict, List, Optional
 from app.services.anki_desktop_sync import find_local_anki_collection, clean_deck_name
 from app.services.semester_config import (
     SEMESTER_START_TS,
+    DEFAULT_DAILY_REP_BUDGET,
     IGNORED_DOZENTEN,
     is_ignored_dozent,
     is_ignored_topic_entry as _is_ignored_topic_entry,
@@ -2410,5 +2411,88 @@ def get_cached_triage() -> Optional[Dict[str, Any]]:
     if chosen:
         _sanitize_triage_payload(chosen)
     return chosen
+
+
+def get_triage_rep_quota(
+    raw_due: int,
+    reps_done: int = 0,
+    rep_budget: Optional[int] = None,
+    focus_mode: str = "smart",
+    r_threshold: float = 0.80,
+    use_live_triage: bool = True,
+) -> Dict[str, Any]:
+    """
+    Computes the Triage 3.0 aligned daily repetition quota (target + remaining open)
+    used consistently across Exam Pacing, Dashboard KPIs, and Daily Rhythm Block 1.
+
+    - Defaults to `DEFAULT_DAILY_REP_BUDGET` (350) when `rep_budget` is None.
+    - Treats `rep_budget >= 9000` as unlimited (full backlog).
+    - When `use_live_triage=True`, queries Triage 3.0 (fast mtime-cached locally or
+      snapshot-backed in cloud) so A1 Vortag overflow and Smart-mode filtering match 1:1.
+    """
+    raw_due_int = max(0, int(raw_due or 0))
+    reps_done_int = max(0, int(reps_done or 0))
+
+    if rep_budget is None:
+        effective_budget: Optional[int] = DEFAULT_DAILY_REP_BUDGET
+    elif int(rep_budget) >= 9000:
+        effective_budget = None
+    else:
+        effective_budget = max(10, int(rep_budget))
+
+    raw_workload = raw_due_int + reps_done_int
+
+    if use_live_triage and (raw_due_int > 0 or reps_done_int > 0):
+        try:
+            cap_arg = 9999 if effective_budget is None else effective_budget
+            tr = calculate_backlog_triage(
+                max_capacity=cap_arg,
+                focus_mode=focus_mode or "smart",
+                r_threshold=r_threshold if r_threshold is not None else 0.80,
+            )
+            if isinstance(tr, dict) and tr.get("effective_today_target") is not None:
+                has_triage_data = bool(
+                    tr.get("connected")
+                    or tr.get("topics")
+                    or (tr.get("total_due_today") or 0) > 0
+                    or (tr.get("already_repeated_today") or 0) > 0
+                )
+                if has_triage_data:
+                    a1_overflow = max(0, int(tr.get("a1_overflow_cards", 0) or 0))
+                    rep_target = max(0, int(tr.get("effective_today_target", 0) or 0))
+                    if a1_overflow == 0:
+                        rep_target = min(rep_target, raw_workload)
+                    rem_budget = max(0, int(tr.get("remaining_budget_today", 0) or 0))
+                    accumulated = max(0, int(tr.get("budget_accumulated_cards", 0) or 0))
+                    triage_already = max(0, int(tr.get("already_repeated_today", 0) or 0))
+                    triage_open = accumulated if (rem_budget > 0 or a1_overflow > 0) else 0
+                    extra_done = max(0, reps_done_int - triage_already)
+                    rep_open = 0 if raw_due_int == 0 else min(raw_due_int, max(0, triage_open - extra_done))
+                    return {
+                        "raw_due": raw_due_int,
+                        "reps_done": max(reps_done_int, triage_already),
+                        "rep_target": rep_target,
+                        "rep_open": rep_open,
+                        "a1_overflow": a1_overflow,
+                        "rep_budget_applied": effective_budget,
+                        "is_capped": raw_due_int > rep_open,
+                        "from_triage": True,
+                    }
+        except Exception:
+            pass
+
+    rep_target = min(effective_budget, raw_workload) if effective_budget is not None else raw_workload
+    rep_open = 0 if raw_due_int == 0 else min(raw_due_int, max(0, rep_target - reps_done_int))
+    return {
+        "raw_due": raw_due_int,
+        "reps_done": reps_done_int,
+        "rep_target": rep_target,
+        "rep_open": rep_open,
+        "a1_overflow": 0,
+        "rep_budget_applied": effective_budget,
+        "is_capped": raw_due_int > rep_open,
+        "from_triage": False,
+    }
+
 
 

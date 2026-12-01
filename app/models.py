@@ -342,7 +342,10 @@ class ExamPacingResponse(BaseModel):
         description="Daily targets under different weekly rhythms (e.g. 7d, 6d, 5d)"
     )
     advice: str
-    due_reviews_today: Optional[int] = Field(default=0, description="Fällige Wiederholungen aus Anki")
+    due_reviews_today: Optional[int] = Field(default=0, description="Fällige Wiederholungen gemäß Triage-Ziel (Standard 350)")
+    raw_due_reviews_today: Optional[int] = Field(default=None, description="Rohe fällige Wiederholungen gesamt in Anki (ungekappt)")
+    triage_rep_target: Optional[int] = Field(default=None, description="Triage 3.0 Tagesziel für Wiederholungen (inkl. ggf. A1 Vortag)")
+    rep_budget_applied: Optional[int] = Field(default=None, description="Aktives Wiederholungs-Tagesbudget (Standard 350)")
     total_daily_cards_needed: Optional[int] = Field(default=0, description="Gesamt (Neue Karten + Wiederholungen)")
     weakness_summary: Optional[str] = Field(default=None, description="Kurzzusammenfassung der Schwachstellen")
     base_daily_quota: Optional[int] = Field(default=90, description="Didaktische Basisquote ohne Rückstand")

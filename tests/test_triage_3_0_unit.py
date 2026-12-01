@@ -439,10 +439,9 @@ def test_f10_app_js_and_index_html_integrity():
     assert "<!-- Workload Triage 2.1" not in html_text
     assert 'id="pageTriageQueryChunks"' in html_text
 
-    triage_lines = js_text.splitlines()[4124:4990]
-    triage_src = "\n".join(triage_lines)
-    assert triage_src.count("function renderDailyProfBriefing") == 1
-    assert triage_src.count("function copyPageTriageQueryChunk") == 1
+    assert js_text.count("function renderDailyProfBriefing") == 1
+    assert js_text.count("function copyPageTriageQueryChunk") == 1
+    assert js_text.count("function getEffectiveRepetitionMetrics") == 1
 
 
 # ── F11: Deploy Hygiene Semantic Diff ──

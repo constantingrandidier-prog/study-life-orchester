@@ -25,10 +25,10 @@
       "front_snippet": "Was sind die Komponenten der langfristigen Regulation des MAP?",
       "back_snippet": "Vasopressin (ADH) , Aldosteron , Angiotensin (durch Renin Akt.) modulieren die Sympathikuswirkung , Reninsezernierung und Nierenfunktion Also RAA & Vasopresin über Blutvolumen (Angiotensin: Vasokonstriktion & Aldosteron bild. In Niere) (Aldosteron: Weniger Na-",
       "hy_terms_detected": [
-        "renin",
         "angiotensin",
-        "aldosteron",
-        "raas"
+        "raas",
+        "renin",
+        "aldosteron"
       ]
     },
     {
@@ -52,10 +52,10 @@
       "front_snippet": "Allosterische Regulation von Glykolyse und Gluconeogenese Was ist die Funktion von PFK-2/FBP-2?",
       "back_snippet": "Synthese/Abbau von Fructose-2,6-Biphosphat und somit Regulation der Glykolyse/GNG Reguliert über: - Phosphofructokinase-1 (PFK-1) - Fructose-1,6-bisphosphatase-1 (FBPase-1)",
       "hy_terms_detected": [
-        "glykolyse",
+        "pfk-2",
         "pfk-1",
         "phosphat",
-        "pfk-2"
+        "glykolyse"
       ]
     },
     {
@@ -79,10 +79,10 @@
       "front_snippet": "Regulation von Glykolyse und Gluconeogenese Was sind wichtige Funktionen und Auswirkungen der Fructose-2,6-Biphosphat?",
       "back_snippet": "➢ Starker Aktivator der PFK-1 und hemmt die FBPase-1 ➢ Hebt inhibierende Wirkung von ATP auf PFK-1 auf ➢ Hohe F-2,6-BP Konzentration beschleunigt die gesamte Glykolyse da: F-6-P → F-1,6-BP beschleunigt wird und F-1,6-BP ein allosterischer Aktivator der Pyruvat",
       "hy_terms_detected": [
-        "glykolyse",
+        "pfk-2",
         "pfk-1",
         "phosphat",
-        "pfk-2"
+        "glykolyse"
       ]
     },
     {
@@ -92,9 +92,9 @@
       "deck_name": "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel",
       "professor_name": "Prof. Dr. Christian Stockmann",
       "professor_institute": "Anatomisches Institut UZH",
-      "reps": 13,
+      "reps": 14,
       "lapses": 3,
-      "interval_days": 2,
+      "interval_days": 5,
       "card_yield_score": 92.0,
       "is_kprim_trap": true,
       "trap_type": "confusable_pair",
@@ -106,9 +106,9 @@
       "front_snippet": "Transkriptionelle Regulation von Glykolyse in der Leber Was ist die Wirkung von SREBP-1c in der Glykolyse?",
       "back_snippet": "Glykolyse : Glykolyse ↑ durch erhöhte Transkription von Glukokinase , PFK-1, Pyruvatkinase & PFK-2/ FBPase-2 -> Hexokinase ausserhalb der Leber nihct durch SREBP-1c transkribiert",
       "hy_terms_detected": [
-        "glykolyse",
+        "pfk-2",
         "pfk-1",
-        "pfk-2"
+        "glykolyse"
       ]
     },
     {
@@ -132,9 +132,9 @@
       "front_snippet": "Transkriptionelle Regulation von Glykolyse in der Leber Wie ist die Wirkung von ChREBP?",
       "back_snippet": "Transkription der Gene, die PFK-1, PFK-2/FPBase-2 und Pyruvatkinase kodieren ( nicht aber für Glucokinase !)",
       "hy_terms_detected": [
-        "glykolyse",
+        "pfk-2",
         "pfk-1",
-        "pfk-2"
+        "glykolyse"
       ]
     },
     {
@@ -158,9 +158,9 @@
       "front_snippet": "Hypothalamus-HVL-Nebennierenrinden-Achse (glandotrop) Was läuft ab? Feedback Mechanismus?",
       "back_snippet": "Corticoliberin ( CRH ) Hypothalamus Corticotropin ( ACTH ) HVL Cortisol Nebennierenrinde Zona fasciculata & Aldosteron Nebennierenrinde Zona glomerulosa ⇒ Wirkung Feed-Back Mechanismus ➢ Cortisol hemmt im Hypothalamus und in der Adenohypophyse die Freisetzung ",
       "hy_terms_detected": [
-        "acth",
+        "cortisol",
         "aldosteron",
-        "cortisol"
+        "acth"
       ]
     },
     {
@@ -208,8 +208,8 @@
       "front_snippet": "Welches Hormon produzieren die jeweiligen histologischen Zonen der Nebennieren rinde ?",
       "back_snippet": "➢ Zona glomerulosa → Aldosteron ➢ Zona fasciculata → Cortisol (+ Androgen) ➢ Zona reticularis → Androgen",
       "hy_terms_detected": [
-        "aldosteron",
-        "cortisol"
+        "cortisol",
+        "aldosteron"
       ]
     },
     {
@@ -477,10 +477,10 @@
       "front_snippet": "Hypoxie - Niere",
       "back_snippet": "Höhenakklimatisation: Während Höhenaufenthalt wird Produktion von EPO gesteigert: Bei erhöhung von EPO steigt auch Anteil von Hämatokrit und Hämoglobin im Blut → höhere Viskosität → erhöht periphere Widerstand (steigert Herzbelastung und Risiko für Gerinnung &",
       "hy_terms_detected": [
-        "thrombose",
         "hämoglobin",
-        "po2",
         "epo",
+        "thrombose",
+        "po2",
         "hypoxie"
       ]
     },
@@ -505,10 +505,10 @@
       "front_snippet": "Hypoxie - Niere",
       "back_snippet": "Höhenakklimatisation: Während Höhenaufenthalt wird Produktion von EPO gesteigert: Bei erhöhung von EPO steigt auch Anteil von Hämatokrit und Hämoglobin im Blut → höhere Viskosität → erhöht periphere Widerstand (steigert Herzbelastung und Risiko für Gerinnung &",
       "hy_terms_detected": [
-        "thrombose",
         "hämoglobin",
-        "po2",
         "epo",
+        "thrombose",
+        "po2",
         "hypoxie"
       ]
     },
@@ -533,11 +533,11 @@
       "front_snippet": "Metabolische Regulation während Aerober Belastung Glucoseaufnahme in arbeitenden Muskelzellen → von was hängt der Aufnahmemechanismus NICHT ab, und von was hängt er ab?",
       "back_snippet": "NICHT von Insulin ⇒ der Mechanismus ist Insulin unabhängig (Der Insulinspiegel ist tief) Mechanismus nicht bekannt! Möglichkeiten: ➢ Ca 2+ Pathway (via cPKC oder CaMK) aktivieren AMPK ➢ AMP aktiviert AMPK ⟹ AMPK ⇒ f ördert Fusion von GLUT-4 enthaltenden intraz",
       "hy_terms_detected": [
-        "t4",
-        "glykolyse",
-        "adrenalin",
         "insulin",
-        "noradrenalin"
+        "adrenalin",
+        "glykolyse",
+        "noradrenalin",
+        "t4"
       ]
     },
     {
@@ -562,8 +562,8 @@
       "back_snippet": "Steroidhormon --> nuklärer Rezeptor Wirkung auf alle Organe als Stresshormon --> stimmuliert Sympathikus Setzt Energiesubstrate frei: Lipolyse, GNG, hemmt Glukoseaufnahme in Fett-, Leber und Muskelzellen, Hemmung der Glykolyse, Insulinresistenz Proteolyse Thro",
       "hy_terms_detected": [
         "inr",
-        "glykolyse",
         "insulin",
+        "glykolyse",
         "tsh"
       ]
     },
@@ -589,10 +589,10 @@
       "back_snippet": "Formen der Hypoxie: - Hypoxämie: arterieller pO2 erniedrigt (durch tiefere Hb Sättigung Zustand oder tiefen alveolären pO2 oder Hypoventilation) - Chemische Hypoxie: chemische Stoffe verringern die O2-Konzentration in Erythrozyten CO: viel höhere Affinität zur",
       "hy_terms_detected": [
         "hämoglobin",
-        "po2",
         "epo",
-        "hypoxie",
-        "sauerstoffbindung"
+        "sauerstoffbindung",
+        "po2",
+        "hypoxie"
       ]
     },
     {
@@ -617,10 +617,10 @@
       "back_snippet": "Formen der Hypoxie: - Hypoxämie: arterieller pO2 erniedrigt (durch tiefere Hb Sättigung Zustand oder tiefen alveolären pO2 oder Hypoventilation) - Chemische Hypoxie: chemische Stoffe verringern die O2-Konzentration in Erythrozyten CO: viel höhere Affinität zur",
       "hy_terms_detected": [
         "hämoglobin",
-        "po2",
         "epo",
-        "hypoxie",
-        "sauerstoffbindung"
+        "sauerstoffbindung",
+        "po2",
+        "hypoxie"
       ]
     }
   ],
@@ -701,8 +701,8 @@
           "front_snippet": "Besitzen Erythrozyten Mitochondrien?",
           "back_snippet": "Nein! - KEINE Mitochondrien -> Anaerobe Glykolyse (O2 ist ja an Hämoglobin gebunden und würde somit auch nicht zur Verfügung stehen) -> Entstehung von Laktat und ATP.",
           "hy_terms_detected": [
-            "glykolyse",
-            "hämoglobin"
+            "hämoglobin",
+            "glykolyse"
           ]
         },
         {
@@ -727,9 +727,9 @@
           "back_snippet": "Funktion: - Adhäsion , Aggregation & Freisetzung . - Wichtig für Blutgerinnung -> Sehr formvariabel im Blut in inaktivem Zustand, bei Oberflächenkontakt (z.B. Verletzung eines Gefässes) werden sie aktiviert. Durchmesser: - 2.5 μm . Vorkommen: - 150'000-350'000",
           "hy_terms_detected": [
             "calcium",
-            "thrombozyt",
             "blutgerinnung",
-            "fibrinogen"
+            "fibrinogen",
+            "thrombozyt"
           ]
         }
       ]
@@ -911,8 +911,8 @@
           "front_snippet": "Wann kommt es beispielsweise zur Phagozytose einer Zelle, welche MHC-I Moleküle auf ihrer Zellmembran hat?",
           "back_snippet": "Ist die Zelle gesund, werden nur körpereigene Antigene präsentiert -> dies wird vom IS toleriert Wird die Zelle zum Beispiel von einem Virus befallen , merken die cytotoxischen T-Zellen (CD8) , dass die präsentierten Antigene nicht körpereigen sind und die Zel",
           "hy_terms_detected": [
-            "mhc-i",
-            "t-zell"
+            "t-zell",
+            "mhc-i"
           ]
         },
         {
@@ -936,9 +936,9 @@
           "front_snippet": "Was kann mit dem MHC-II/Antigen-Komplex an der Zelloberfläche geschehen bei einer Antigenpräsentation mit MHC-II Molekülen?",
           "back_snippet": "Dort kann nur ein T-Cell Receptor (TCR) mit dem Molekülkomplex interagieren, stabilisiert und ermöglicht durch CD4. Falls das Antigen als körperfremd anerkannt wird, wird die T-Zelle wird aktiviert",
           "hy_terms_detected": [
+            "t-zell",
             "mhc-ii",
-            "mhc-i",
-            "t-zell"
+            "mhc-i"
           ]
         }
       ]
@@ -1017,9 +1017,9 @@
           "front_snippet": "Was muss passieren damit der TCR mit dem MHC-II Komplex interagieren kann? Was passiert nachdem der TCR gebunden hat? (bis&mit affinität erhöht)",
           "back_snippet": "Ein LFA-1 Molekül der T-Zelle interagiert mit geringer Affinität mit einem ICAM-1 der APC Nachdem der TCR dann gebunden hat, erhöht sich durch eine Konformationsänderung die Affiniät der Bindung und der Kontakt zwischen den zwei Zellen verlängert sich wenn Ant",
           "hy_terms_detected": [
+            "t-zell",
             "mhc-ii",
-            "mhc-i",
-            "t-zell"
+            "mhc-i"
           ]
         },
         {
@@ -1183,8 +1183,8 @@
           "front_snippet": "Welche sind die Unterschiede zwischen dem Blutplasma und dem Serum?",
           "back_snippet": "Das Serum ist der Überstand von geronnenem Blut (Nach Gerinnung zentrifugiert) und enthält kein Fribrinogen . Im Serum sind die Thrombozyten aktiviert ! Das Blutplasma ist aus direkt zentrifugiertem Blut und enthält Fibrinogen. —> Serum = Plasma - Gerinnungsfa",
           "hy_terms_detected": [
-            "thrombozyt",
-            "fibrinogen"
+            "fibrinogen",
+            "thrombozyt"
           ]
         },
         {
@@ -1441,9 +1441,9 @@
           "front_snippet": "Was versteht man unter negativer Selektion? Wo findet sie statt?",
           "back_snippet": "Vermeidung von Autoreaktivität und Erzeugung von zentraler Toleranz gegenüber körpereigenem Gewebe (damit sie nur fremdes angreiffen) --> DP-Zellen werden durch dendritische Zellen/ mTEC an der Kortex/Mark-Grenze auf TCRs mit zu hoher Affinität für körpereigen",
           "hy_terms_detected": [
-            "negative selektion",
             "thymus",
-            "t-zell"
+            "t-zell",
+            "negative selektion"
           ]
         },
         {
@@ -1526,8 +1526,8 @@
           "front_snippet": "Was kann man über aktivierte Thrombozyten aussagen?",
           "back_snippet": "Gestaltänderung , klebrig , bilden Propfen , Membranen verschmelzen (irreversibler Prozess) sollte nur am Ort einer Blutung passieren (dürfen nicht in Venen gelangen -> Lunge -> Embolie) (passiert zu schluss der primären hämostase)",
           "hy_terms_detected": [
-            "thrombozyt",
-            "hämostase"
+            "hämostase",
+            "thrombozyt"
           ]
         },
         {
@@ -1630,10 +1630,10 @@
           "front_snippet": "Was geschieht nach der Thrombozytenadhäsion? (Überblick)",
           "back_snippet": "3. Aktivierung : Signaltransduktion führt zu Pseudopodien und Phosphatidylserin-Präsentation an der Membran. 4. GPIIb/IIIa-Aktivierung : Der Rezeptor wechselt in seine hochaffine Form. 5. Verstärkung & Aggregation : Aktiviertes GPIIb/IIIa bindet an vWF (feste ",
           "hy_terms_detected": [
-            "thrombozyt",
+            "fibrinogen",
             "phosphat",
-            "von-willebrand",
-            "fibrinogen"
+            "thrombozyt",
+            "von-willebrand"
           ]
         },
         {
@@ -1657,8 +1657,8 @@
           "front_snippet": "Über welches System wird aus dem nicht-kovalenten Thrombozytenaggregat ein kovalent-verknüpfter Thrombus?",
           "back_snippet": "Über ein doppelt enzymatisches Kaskadensystem Ein extravaskuläres (exogenes) (extrinsisch) System -> aktiviert Thrombin in Sekunden ein intravaskuläres (endogenes) (intrinsisch) System -> läuft erst nach einigen Minuten an",
           "hy_terms_detected": [
-            "thrombozyt",
-            "thrombin"
+            "thrombin",
+            "thrombozyt"
           ]
         },
         {
@@ -2001,11 +2001,11 @@
     "1789378223001": {
       "deck_id": 1789378223001,
       "deck_name": "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu",
-      "total_cards": 54,
+      "total_cards": 48,
       "high_yield_cards_count": 6,
-      "kprim_traps_count": 5,
+      "kprim_traps_count": 4,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 56.0,
+      "avg_card_yield_score": 56.2,
       "sample_kprim_traps": [
         {
           "card_id": 1603644152073,
@@ -2028,8 +2028,8 @@
           "front_snippet": "Was geschieht wenn die Atrien vollständig depolarisiert sind?",
           "back_snippet": "Isoelektrische Strecke (PQ) —> Kein Signal das wirklich ausgedrückt wird (Ladungsunterschiede werden durch den Körper ausgeglichen). Weiterleitung über AV-Knoten ist nicht sichtbar, da dieser zu klein ist. Durch elektrische Isolation der Ventilebene kann nur ü",
           "hy_terms_detected": [
-            "av-knoten",
-            "epo"
+            "epo",
+            "av-knoten"
           ]
         },
         {
@@ -2053,34 +2053,9 @@
           "front_snippet": "Was geschieht in der Depolarisation der Ventrikel und der Repolarisation der Atrien?",
           "back_snippet": "Prominenteste Zacke im EKG! So gross weil Ventrikel von Masse her gross . Weiterverlauf der Depolarisation. Dipolmoment zeigt eher Richtung linke Herzseite , da linke Herzseite von der Masse her grösser (muskulöser) --> grösserer Beitrag Repolarisation in den ",
           "hy_terms_detected": [
-            "repolarisation",
             "epo",
             "depolarisation",
-            "ekg"
-          ]
-        },
-        {
-          "card_id": 1603644153898,
-          "note_id": 1603644153898,
-          "deck_id": 1789378223001,
-          "deck_name": "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu",
-          "professor_name": "Prof. Dr. Philipp Sommer",
-          "professor_institute": "Kardiologie / Anatomisches Institut UZH",
-          "reps": 18,
-          "lapses": 6,
-          "interval_days": 1,
-          "card_yield_score": 68.0,
-          "is_kprim_trap": true,
-          "trap_type": "negation_directional",
-          "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
-          "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
-          "card_type": "kprim_mechanism",
-          "front": "Was ist die ST-Strecke? Was ist besonders zu beachten?",
-          "back": "Ein STEMI* ist ein schwerer Infarkt, der im EKG gut mitverfolgbar ist. Eine Evaluation des Stadiums ist für die Behandlung wichtig --> Stadium 2-3/3 müssen nicht unbedingt vorkommen * vollständiger Verschluss einer Koronararterie. Kein ATP durch unzureichende Durchblutung. -> Na/K-ATPasen funktionieren nicht führt zu D",
-          "front_snippet": "Was ist die ST-Strecke? Was ist besonders zu beachten?",
-          "back_snippet": "Ein STEMI* ist ein schwerer Infarkt, der im EKG gut mitverfolgbar ist. Eine Evaluation des Stadiums ist für die Behandlung wichtig --> Stadium 2-3/3 müssen nicht unbedingt vorkommen * vollständiger Verschluss einer Koronararterie. Kein ATP durch unzureichende ",
-          "hy_terms_detected": [
-            "epo",
+            "repolarisation",
             "ekg"
           ]
         },
@@ -2106,6 +2081,143 @@
           "back_snippet": "Die R-Zacken werden nun von den Ventrikeln selbst gebildet. Würde das Flattern an die Ventrikel weitergeleitet werden, käme es schnell zum Herzstillstand —> AV-Knoten filtriert damit Ventrikel nicht flimmert Keine P-Welle und isoelektrische Linie zackig",
           "hy_terms_detected": [
             "av-knoten"
+          ]
+        },
+        {
+          "card_id": 1603644155369,
+          "note_id": 1603644155369,
+          "deck_id": 1789378223001,
+          "deck_name": "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu",
+          "professor_name": "Prof. Dr. Philipp Sommer",
+          "professor_institute": "Kardiologie / Anatomisches Institut UZH",
+          "reps": 19,
+          "lapses": 3,
+          "interval_days": 12,
+          "card_yield_score": 59.0,
+          "is_kprim_trap": true,
+          "trap_type": "negation_directional",
+          "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
+          "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
+          "card_type": "kprim_mechanism",
+          "front": "Was ist die Relevanz des Lagetyps der elektrischen Herzachse?",
+          "back": "—> Sagt nicht wie das Herz liegt sondern nur wie der Strom verläuft! (Nur Vektor) -> mit Goldberg: Frontalebene (lagetyp) -> mit Wilson: Transversalebene (Umschlagszone / Herzdrehung)",
+          "front_snippet": "Was ist die Relevanz des Lagetyps der elektrischen Herzachse?",
+          "back_snippet": "—> Sagt nicht wie das Herz liegt sondern nur wie der Strom verläuft! (Nur Vektor) -> mit Goldberg: Frontalebene (lagetyp) -> mit Wilson: Transversalebene (Umschlagszone / Herzdrehung)",
+          "hy_terms_detected": [
+            "ags"
+          ]
+        }
+      ]
+    },
+    "1796112358963": {
+      "deck_id": 1796112358963,
+      "deck_name": "Filtered Deck 09:05",
+      "total_cards": 350,
+      "high_yield_cards_count": 4,
+      "kprim_traps_count": 16,
+      "confusable_pairs_count": 0,
+      "avg_card_yield_score": 42.5,
+      "sample_kprim_traps": [
+        {
+          "card_id": 1603644153898,
+          "note_id": 1603644153898,
+          "deck_id": 1796112358963,
+          "deck_name": "Filtered Deck 09:05",
+          "professor_name": "Dozententeam UZH",
+          "professor_institute": "Medizinische Fakultät UZH",
+          "reps": 18,
+          "lapses": 6,
+          "interval_days": 1,
+          "card_yield_score": 58.0,
+          "is_kprim_trap": true,
+          "trap_type": "negation_directional",
+          "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
+          "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
+          "card_type": "kprim_mechanism",
+          "front": "Was ist die ST-Strecke? Was ist besonders zu beachten?",
+          "back": "Ein STEMI* ist ein schwerer Infarkt, der im EKG gut mitverfolgbar ist. Eine Evaluation des Stadiums ist für die Behandlung wichtig --> Stadium 2-3/3 müssen nicht unbedingt vorkommen * vollständiger Verschluss einer Koronararterie. Kein ATP durch unzureichende Durchblutung. -> Na/K-ATPasen funktionieren nicht führt zu D",
+          "front_snippet": "Was ist die ST-Strecke? Was ist besonders zu beachten?",
+          "back_snippet": "Ein STEMI* ist ein schwerer Infarkt, der im EKG gut mitverfolgbar ist. Eine Evaluation des Stadiums ist für die Behandlung wichtig --> Stadium 2-3/3 müssen nicht unbedingt vorkommen * vollständiger Verschluss einer Koronararterie. Kein ATP durch unzureichende ",
+          "hy_terms_detected": [
+            "epo",
+            "ekg"
+          ]
+        },
+        {
+          "card_id": 1603645710871,
+          "note_id": 1603645710871,
+          "deck_id": 1796112358963,
+          "deck_name": "Filtered Deck 09:05",
+          "professor_name": "Dozententeam UZH",
+          "professor_institute": "Medizinische Fakultät UZH",
+          "reps": 19,
+          "lapses": 5,
+          "interval_days": 2,
+          "card_yield_score": 59.0,
+          "is_kprim_trap": true,
+          "trap_type": "causal_chain",
+          "trap_label": "Kprim-Kausalkette: Reziproke Regulation",
+          "trap_warning": "Prüfe genau: Welches Hormon/Enzym stimuliert und welches hemmt? Bei Kprim führen getauschte Pfeilrichtungen zu Punktverlust.",
+          "card_type": "kprim_mechanism",
+          "front": "Erkläre die Wirkung von parakrinen Stoffen via Interstitium. Welche 5 Stoffe sind wichtig?",
+          "back": "Wirken auf glatte Muskelzellen und Sympathikus - Varikositäten (postganglionäre sympathische Nervenfaser) - hauptsächlich von pathologischer Relevanz --> z.B. bei Enzündung und Blutung - Vasodilatatierende parakrine Substanzen: Histamin , wird als Reaktion auf Trauma oder allergische Reaktion ausgeschüttet --> ist mitv",
+          "front_snippet": "Erkläre die Wirkung von parakrinen Stoffen via Interstitium. Welche 5 Stoffe sind wichtig?",
+          "back_snippet": "Wirken auf glatte Muskelzellen und Sympathikus - Varikositäten (postganglionäre sympathische Nervenfaser) - hauptsächlich von pathologischer Relevanz --> z.B. bei Enzündung und Blutung - Vasodilatatierende parakrine Substanzen: Histamin , wird als Reaktion auf",
+          "hy_terms_detected": [
+            "thrombozyt"
+          ]
+        },
+        {
+          "card_id": 1603645710874,
+          "note_id": 1603645710874,
+          "deck_id": 1796112358963,
+          "deck_name": "Filtered Deck 09:05",
+          "professor_name": "Prof. Dr. Andrew Hall",
+          "professor_institute": "Anatomisches Institut & Zurich Kidney Center UZH",
+          "reps": 26,
+          "lapses": 7,
+          "interval_days": 12,
+          "card_yield_score": 77.0,
+          "is_kprim_trap": true,
+          "trap_type": "causal_chain",
+          "trap_label": "Kprim-Kausalkette: Reziproke Regulation",
+          "trap_warning": "Prüfe genau: Welches Hormon/Enzym stimuliert und welches hemmt? Bei Kprim führen getauschte Pfeilrichtungen zu Punktverlust.",
+          "card_type": "kprim_mechanism",
+          "front": "Welche Stoffe wirken wie endokrin vasodilatierend?",
+          "back": "- ANP* (atrial natriuretic peptide) aktiviert natriuretic peptide receptor A --> Proteinkinase G wird aktiviert --> PLB (phospholamban) wird phosphoryliert --> Ca2+-Pumpen wie SERCA und Austauscher arbeiten mehr--> intrazellulär sinkt die Ca2+-Konzentration - Adrenalin aktiviert den beta2 - Rezeptor ( Gs -Protein gekop",
+          "front_snippet": "Welche Stoffe wirken wie endokrin vasodilatierend?",
+          "back_snippet": "- ANP* (atrial natriuretic peptide) aktiviert natriuretic peptide receptor A --> Proteinkinase G wird aktiviert --> PLB (phospholamban) wird phosphoryliert --> Ca2+-Pumpen wie SERCA und Austauscher arbeiten mehr--> intrazellulär sinkt die Ca2+-Konzentration - ",
+          "hy_terms_detected": [
+            "adrenalin",
+            "renin",
+            "aldosteron"
+          ]
+        },
+        {
+          "card_id": 1604504946903,
+          "note_id": 1604504946903,
+          "deck_id": 1796112358963,
+          "deck_name": "Filtered Deck 09:05",
+          "professor_name": "Dozententeam UZH",
+          "professor_institute": "Medizinische Fakultät UZH",
+          "reps": 18,
+          "lapses": 6,
+          "interval_days": 3,
+          "card_yield_score": 76.0,
+          "is_kprim_trap": true,
+          "trap_type": "negation_directional",
+          "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
+          "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
+          "card_type": "kprim_mechanism",
+          "front": "Wie funktioniert die lokale Modulation der Sympathikusaktivität?",
+          "back": "Präsympathisch: a2-Hemmung vs B2/Ang2-Steigerung (wie viel NA) Postsynaptisch: NO, K+, Adenosin, Azidose (wie stark reagiert Gefäss darauf) - Angiotensin I ist ein Prohormon, welches in der Niere durch Konvertierung von Angiotensinogen produziert wird --> ist nicht vasoaktiv - wird zu Angiotensin II konvertiert --> an ",
+          "front_snippet": "Wie funktioniert die lokale Modulation der Sympathikusaktivität?",
+          "back_snippet": "Präsympathisch: a2-Hemmung vs B2/Ang2-Steigerung (wie viel NA) Postsynaptisch: NO, K+, Adenosin, Azidose (wie stark reagiert Gefäss darauf) - Angiotensin I ist ein Prohormon, welches in der Niere durch Konvertierung von Angiotensinogen produziert wird --> ist ",
+          "hy_terms_detected": [
+            "angiotensin",
+            "azidose",
+            "adrenalin",
+            "noradrenalin"
           ]
         }
       ]
@@ -2311,11 +2423,11 @@
     "1789378222968": {
       "deck_id": 1789378222968,
       "deck_name": "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu",
-      "total_cards": 41,
+      "total_cards": 37,
       "high_yield_cards_count": 0,
       "kprim_traps_count": 8,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 50.2,
+      "avg_card_yield_score": 50.3,
       "sample_kprim_traps": [
         {
           "card_id": 1603645567905,
@@ -2410,11 +2522,11 @@
     "1789378222996": {
       "deck_id": 1789378222996,
       "deck_name": "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu",
-      "total_cards": 62,
-      "high_yield_cards_count": 7,
-      "kprim_traps_count": 14,
+      "total_cards": 51,
+      "high_yield_cards_count": 3,
+      "kprim_traps_count": 11,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 59.9,
+      "avg_card_yield_score": 58.5,
       "sample_kprim_traps": [
         {
           "card_id": 1603645710856,
@@ -2515,7 +2627,7 @@
     "1789378223025": {
       "deck_id": 1789378223025,
       "deck_name": "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing",
-      "total_cards": 68,
+      "total_cards": 29,
       "high_yield_cards_count": 0,
       "kprim_traps_count": 0,
       "confusable_pairs_count": 0,
@@ -2525,7 +2637,7 @@
     "1789378223024": {
       "deck_id": 1789378223024,
       "deck_name": "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing",
-      "total_cards": 50,
+      "total_cards": 28,
       "high_yield_cards_count": 0,
       "kprim_traps_count": 2,
       "confusable_pairs_count": 0,
@@ -2761,16 +2873,6 @@
       "kprim_traps_count": 0,
       "confusable_pairs_count": 0,
       "avg_card_yield_score": 40.5,
-      "sample_kprim_traps": []
-    },
-    "1795855103914": {
-      "deck_id": 1795855103914,
-      "deck_name": "Filtered Deck 09:38",
-      "total_cards": 4,
-      "high_yield_cards_count": 0,
-      "kprim_traps_count": 0,
-      "confusable_pairs_count": 0,
-      "avg_card_yield_score": 58.8,
       "sample_kprim_traps": []
     },
     "1789378222992": {
@@ -3480,11 +3582,11 @@
           "front_snippet": "Was sind die Funktionen der Leber im Überblick? (9)",
           "back_snippet": "KH -Stoffwechsel AS - und Protein-Stoffwechsel Lipidstoffwechsel , Ketogenese Biotransformation : Entgiftung und Ausscheidung von SW-Produkten und körperfremden Substanzen Abwehrfunktion (Komplementfaktoren, Phagozytose) Speicher für Glykogen, Lipide, Vitamine",
           "hy_terms_detected": [
-            "t4",
-            "t3",
             "hämoglobin",
+            "angiotensin",
+            "t3",
             "erythropoietin",
-            "angiotensin"
+            "t4"
           ]
         },
         {
@@ -3933,57 +4035,12 @@
     "1789378222982": {
       "deck_id": 1789378222982,
       "deck_name": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
-      "total_cards": 285,
+      "total_cards": 185,
       "high_yield_cards_count": 0,
-      "kprim_traps_count": 2,
+      "kprim_traps_count": 0,
       "confusable_pairs_count": 0,
       "avg_card_yield_score": 50.0,
-      "sample_kprim_traps": [
-        {
-          "card_id": 1607007543494,
-          "note_id": 1607007543494,
-          "deck_id": 1789378222982,
-          "deck_name": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
-          "professor_name": "Prof. Dr. Christian Stockmann",
-          "professor_institute": "Anatomisches Institut UZH",
-          "reps": 2,
-          "lapses": 0,
-          "interval_days": 1,
-          "card_yield_score": 50.0,
-          "is_kprim_trap": true,
-          "trap_type": "negation_directional",
-          "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
-          "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
-          "card_type": "kprim_mechanism",
-          "front": "Wie entsteht Dentin?",
-          "back": "Odontoblasten bilden relativ weiches Prädentin (im unteren Bereich des Dentis, nicht mineralisiert) Dieses wird mit Hydroxylapatit mineralisiert --> Dentin --> Polarisiert! Odontoblasten bilden Prädentin nur in Richtung Schmellzgrenze, nie in Richtung Pulpa Die Zellkörper liegen ausserhalb der Hartsubstanz --> Der Odon",
-          "front_snippet": "Wie entsteht Dentin?",
-          "back_snippet": "Odontoblasten bilden relativ weiches Prädentin (im unteren Bereich des Dentis, nicht mineralisiert) Dieses wird mit Hydroxylapatit mineralisiert --> Dentin --> Polarisiert! Odontoblasten bilden Prädentin nur in Richtung Schmellzgrenze, nie in Richtung Pulpa Di",
-          "hy_terms_detected": []
-        },
-        {
-          "card_id": 1607007844689,
-          "note_id": 1607007844689,
-          "deck_id": 1789378222982,
-          "deck_name": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
-          "professor_name": "Prof. Dr. Christian Stockmann",
-          "professor_institute": "Anatomisches Institut UZH",
-          "reps": 3,
-          "lapses": 0,
-          "interval_days": 1,
-          "card_yield_score": 50.0,
-          "is_kprim_trap": true,
-          "trap_type": "negation_directional",
-          "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
-          "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
-          "card_type": "kprim_mechanism",
-          "front": "Was sind die Merkmale des Zahnschmelzes?",
-          "back": "Derivat des epithelialen Schmelzorgans (früher Zahnleiste)! Keine bindegewebige Herkunft Die Zellen des inneren Schmelzepithels differenzieren zu Enameloblasten (sezernieren Schmelz) Härteste Substanz des menschlichen Körpers, massiv mineralisiert (96%!) Enthält Amelogenin statt Kollagen Enameloblasten sterben ab --> S",
-          "front_snippet": "Was sind die Merkmale des Zahnschmelzes?",
-          "back_snippet": "Derivat des epithelialen Schmelzorgans (früher Zahnleiste)! Keine bindegewebige Herkunft Die Zellen des inneren Schmelzepithels differenzieren zu Enameloblasten (sezernieren Schmelz) Härteste Substanz des menschlichen Körpers, massiv mineralisiert (96%!) Enthä",
-          "hy_terms_detected": []
-        }
-      ]
+      "sample_kprim_traps": []
     },
     "1789378223023": {
       "deck_id": 1789378223023,
@@ -4116,9 +4173,9 @@
           "front_snippet": "Was ist die TRH - TSH - T3/T4-Achse?",
           "back_snippet": "Positive Stimulation über das hypothalamische Liberin TRH (Thyreotropin releasing hormone = Thyreoliberin ) Adenohypophyse setzt THS (Thyroidea stimulierendes Hormung = Thyreotropin ) Regt in der Schilddrüse die Bildung von Thyroxin= T4 und Trijodothyronin= T3",
           "hy_terms_detected": [
-            "t4",
-            "t3",
             "schilddrüse",
+            "t3",
+            "t4",
             "tsh"
           ]
         },
@@ -4143,12 +4200,12 @@
           "front_snippet": "Welche Prozesse laufen bei der Schilddrüsenhormonbildung parallel ab?",
           "back_snippet": "Aufnahme von Iodid, wird durch Thyreoperoxidase zu Iod oxidiert und in TG eingebaut Synthese von Thyroglobulinketten (\"aufgefädelte Tyrosine\", sehr grosses Molekül) aus Tyrosin Exozytose von TG in das Kolloidlumen Oxidation und Iodierung von Tyrosinresten des ",
           "hy_terms_detected": [
-            "t4",
-            "inr",
-            "t3",
             "schilddrüse",
+            "thyreoglobulin",
+            "t3",
             "peroxidase",
-            "thyreoglobulin"
+            "inr",
+            "t4"
           ]
         },
         {
@@ -4180,7 +4237,7 @@
     "1789378222983": {
       "deck_id": 1789378222983,
       "deck_name": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann",
-      "total_cards": 250,
+      "total_cards": 202,
       "high_yield_cards_count": 0,
       "kprim_traps_count": 0,
       "confusable_pairs_count": 0,
@@ -4316,10 +4373,10 @@
           "front_snippet": "Hypophosphatämie: Def, Ursachen, Symptome, Therapie?",
           "back_snippet": "Def: Plasmaphosphat <0.6 mmol/l Ursachen: renale Verluste, Shift zu Knochen und Muskeln (Refeeding-Syndrom, Leber-OP!), Malabsorption (Mangelernährung, bariatrische Chirurgie) --> Gemeinsamer Mechanismus: ATP- und 2,3-Bisphosphoglyceratdepletion Symptome: Musk",
           "hy_terms_detected": [
-            "inr",
             "azidose",
-            "insulin",
-            "phosphat"
+            "phosphat",
+            "inr",
+            "insulin"
           ]
         },
         {
@@ -4368,8 +4425,8 @@
           "front_snippet": "Was ist die Funktion von FGF23?",
           "back_snippet": "Senkt den Phosphatspiegel und leert Speicher --> immer auch in Kombinatuon mit Abfall des Ca-Spiegels! Hemmt Aufnahme aus dem Darm und fördert die Ausscheidung mit Urin --> wirkt so zusammen mit PTH dem erhöhten Ca/P-Produkt entgegen --> kann P einzel regulier",
           "hy_terms_detected": [
-            "calcitriol",
-            "phosphat"
+            "phosphat",
+            "calcitriol"
           ]
         }
       ]
@@ -4542,11 +4599,11 @@
     "1789378223061": {
       "deck_id": 1789378223061,
       "deck_name": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann",
-      "total_cards": 56,
+      "total_cards": 39,
       "high_yield_cards_count": 0,
       "kprim_traps_count": 1,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 50.3,
+      "avg_card_yield_score": 50.0,
       "sample_kprim_traps": [
         {
           "card_id": 1608070182703,
@@ -4575,11 +4632,11 @@
     "1789378222988": {
       "deck_id": 1789378222988,
       "deck_name": "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler",
-      "total_cards": 173,
+      "total_cards": 161,
       "high_yield_cards_count": 1,
-      "kprim_traps_count": 6,
+      "kprim_traps_count": 5,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 39.9,
+      "avg_card_yield_score": 40.0,
       "sample_kprim_traps": [
         {
           "card_id": 1608133004909,
@@ -4648,25 +4705,25 @@
           "hy_terms_detected": []
         },
         {
-          "card_id": 1608225067220,
-          "note_id": 1608225067220,
+          "card_id": 1608225166472,
+          "note_id": 1608225166472,
           "deck_id": 1789378222988,
           "deck_name": "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler",
           "professor_name": "Prof. Dr. Raimund Dutzler",
           "professor_institute": "Institut für Biochemie UZH",
-          "reps": 9,
-          "lapses": 2,
-          "interval_days": 2,
+          "reps": 3,
+          "lapses": 0,
+          "interval_days": 12,
           "card_yield_score": 40.0,
           "is_kprim_trap": true,
           "trap_type": "negation_directional",
           "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
           "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
           "card_type": "kprim_mechanism",
-          "front": "Wann sind Maillardprodukte erwünscht?",
-          "back": "Melanoidine verleihen braune Farben und Aroma —> red. Zucker reagiert mit prim. Aminogruppe über schiffische Base Vorkommen: Brotkruste, Kaffee, gebräunte Fleischteile Geschmacksintensiv aber nicht Metabolisierbar: Aromastoffe: Cystein + Glucose --> gebratenes Steak Glycin + Glucose --> Karamellpudding; Prolin + Glucos",
-          "front_snippet": "Wann sind Maillardprodukte erwünscht?",
-          "back_snippet": "Melanoidine verleihen braune Farben und Aroma —> red. Zucker reagiert mit prim. Aminogruppe über schiffische Base Vorkommen: Brotkruste, Kaffee, gebräunte Fleischteile Geschmacksintensiv aber nicht Metabolisierbar: Aromastoffe: Cystein + Glucose --> gebratenes",
+          "front": "Was sind Zusatzstoffe?",
+          "back": "Zusatzstoffe sind besondere Zutaten, die mit E-Nummern bezeichnet werden Nur was ausdrücklich erlaubt ist, darf verwendet werden Zusatzstoffe werden bei technischer Notwendigkeit eingesetzt, wenn die Substanz gesundheitlich unbedenklich ist Der Verbraucher darf nicht getäuscht werden (z.B. Eiernudeln enthalten Eier und",
+          "front_snippet": "Was sind Zusatzstoffe?",
+          "back_snippet": "Zusatzstoffe sind besondere Zutaten, die mit E-Nummern bezeichnet werden Nur was ausdrücklich erlaubt ist, darf verwendet werden Zusatzstoffe werden bei technischer Notwendigkeit eingesetzt, wenn die Substanz gesundheitlich unbedenklich ist Der Verbraucher dar",
           "hy_terms_detected": []
         }
       ]
@@ -4726,8 +4783,8 @@
           "back_snippet": "Steroidhormon --> nuklärer Rezeptor Wirkung auf alle Organe als Stresshormon --> stimmuliert Sympathikus Setzt Energiesubstrate frei: Lipolyse, GNG, hemmt Glukoseaufnahme in Fett-, Leber und Muskelzellen, Hemmung der Glykolyse, Insulinresistenz Proteolyse Thro",
           "hy_terms_detected": [
             "inr",
-            "glykolyse",
             "insulin",
+            "glykolyse",
             "tsh"
           ]
         },
@@ -4774,10 +4831,10 @@
           "front_snippet": "Wie funktioniert die Aldosteronfreisetzung über Angiotensin II?",
           "back_snippet": "Freisetzung von Renin (durch bspw. verminderte Cl-Konz., tiefer Blutdruck oder sympathische Stimulation) in der Niere Renin spaltet dem aus der Leber stammenden Angiotensinogen das Angiotensin I ab, wird durch proteolytische Reaktion durch ACE zu Angiotensin I",
           "hy_terms_detected": [
-            "renin",
+            "angiotensin",
             "epo",
             "depolarisation",
-            "angiotensin",
+            "renin",
             "aldosteron"
           ]
         }
@@ -4786,7 +4843,7 @@
     "1789378223062": {
       "deck_id": 1789378223062,
       "deck_name": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann",
-      "total_cards": 142,
+      "total_cards": 134,
       "high_yield_cards_count": 0,
       "kprim_traps_count": 0,
       "confusable_pairs_count": 0,
@@ -4796,7 +4853,7 @@
     "1789378223063": {
       "deck_id": 1789378223063,
       "deck_name": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann",
-      "total_cards": 137,
+      "total_cards": 125,
       "high_yield_cards_count": 0,
       "kprim_traps_count": 0,
       "confusable_pairs_count": 0,
@@ -5006,11 +5063,11 @@
     "1789378223014": {
       "deck_id": 1789378223014,
       "deck_name": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
-      "total_cards": 125,
+      "total_cards": 117,
       "high_yield_cards_count": 0,
-      "kprim_traps_count": 8,
+      "kprim_traps_count": 7,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 43.0,
+      "avg_card_yield_score": 42.8,
       "sample_kprim_traps": [
         {
           "card_id": 1637172326280,
@@ -5063,9 +5120,9 @@
           "deck_name": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
           "professor_name": "Dozententeam UZH",
           "professor_institute": "Medizinische Fakultät UZH",
-          "reps": 5,
+          "reps": 6,
           "lapses": 1,
-          "interval_days": 2,
+          "interval_days": 5,
           "card_yield_score": 59.0,
           "is_kprim_trap": true,
           "trap_type": "negation_directional",
@@ -5081,25 +5138,25 @@
           ]
         },
         {
-          "card_id": 1637180936875,
-          "note_id": 1637180936875,
+          "card_id": 1637181363155,
+          "note_id": 1637181363155,
           "deck_id": 1789378223014,
           "deck_name": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
           "professor_name": "Dozententeam UZH",
           "professor_institute": "Medizinische Fakultät UZH",
-          "reps": 5,
-          "lapses": 1,
-          "interval_days": 2,
-          "card_yield_score": 59.0,
+          "reps": 9,
+          "lapses": 2,
+          "interval_days": 11,
+          "card_yield_score": 49.0,
           "is_kprim_trap": true,
-          "trap_type": "causal_chain",
-          "trap_label": "Kprim-Kausalkette: Reziproke Regulation",
-          "trap_warning": "Prüfe genau: Welches Hormon/Enzym stimuliert und welches hemmt? Bei Kprim führen getauschte Pfeilrichtungen zu Punktverlust.",
+          "trap_type": "negation_directional",
+          "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
+          "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
           "card_type": "kprim_mechanism",
-          "front": "Was macht Angptl4?",
-          "back": "Ist ein Protein im Fettgewebe , das LPL und damit Aufnahme von FS HEMMT → wird aber selber von INSULIN gehemmt ⇒ Insulin fördert also LPL indirekt (\"d.h. nach Essen kann man gut FS ins Fettgewebe aufnehmen\")* * Achtung: nach Jele hemmt Insulin in der Resorptionsphase die Expression von LDL im Muskel, fördert die Expres",
-          "front_snippet": "Was macht Angptl4?",
-          "back_snippet": "Ist ein Protein im Fettgewebe , das LPL und damit Aufnahme von FS HEMMT → wird aber selber von INSULIN gehemmt ⇒ Insulin fördert also LPL indirekt (\"d.h. nach Essen kann man gut FS ins Fettgewebe aufnehmen\")* * Achtung: nach Jele hemmt Insulin in der Resorptio",
+          "front": "WANN und IN WELCHEM Gewebe wird LPL durch Angtpl4 gehemmt?",
+          "back": "WANN: → im nüchternen Zustand (da dann kein Insulin) WO: → Fettgewebe -> VLDL usw. Werden nicht im Fettgewebe eingelagert sondern dort wo man sie braucht",
+          "front_snippet": "WANN und IN WELCHEM Gewebe wird LPL durch Angtpl4 gehemmt?",
+          "back_snippet": "WANN: → im nüchternen Zustand (da dann kein Insulin) WO: → Fettgewebe -> VLDL usw. Werden nicht im Fettgewebe eingelagert sondern dort wo man sie braucht",
           "hy_terms_detected": [
             "insulin"
           ]
@@ -5267,9 +5324,9 @@
           "deck_name": "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel",
           "professor_name": "PD Dr. med. Milena Sokolowska",
           "professor_institute": "SIAF Davos & UZH Medizinische Fakultät",
-          "reps": 5,
-          "lapses": 1,
-          "interval_days": 5,
+          "reps": 7,
+          "lapses": 2,
+          "interval_days": 2,
           "card_yield_score": 69.0,
           "is_kprim_trap": true,
           "trap_type": "causal_chain",
@@ -5323,9 +5380,9 @@
     "1789378223038": {
       "deck_id": 1789378223038,
       "deck_name": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
-      "total_cards": 77,
+      "total_cards": 61,
       "high_yield_cards_count": 0,
-      "kprim_traps_count": 7,
+      "kprim_traps_count": 5,
       "confusable_pairs_count": 0,
       "avg_card_yield_score": 50.0,
       "sample_kprim_traps": [
@@ -5396,25 +5453,25 @@
           "hy_terms_detected": []
         },
         {
-          "card_id": 1639063961344,
-          "note_id": 1639063961344,
+          "card_id": 1639064016396,
+          "note_id": 1639064016396,
           "deck_id": 1789378223038,
           "deck_name": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
           "professor_name": "Prof. Dr. Christian Stockmann",
           "professor_institute": "Anatomisches Institut UZH",
-          "reps": 8,
-          "lapses": 2,
-          "interval_days": 2,
+          "reps": 6,
+          "lapses": 1,
+          "interval_days": 7,
           "card_yield_score": 50.0,
           "is_kprim_trap": true,
           "trap_type": "negation_directional",
           "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
           "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
           "card_type": "kprim_mechanism",
-          "front": "Was ist Morbus Crohn?",
-          "back": "Transmurale Entzündung (= durch alle Wandschichten) in allen Abschnitten des Gastrointestinaltrakt segmental (abschnittweise entzündet, dann wieder nicht entzündet)",
-          "front_snippet": "Was ist Morbus Crohn?",
-          "back_snippet": "Transmurale Entzündung (= durch alle Wandschichten) in allen Abschnitten des Gastrointestinaltrakt segmental (abschnittweise entzündet, dann wieder nicht entzündet)",
+          "front": "Wie unterscheidet man Colitis ulcerosa von Morbus Crohn?",
+          "back": "Colitis ulcerosa: Entzündung nur im Dickdarm (meist im Rektum) kontinuierlich (überall entzündet, nicht segmental) nur in der Tunica mucosa Hinweis: Blutbeimengungen im Stuhl (hat es bei Morbus Crohn nicht so häufig)",
+          "front_snippet": "Wie unterscheidet man Colitis ulcerosa von Morbus Crohn?",
+          "back_snippet": "Colitis ulcerosa: Entzündung nur im Dickdarm (meist im Rektum) kontinuierlich (überall entzündet, nicht segmental) nur in der Tunica mucosa Hinweis: Blutbeimengungen im Stuhl (hat es bei Morbus Crohn nicht so häufig)",
           "hy_terms_detected": []
         }
       ]
@@ -5487,11 +5544,11 @@
     "1789378223064": {
       "deck_id": 1789378223064,
       "deck_name": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
-      "total_cards": 132,
+      "total_cards": 121,
       "high_yield_cards_count": 0,
-      "kprim_traps_count": 14,
+      "kprim_traps_count": 12,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 42.3,
+      "avg_card_yield_score": 42.2,
       "sample_kprim_traps": [
         {
           "card_id": 1639303425701,
@@ -5522,9 +5579,9 @@
           "deck_name": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
           "professor_name": "Prof. Dr. Raimund Dutzler",
           "professor_institute": "Institut für Biochemie UZH",
-          "reps": 17,
+          "reps": 18,
           "lapses": 5,
-          "interval_days": 1,
+          "interval_days": 2,
           "card_yield_score": 49.0,
           "is_kprim_trap": true,
           "trap_type": "negation_directional",
@@ -5687,14 +5744,24 @@
           "front_snippet": "Schilddrüse: was produziert sie? Durch was stimuliert?",
           "back_snippet": "produziert auch (durch C-Zellen) Calcitonin Produziert die jodhaltig Schilddrüsenhormone Trijodthyronin (T3) und Thyroxin (T4) . → Stimuliert durch TSH (Thyreoidea- stimulierendes Hormon)",
           "hy_terms_detected": [
-            "t4",
+            "schilddrüse",
             "t3",
             "calcitonin",
-            "schilddrüse",
+            "t4",
             "tsh"
           ]
         }
       ]
+    },
+    "1796030815170": {
+      "deck_id": 1796030815170,
+      "deck_name": "Filtered Deck 10:26",
+      "total_cards": 1,
+      "high_yield_cards_count": 0,
+      "kprim_traps_count": 0,
+      "confusable_pairs_count": 0,
+      "avg_card_yield_score": 40.0,
+      "sample_kprim_traps": []
     },
     "1789378223051": {
       "deck_id": 1789378223051,
@@ -5770,8 +5837,8 @@
           "front_snippet": "Was passiert wenn ACTH von der Hypophyse ausgeschüttet wird? Beschreibe Feedbackloop",
           "back_snippet": "- es stimmuliert die poduktion von Cortisol in den Nebennieren - Cortisol hemmt CRH (corticotropin releasing hormone) - CRH gehemmt -> weniger/kein ACTH mehr ⇒ negativer Feedbackloop",
           "hy_terms_detected": [
-            "acth",
-            "cortisol"
+            "cortisol",
+            "acth"
           ]
         },
         {
@@ -5801,11 +5868,11 @@
     "1789378223013": {
       "deck_id": 1789378223013,
       "deck_name": "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel",
-      "total_cards": 133,
+      "total_cards": 129,
       "high_yield_cards_count": 4,
       "kprim_traps_count": 12,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 52.6,
+      "avg_card_yield_score": 52.5,
       "sample_kprim_traps": [
         {
           "card_id": 1639578101813,
@@ -5872,8 +5939,8 @@
           "front_snippet": "Rolle der Leber im Cholesterinstoffwechsel Zusammenhang: erhöhte hepatische Cholesterin konzentration, Cholesterinhaushalt und Gallensäuresynthese und - Export ?",
           "back_snippet": "HEMMUNG von SREBP-2 ⇒ ↓ HMG-CoA-Red und ↓ LDL-Rezeptor ⟹ HEMMUNG von Synthese und Aufnahme von Cholesterin aber auch: da viel Cholesterin → Oxysterine ↑ → LXR/RXR → ↑ Synthese und Export von Gallensäuren Info am Rande: LXR erhöht auch die Transkription von SRE",
           "hy_terms_detected": [
-            "glykolyse",
-            "insulin"
+            "insulin",
+            "glykolyse"
           ]
         },
         {
@@ -5905,11 +5972,11 @@
     "1789378223041": {
       "deck_id": 1789378223041,
       "deck_name": "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫",
-      "total_cards": 56,
+      "total_cards": 50,
       "high_yield_cards_count": 0,
-      "kprim_traps_count": 8,
+      "kprim_traps_count": 6,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 52.9,
+      "avg_card_yield_score": 52.8,
       "sample_kprim_traps": [
         {
           "card_id": 1640006577221,
@@ -5932,30 +5999,6 @@
           "front_snippet": "Acetyl-CoA-Carboxylase: allosterische Regulation wodurch und wieso? (1 aktivierend und 1 hemmend)",
           "back_snippet": "Citrat aktiviert ACC : Citrat wird mit Acetyl-CoA ins Cytosol exportiert → viel Citrat = viel Acetyl-CoA (Substrat) langettige Acyl-CoA und Malonyl-CoA hemmen ACC : schon genügend Fettsäuren vorhanden, keine weitere Synthese nötig",
           "hy_terms_detected": []
-        },
-        {
-          "card_id": 1640006732478,
-          "note_id": 1640006732478,
-          "deck_id": 1789378223041,
-          "deck_name": "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫",
-          "professor_name": "Prof. Dr. Carsten Wagner",
-          "professor_institute": "Physiologisches Institut UZH",
-          "reps": 7,
-          "lapses": 1,
-          "interval_days": 2,
-          "card_yield_score": 59.0,
-          "is_kprim_trap": true,
-          "trap_type": "negation_directional",
-          "trap_label": "Kprim-Logikfalle: Verneinung & Richtungswechsel",
-          "trap_warning": "Achtung bei Kprim: Formulierungen wie 'hemmt nicht' oder 'ausschliesslich' werden von UZH-Dozenten gerne für Fangentscheidungen genutzt.",
-          "card_type": "kprim_mechanism",
-          "front": "Acetyl-CoA-Carboxylase: Wie funktioniert Regulation durch Phosphorylierung?",
-          "back": "viel AMP → AMP-Kinase aktiv AMPK phosphoryliert ACC → ACC inaktiv —> PKA mit Glucagon hemmt ACC nur so halb weil wenig Energie → keine Fettsäure-Synthese nötig! —> Akt. Durch Insulin: PP2A und PP1",
-          "front_snippet": "Acetyl-CoA-Carboxylase: Wie funktioniert Regulation durch Phosphorylierung?",
-          "back_snippet": "viel AMP → AMP-Kinase aktiv AMPK phosphoryliert ACC → ACC inaktiv —> PKA mit Glucagon hemmt ACC nur so halb weil wenig Energie → keine Fettsäure-Synthese nötig! —> Akt. Durch Insulin: PP2A und PP1",
-          "hy_terms_detected": [
-            "insulin"
-          ]
         },
         {
           "card_id": 1640010617469,
@@ -6002,6 +6045,28 @@
           "hy_terms_detected": [
             "phosphat"
           ]
+        },
+        {
+          "card_id": 1640011239585,
+          "note_id": 1640011239584,
+          "deck_id": 1789378223041,
+          "deck_name": "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫",
+          "professor_name": "Prof. Dr. Carsten Wagner",
+          "professor_institute": "Physiologisches Institut UZH",
+          "reps": 9,
+          "lapses": 2,
+          "interval_days": 8,
+          "card_yield_score": 60.0,
+          "is_kprim_trap": true,
+          "trap_type": "causal_chain",
+          "trap_label": "Kprim-Kausalkette: Reziproke Regulation",
+          "trap_warning": "Prüfe genau: Welches Hormon/Enzym stimuliert und welches hemmt? Bei Kprim führen getauschte Pfeilrichtungen zu Punktverlust.",
+          "card_type": "kprim_mechanism",
+          "front": "Wie wirkt ChREBP auf die Fettsäure-synthese?",
+          "back": "aktiviert ATP-CL, ACC und FAS = aktiviert FS-Synthese ATP-CL = ATP-Citratlyase ACC = Acetyl-CoA-Carboxylase FAS = FS-Synthase",
+          "front_snippet": "Wie wirkt ChREBP auf die Fettsäure-synthese?",
+          "back_snippet": "aktiviert ATP-CL, ACC und FAS = aktiviert FS-Synthese ATP-CL = ATP-Citratlyase ACC = Acetyl-CoA-Carboxylase FAS = FS-Synthase",
+          "hy_terms_detected": []
         }
       ]
     },
@@ -6045,10 +6110,10 @@
           "front_snippet": "Regulation der Insulin-Sekretion beim Menschen → zusätzliche Regulation? (abgesehen von Glucose) Stimulation : − Enterische Hormone: ➢ Inkretine (GLP-1 und GIP) ➢ CCK, Sekretin und Gastrin − Neural: ➢ ACh (Vagus)→ via Steigerung von IP3 und",
           "back_snippet": "",
           "hy_terms_detected": [
-            "adrenalin",
+            "katecholamin",
             "insulin",
-            "noradrenalin",
-            "katecholamin"
+            "adrenalin",
+            "noradrenalin"
           ]
         },
         {
@@ -6072,10 +6137,10 @@
           "front_snippet": "Regulation der Insulin-Sekretion beim Menschen → zusätzliche Regulation? (abgesehen von Glucose) Stimulation : − Enterische Hormone: ➢ Inkretine (GLP-1 und GIP) ➢ CCK, Sekretin und Gastrin − Neural: ➢ ACh (Vagus)→ via Steigerung von IP3 und",
           "back_snippet": "",
           "hy_terms_detected": [
-            "adrenalin",
+            "katecholamin",
             "insulin",
-            "noradrenalin",
-            "katecholamin"
+            "adrenalin",
+            "noradrenalin"
           ]
         },
         {
@@ -6099,10 +6164,10 @@
           "front_snippet": "Regulation der Insulin-Sekretion beim Menschen → zusätzliche Regulation? (abgesehen von Glucose) Stimulation : − Enterische Hormone: ➢ Inkretine (GLP-1 und GIP) ➢ CCK, Sekretin und Gastrin − Neural: ➢ ACh (Vagus)→ via Steigerung von IP3 und",
           "back_snippet": "",
           "hy_terms_detected": [
-            "adrenalin",
+            "katecholamin",
             "insulin",
-            "noradrenalin",
-            "katecholamin"
+            "adrenalin",
+            "noradrenalin"
           ]
         },
         {
@@ -6127,9 +6192,9 @@
           "back_snippet": "➢ α2 → cAMP ↓ → Kalium Kanal wird nicht durch PKA/EPAC2 phosphoryliert und geschlossen ⇒ keine Depolarisation, kein Ca 2+ Einstrom, keine Insulinausschüttung ➢ β2 → cAMP ↑ → PKA und EPAC2 ↑ → K+ Kanal wird phosphoryliert & schliesst ⇒ Depolarisation ⇒ Ca 2+ Ei",
           "hy_terms_detected": [
             "epo",
-            "insulin",
+            "katecholamin",
             "depolarisation",
-            "katecholamin"
+            "insulin"
           ]
         }
       ]
@@ -6286,8 +6351,8 @@
           "back_snippet": "• 10-15% der Rinde • Zellen kugelförmig angeordnet (glomus: ball) • Enthalten Lipoidgranula • Haben keine 17a-hydroxylase, deshalb können Cortisol nicht bilden • Produzieren Aldosteron von Corticosteron • Aldosteron wird stimuliert von Angiotensin II (z.B. tie",
           "hy_terms_detected": [
             "angiotensin",
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         },
         {
@@ -6333,8 +6398,8 @@
           "front_snippet": "Welches Hormon produzieren die jeweiligen histologischen Zonen der Nebennieren rinde ?",
           "back_snippet": "➢ Zona glomerulosa → Aldosteron ➢ Zona fasciculata → Cortisol (+ Androgen) ➢ Zona reticularis → Androgen",
           "hy_terms_detected": [
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         }
       ]
@@ -6342,11 +6407,11 @@
     "1789378223045": {
       "deck_id": 1789378223045,
       "deck_name": "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme",
-      "total_cards": 130,
-      "high_yield_cards_count": 10,
-      "kprim_traps_count": 24,
+      "total_cards": 115,
+      "high_yield_cards_count": 8,
+      "kprim_traps_count": 23,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 57.8,
+      "avg_card_yield_score": 57.9,
       "sample_kprim_traps": [
         {
           "card_id": 1640032041897,
@@ -6442,8 +6507,8 @@
           "front_snippet": "Die Resorptionsphase - Lipidstoffwechsel Wie wirkt Insulin auf die Glycerophosphat-Acyltransferase (GPAT)?",
           "back_snippet": "Insulin aktiviert GPAT ➢ transkriptionell via SREBP-1c und ➢ via Senkung cAMP und damit ↓ PKA ⇒ GPAT wird nicht phosphoryliert und somit nicht gehemmt Lipogenese (vor allem Leber und Fett)",
           "hy_terms_detected": [
-            "insulin",
-            "phosphat"
+            "phosphat",
+            "insulin"
           ]
         }
       ]
@@ -6657,7 +6722,7 @@
     "1789378223021": {
       "deck_id": 1789378223021,
       "deck_name": "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢",
-      "total_cards": 196,
+      "total_cards": 197,
       "high_yield_cards_count": 0,
       "kprim_traps_count": 19,
       "confusable_pairs_count": 0,
@@ -6833,8 +6898,8 @@
           "front_snippet": "Haben Cortisol- und Aldosteron-Synthese dieselben Enzyme?",
           "back_snippet": "einige ja, aber nicht alle Cortisol-Synthese teilt fast alle Enzyme mit Aldosteron-Synthese. Das letzte Enzym der Cortisol-Synthese hat in der z.fasciculata aber nur 1 Aktivität (z. glomerulosa 3 Aktivitäten) → Cortisol-spezifisch Aldosteron hat einige zusätzl",
           "hy_terms_detected": [
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         },
         {
@@ -6858,8 +6923,8 @@
           "front_snippet": "Regulation der Cortisol-Synthese long feedback?",
           "back_snippet": "Cortisol: negative Rückkopplung auf - Hypophyse → hemmt ACTH-Freisetzung - Hypothalamus → hemmt CRH-Freisetzung",
           "hy_terms_detected": [
-            "acth",
-            "cortisol"
+            "cortisol",
+            "acth"
           ]
         }
       ]
@@ -6867,11 +6932,11 @@
     "1789378223048": {
       "deck_id": 1789378223048,
       "deck_name": "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf",
-      "total_cards": 108,
+      "total_cards": 102,
       "high_yield_cards_count": 3,
-      "kprim_traps_count": 18,
+      "kprim_traps_count": 17,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 56.4,
+      "avg_card_yield_score": 56.3,
       "sample_kprim_traps": [
         {
           "card_id": 1640871933346,
@@ -7039,11 +7104,11 @@
           "front_snippet": "Synthese und Sekretion der Katecholamine Was stimuliert die Synthese von: Dopamin und Noradrenalin? Was von Adrenalin?",
           "back_snippet": "Dopamin und Noradrenalin → stimuliert hauptsächlich durch Acetylcholin vom Sympathikus (Unterstützt durch ACTH → Cortisol) Adrenalin → stimuliert hauptsächlich durch Cortisol (← ACTH) (unterstützt durch ACh (sympat)",
           "hy_terms_detected": [
-            "acth",
+            "katecholamin",
             "adrenalin",
-            "noradrenalin",
             "cortisol",
-            "katecholamin"
+            "noradrenalin",
+            "acth"
           ]
         },
         {
@@ -7067,11 +7132,11 @@
           "front_snippet": "Synthese und Sekretion der Katecholamine Die Synthese von Adrenalin aus Noradrenalin wird hauptsächlich von Cortisol (← ACTH) (und unterstützend von ACh (sympath).) angeregt.",
           "back_snippet": "",
           "hy_terms_detected": [
-            "acth",
+            "katecholamin",
             "adrenalin",
-            "noradrenalin",
             "cortisol",
-            "katecholamin"
+            "noradrenalin",
+            "acth"
           ]
         }
       ]
@@ -7106,10 +7171,10 @@
           "front_snippet": "Aldosteronfreisetzung wird durch was stimuliert? (3)",
           "back_snippet": "➢ Anstieg extrazelluläres K+ → reduziert chemischen Gradienten für K+-Efflux ⇒ Depolarisation und Ca Einstrom ➢ Anstieg von Angiotensin II → hemmt K+-Efflux ⇒ Depolarisation und Ca Einstrom ➢ Azidose",
           "hy_terms_detected": [
-            "azidose",
-            "epo",
-            "depolarisation",
             "angiotensin",
+            "epo",
+            "azidose",
+            "depolarisation",
             "aldosteron"
           ]
         },
@@ -7134,8 +7199,8 @@
           "front_snippet": "Wieso bekommt man einen Bluthockdruck wenn man Lakritze isst?",
           "back_snippet": "Weil Lakrize 11βHSD 2 hemmt → Cortisol kann nicht zu in aktivem Cortiso n gemacht werden. Folge: → Mineralokortikoidrezeptor (MR) kann Cortisol nciht mehr selber \"abbauen/deaktivieren\" und wird deshalb auch durch Cortisol aktiviert. ⇒ MR bindet dann also an Co",
           "hy_terms_detected": [
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         },
         {
@@ -8052,8 +8117,8 @@
           "front_snippet": "Wer ist für den Bohr-Effekt verantwortlich? Beschreibe, wie dieser Effekt die Sauerstoffbindung reguliert:",
           "back_snippet": "- Für den Bohr-Effekt sind die alpha-Aminogruppen am aminoterminalen Ende der alpha-Ketten und die Seitenketten der Histidine verantwortlich. - Diese Gruppen besitzen pKS-Werte, die nahe bei pH 7 liegen. - So ist zum Beispiel bei tiefem pH-Wert die Imidazolgru",
           "hy_terms_detected": [
-            "bohr-effekt",
-            "sauerstoffbindung"
+            "sauerstoffbindung",
+            "bohr-effekt"
           ]
         },
         {
@@ -8726,11 +8791,11 @@
     "1789378223028": {
       "deck_id": 1789378223028,
       "deck_name": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung",
-      "total_cards": 60,
+      "total_cards": 57,
       "high_yield_cards_count": 1,
       "kprim_traps_count": 3,
       "confusable_pairs_count": 0,
-      "avg_card_yield_score": 52.0,
+      "avg_card_yield_score": 51.9,
       "sample_kprim_traps": [
         {
           "card_id": 1758727804906,
@@ -8753,9 +8818,9 @@
           "front_snippet": "T-Zell abhängige B-Zell Aktivierung",
           "back_snippet": "- BCR Signal durch Antigenerkennung - CD40-vermitteltes Signal durch T-Zellen (für gleiches Antigen spezifisch) - Affinitätsreifung und Klassenwechsel B-Zelle bindet Antigen über BCR → nimmt es auf, verarbeitet es, präsentiert Peptid auf MHC-II. T-Helferzelle ",
           "hy_terms_detected": [
+            "t-zell",
             "mhc-ii",
-            "mhc-i",
-            "t-zell"
+            "mhc-i"
           ]
         },
         {
@@ -9010,5 +9075,5 @@
       "sample_kprim_traps": []
     }
   },
-  "updated_at": 1795862917.3360672
+  "updated_at": 1796112508.6607418
 }

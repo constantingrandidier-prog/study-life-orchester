@@ -4624,14 +4624,67 @@ async function loadBacklogTriage(maxCapacity = 350) {
         queryChunksEl.innerHTML = '';
       }
     }
+
+    // Live warning when existing Anki Filtered Decks trap cards from today's Triage plan
+    const deckBuildLimit = data.deck_build_limit != null
+      ? Number(data.deck_build_limit)
+      : (data.budget_accumulated_cards != null ? Number(data.budget_accumulated_cards) : effectiveTarget);
+    const activeFilteredDecks = Array.isArray(data.active_filtered_decks) ? data.active_filtered_decks : [];
+    const trappedTotal = Number(data.trapped_cards_total || 0);
+    const trappedInPlan = Number(data.trapped_cards_in_plan || 0);
+    const expectedNewCards = data.expected_new_filtered_deck_cards != null
+      ? Number(data.expected_new_filtered_deck_cards)
+      : deckBuildLimit;
+    const filteredAlertEl = document.getElementById('pageTriageFilteredDeckAlert');
+    if (filteredAlertEl) {
+      if (trappedTotal > 0 && activeFilteredDecks.length > 0) {
+        const isBlocking = trappedInPlan > 0;
+        const borderCol = isBlocking ? 'rgba(248, 81, 73, 0.55)' : 'rgba(210, 153, 34, 0.45)';
+        const bgCol = isBlocking ? 'rgba(248, 81, 73, 0.10)' : 'rgba(210, 153, 34, 0.08)';
+        const titleCol = isBlocking ? '#ff7b72' : '#e3b341';
+        const deckBadgesHtml = activeFilteredDecks.map(fd => {
+          const blk = Number(fd.blocked_in_today_plan || 0);
+          const blkTxt = blk > 0
+            ? ` <span style="color:#ff7b72; font-weight:700;">(${blk} aus heutigem Plan!)</span>`
+            : '';
+          return `<span style="font-size:10.5px; background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.12); padding:0.16rem 0.5rem; border-radius:5px; color:#e6edf3;">📂 <strong>${escapeHtml(fd.deck_name)}</strong>: ${fd.total_cards} Karten${blkTxt}</span>`;
+        }).join('');
+        const headlineHtml = isBlocking
+          ? `⚠️ ${trappedInPlan} Karten deines heutigen ${deckBuildLimit}er-Plans stecken noch in bestehenden Anki-Filterstapeln!`
+          : `ℹ️ ${trappedTotal} Karten liegen aktuell noch in bestehenden Anki-Filterstapeln.`;
+        const explainHtml = isBlocking
+          ? `Anki zieht beim Erstellen eines <strong>neuen</strong> Filterstapels niemals Karten aus anderen Filterstapeln. Ohne vorheriges Leeren erhieltest du im neuen Stapel nur ca. <strong>${expectedNewCards} statt ${deckBuildLimit} Karten</strong>.`
+          : `Diese Karten blockieren deinen aktuellen Filter nicht direkt, können aber künftige Triage-Filter kürzen.`;
+        filteredAlertEl.style.display = 'block';
+        filteredAlertEl.innerHTML = `
+          <div style="background:${bgCol}; border:1.5px solid ${borderCol}; border-radius:8px; padding:0.65rem 0.85rem;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.4rem;">
+              <div style="font-size:12px; font-weight:700; color:${titleCol};">${headlineHtml}</div>
+              <button type="button" onclick="emptyActiveAnkiFilteredDecks(this)" class="btn-secondary" style="font-size:10.5px; padding:0.22rem 0.6rem; border-radius:5px; background:rgba(248,81,73,0.22); border:1px solid rgba(248,81,73,0.55); color:#fff; font-weight:600; cursor:pointer;">
+                🧹 Filterstapel sicher leeren (Anki Desktop)
+              </button>
+            </div>
+            <div style="font-size:11px; color:#c9d1d9; margin-bottom:0.45rem; line-height:1.4;">${explainHtml}</div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.4rem;">${deckBadgesHtml}</div>
+            <div style="font-size:10.5px; color:#8b949e;">
+              💡 <strong>Verlustfrei lösen (Desktop &amp; iPad):</strong> Alte Filterstapel erst <strong>Leeren/Löschen</strong> (alle Karten kehren ins Originaldeck zurück!) – oder immer <strong>denselben</strong> Filterstapel per <strong>Optionen → Suche ersetzen → Neu aufbauen</strong> wiederverwenden.
+            </div>
+          </div>
+        `;
+      } else {
+        filteredAlertEl.style.display = 'none';
+        filteredAlertEl.innerHTML = '';
+      }
+    }
+
     if (ipadTipEl) {
       const capLbl = effectiveCap >= 9000
-        ? `${effectiveTarget} (Alle)`
-        : (a1Overflow > 0 ? `${effectiveTarget} (inkl. +${a1Overflow} A1 Vortag-Pflicht)` : String(effectiveCap));
+        ? `${deckBuildLimit} (Alle)`
+        : (a1Overflow > 0 ? `${deckBuildLimit} (inkl. +${a1Overflow} A1 Vortag-Pflicht)` : String(deckBuildLimit));
       const fsrsNote = isSmart
-        ? ' • <span style="color:#79c0ff;">Smart-Filter (<code>prop:r</code>) setzt FSRS in Anki voraus (sonst „📚 Alle Fälligen“ wählen).</span>'
+        ? ' • <span style="color:#79c0ff;">Smart-Filter (<code>prop:r</code>) nutzt FSRS</span>'
         : '';
-      ipadTipEl.innerHTML = `📱 <strong>Tipp iPad (AnkiMobile):</strong> Stapel-Limit im Filterstapel passend auf <strong>${capLbl}</strong> stellen (${selectedSubdeckCount} exakte Vorlesungs-Subdecks im Filter)${fsrsNote}`;
+      ipadTipEl.innerHTML = `📱 <strong>Filterstapel-Einstellung (Desktop &amp; iPad):</strong> Limit auf <strong>${capLbl}</strong> stellen (${selectedSubdeckCount} Subdecks) • Sortierung: <strong>Aufsteigende Intervalle</strong> (A1 &amp; A2 zuerst) • Bestehenden Stapel per <strong>Optionen → Neu aufbauen</strong> aktualisieren${fsrsNote}.`;
     }
     if (pageCoveragePill) {
       const a1Tag = a1Overflow > 0 ? ` • 🔥 +${a1Overflow} A1 Vortag` : '';
@@ -5064,6 +5117,48 @@ function copyAnkiQuery(encodedQuery, btn) {
     prompt('Kopiere diesen Suchbegriff für Anki:', query);
   });
 }
+async function emptyActiveAnkiFilteredDecks(btnEl) {
+  const origText = btnEl ? btnEl.textContent : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.textContent = '⏳ Leere Filterstapel...';
+  }
+  const isLocal = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost');
+  const targetUrl = isLocal
+    ? '/api/v1/schedule/anki/empty-filtered-decks'
+    : 'http://127.0.0.1:8000/api/v1/schedule/anki/empty-filtered-decks';
+  try {
+    const res = await fetch(targetUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+      signal: (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) ? AbortSignal.timeout(20000) : undefined,
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      if (typeof showToast === 'function') {
+        showToast(`✅ ${data.message || 'Filterstapel geleert!'}`);
+      }
+      await loadBacklogTriage(currentTriageBudget);
+      if (typeof loadAnkiDesktopStatus === 'function') loadAnkiDesktopStatus(false);
+      if (typeof loadExamPacing === 'function') loadExamPacing();
+    } else {
+      if (typeof showToast === 'function') {
+        showToast(`⚠️ ${(data && data.message) || 'Konnte Filterstapel nicht automatisch leeren.'}`);
+      }
+    }
+  } catch (err) {
+    if (typeof showToast === 'function') {
+      showToast('📱 Lokales Anki Desktop nicht erreichbar – bitte alte Filterstapel direkt in Anki (Desktop/iPad) leeren oder löschen (verlustfrei!).');
+    }
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.textContent = origText;
+    }
+  }
+}
+
 window.toggleBacklogTriageModal = toggleBacklogTriageModal;
 window.toggleAnkiBacklogTriage = toggleBacklogTriageModal;
 window.setTriageBudget = setTriageBudget;
@@ -5073,6 +5168,7 @@ window.copyPageTriageQuery = copyPageTriageQuery;
 window.copyPageTriageQueryChunk = copyPageTriageQueryChunk;
 window.copyTriageQueryToClipboard = copyTriageQueryToClipboard;
 window.copyAnkiQuery = copyAnkiQuery;
+window.emptyActiveAnkiFilteredDecks = emptyActiveAnkiFilteredDecks;
 
 // ============================================================================
 // PHASE 5: 14-TAGE RETENTIONS-RADAR & WORKLOAD-VORSCHAU

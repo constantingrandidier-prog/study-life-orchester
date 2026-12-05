@@ -3,39 +3,136 @@
     "connected": true,
     "source": "Anki Desktop (Benutzer 1)",
     "target_date": "2026-12-01",
-    "is_today": true,
+    "is_today": false,
     "collection_path": "C:\\Users\\Constantin Grandidie\\AppData\\Roaming\\Anki2\\Benutzer 1\\collection.anki2",
-    "first_review_time": null,
-    "last_review_time": null,
-    "today_reviewed_count": 0,
-    "new_cards_count": 0,
-    "new_cards_opened_count": 0,
+    "first_review_time": "09:06",
+    "last_review_time": "03:46",
+    "today_reviewed_count": 200,
+    "new_cards_count": 200,
+    "new_cards_opened_count": 200,
     "new_cards_in_learning_count": 0,
-    "repetition_cards_count": 0,
-    "total_reviews_count": 0,
-    "today_time_minutes": 0.0,
-    "today_session_time_minutes": 0.0,
-    "effective_study_minutes": 0.0,
-    "today_lapses_count": 0,
-    "today_new_count": 0,
-    "today_review_count": 0,
-    "today_deck_breakdown": {},
-    "new_by_deck": {},
-    "new_opened_by_deck": {},
-    "rep_by_deck": {},
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
-    "due_today_count": 2105,
-    "due_reviews_count": 2105,
-    "cumulative_cards_learned": 5902,
+    "repetition_cards_count": 699,
+    "total_reviews_count": 1305,
+    "today_time_minutes": 293.0,
+    "today_session_time_minutes": 360.1,
+    "effective_study_minutes": 360.1,
+    "today_lapses_count": 389,
+    "today_new_count": 200,
+    "today_review_count": 699,
+    "today_deck_breakdown": {
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 14,
+      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 16,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 2,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 15,
+      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 14,
+      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 9,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Abschluss": 18,
+      "TB Atmung :: Loffing :: Lunge / Loffing": 1,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 457,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu": 13,
+      "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger": 18,
+      "TB Atmung :: Loffing :: Atemmuskulatur / Loffing": 117,
+      "TB Atmung :: Einführung und Abschluss Atmung": 12,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu": 10,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu": 11,
+      "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen": 28,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing": 122,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu": 11,
+      "TB Blut/Immunsystem :: Manatschal :: 2 CO2-Transport": 19,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Kreislauf-Übersicht / Kurtcuoglu": 6,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Einführung": 7,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu": 8,
+      "TB Blut/Immunsystem :: Manatschal :: 3 Blutgerinnung": 32,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu": 6,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu": 3,
+      "TB Herz-Kreislauf :: Kurtcuoglu": 1,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung": 4,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 9,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 13,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 137,
+      "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 5,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 14,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann": 12,
+      "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 15,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 21,
+      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 17,
+      "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing": 53,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu": 7,
+      "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing": 28
+    },
+    "new_by_deck": {
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 179,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 7,
+      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 3,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Abschluss": 2,
+      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 2,
+      "TB Atmung :: Loffing :: Lunge / Loffing": 1,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 4,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 1,
+      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 1
+    },
+    "new_opened_by_deck": {
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 179,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 7,
+      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 3,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Abschluss": 2,
+      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 2,
+      "TB Atmung :: Loffing :: Lunge / Loffing": 1,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 4,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 1,
+      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 1
+    },
+    "rep_by_deck": {
+      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 12,
+      "TB Blut/Immunsystem :: Manatschal :: 3 Blutgerinnung": 26,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 8,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 17,
+      "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing": 39,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Abschluss": 13,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 100,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu": 8,
+      "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing": 22,
+      "TB Atmung :: Loffing :: Atemmuskulatur / Loffing": 100,
+      "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger": 10,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu": 6,
+      "TB Atmung :: Einführung und Abschluss Atmung": 10,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu": 9,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 11,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu": 3,
+      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 16,
+      "TB Blut/Immunsystem :: Manatschal :: 2 CO2-Transport": 13,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing": 104,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Kreislauf-Übersicht / Kurtcuoglu": 5,
+      "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 4,
+      "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 15,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann": 12,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu": 7,
+      "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen": 18,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 12,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu": 7,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 8,
+      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 7,
+      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 7,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Einführung": 7,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung": 3,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 48,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu": 5,
+      "TB Herz-Kreislauf :: Kurtcuoglu": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu": 6
+    },
+    "yesterday_reviewed_count": 200,
+    "yesterday_new_cards_count": 200,
+    "yesterday_new_opened_count": 200,
+    "yesterday_repetition_cards_count": 699,
+    "yesterday_total_reviews_count": 1305,
+    "yesterday_time_minutes": 292,
+    "due_today_count": 699,
+    "due_reviews_count": 699,
+    "cumulative_cards_learned": 6102,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 69.8,
     "curriculum_snapshot": [],
-    "due_tomorrow_count": 244,
+    "due_tomorrow_count": 391,
     "due_tomorrow_deck_breakdown": {
       "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich": 1,
       "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese": 5,
@@ -58,25 +155,26 @@
       "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu": 2,
       "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu": 1,
       "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu": 3,
-      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 2,
-      "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing": 4,
-      "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 3,
+      "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing": 6,
+      "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing": 2,
       "TB Atmung :: Loffing :: Atemmuskulatur / Loffing": 6,
       "TB Atmung :: Loffing :: Lunge / Loffing": 6,
       "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu": 1,
-      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing": 1,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing": 2,
       "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing": 11,
-      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 13,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 45,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 104,
       "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler": 5,
-      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 13,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 17,
       "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 1,
-      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 33,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 34,
       "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann": 13,
-      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 8,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 7,
       "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel": 15,
-      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 3,
+      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 4,
       "TB Verdauung :: Lukic :: 1 Kaumuskelbeschwerden ⚫": 3,
-      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 7,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 8,
       "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 7,
       "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 3,
       "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 7,
@@ -94,20 +192,24 @@
     },
     "due_tomorrow_topics": [
       {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann",
+        "count": 104
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "count": 45
+      },
+      {
         "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann",
-        "count": 33
+        "count": 34
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann",
+        "count": 17
       },
       {
         "deck": "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel",
         "count": 15
-      },
-      {
-        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
-        "count": 13
-      },
-      {
-        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann",
-        "count": 13
       },
       {
         "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann",
@@ -118,11 +220,11 @@
         "count": 11
       },
       {
-        "deck": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
+        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
         "count": 8
       },
       {
-        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
+        "deck": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
         "count": 7
       },
       {
@@ -139,6 +241,10 @@
       },
       {
         "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu",
+        "count": 6
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing",
         "count": 6
       },
       {
@@ -170,7 +276,7 @@
         "count": 5
       },
       {
-        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing",
+        "deck": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
         "count": 4
       },
       {
@@ -198,7 +304,7 @@
         "count": 3
       },
       {
-        "deck": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu",
         "count": 3
       },
       {
@@ -230,7 +336,11 @@
         "count": 2
       },
       {
-        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu",
+        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing",
+        "count": 2
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing",
         "count": 2
       },
       {
@@ -274,15 +384,7 @@
         "count": 1
       },
       {
-        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing",
-        "count": 1
-      },
-      {
         "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu",
-        "count": 1
-      },
-      {
-        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing",
         "count": 1
       },
       {
@@ -310,7 +412,88 @@
         "count": 1
       }
     ],
-    "recent_reviews_sample": [],
+    "recent_reviews_sample": [
+      {
+        "time": "03:46:42",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Neu",
+        "front": "Merkmale der oberen Enge des Oesophagus?"
+      },
+      {
+        "time": "03:46:36",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Neu",
+        "front": "Wie lang ist der Oesophagus insgesamt?"
+      },
+      {
+        "time": "03:46:33",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Neu",
+        "front": "Merkmale der Pars abdominalis des Oesophagus?"
+      },
+      {
+        "time": "03:46:21",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Neu",
+        "front": "Wie weit ist der Oesophagus normalerweise?"
+      },
+      {
+        "time": "03:46:17",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Neu",
+        "front": "Merkmale der Pars cervicalis des Oesophagus?"
+      },
+      {
+        "time": "03:46:08",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Neu",
+        "front": "In welche Anteile kann der Oesophagus eingeteilt werden?"
+      },
+      {
+        "time": "03:45:41",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Neu",
+        "front": "Merkmale der Pars thoracica des Oesophagus?"
+      },
+      {
+        "time": "03:45:28",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 1,
+        "ease_label": "Nochmal",
+        "type_label": "Neu",
+        "front": "Merkmale der oberen Enge des Oesophagus?"
+      },
+      {
+        "time": "03:44:47",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 1,
+        "ease_label": "Nochmal",
+        "type_label": "Neu",
+        "front": "Wie weit ist der Oesophagus normalerweise?"
+      },
+      {
+        "time": "03:44:40",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 1,
+        "ease_label": "Nochmal",
+        "type_label": "Neu",
+        "front": "Wie lang ist der Oesophagus insgesamt?"
+      }
+    ],
     "due_tomorrow_sample": [
       {
         "card_id": 1598803349729,
@@ -388,13 +571,13 @@
         "front": "Was gehört zu den Erythrozytenindizes?"
       }
     ],
-    "last_sync_timestamp": "2026-12-01T09:29:03.735969",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-02T23:59:02.485331",
+    "current_day_index": 436,
     "target_day_index": 435,
     "next_day_index": 436
   },
-  "_latest_target_date": "2026-12-01",
-  "_updated_at": "2026-12-01T09:29:03.940415",
+  "_latest_target_date": "2026-12-05",
+  "_updated_at": "2026-12-05T11:05:20.024156",
   "2099-01-01": {
     "target_date": "2099-01-01",
     "today_reviewed_count": 25,
@@ -465,11 +648,11 @@
     "yesterday_time_minutes": 104,
     "due_today_count": 326,
     "due_reviews_count": 326,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6002,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 68.7,
     "curriculum_snapshot": [],
-    "due_tomorrow_count": 394,
+    "due_tomorrow_count": 182,
     "due_tomorrow_deck_breakdown": {
       "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich": 6,
       "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese": 5,
@@ -490,7 +673,7 @@
       "TB Herz-Kreislauf :: Loffing :: Arterien, Arteriolen, Kapillaren, Venulen und Venensystem / Loffing": 1,
       "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu": 3,
       "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu": 2,
-      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 5,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 1,
       "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing": 4,
       "TB Atmung :: Loffing :: Lunge / Loffing": 9,
       "TB Atmung :: Loffing :: Atemmuskulatur / Loffing": 6,
@@ -499,79 +682,47 @@
       "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu": 2,
       "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing": 4,
       "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing": 1,
-      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 100,
-      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 48,
       "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler": 5,
-      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 10,
-      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 10,
-      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 10,
-      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann": 29,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 8,
+      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 4,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 2,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann": 17,
       "TB Blut/Immunsystem :: Manatschal :: 1 Myoglobin, Hämoglobin 🟢": 3,
-      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 8,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 1,
       "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel": 13,
-      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 6,
       "TB Verdauung :: Lukic :: 1 Kaumuskelbeschwerden ⚫": 7,
-      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 12,
-      "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 9,
-      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 1,
-      "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 7,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 3,
+      "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 5,
+      "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 4,
       "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 1 fettlösliche Vitamine 🟢": 2,
       "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 11,
-      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 5,
+      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 4,
       "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Einführung": 1,
       "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Das angeborene und erworbene Immunsystem": 2,
       "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Rekombination adaptiver Immunrezeptoren": 1,
-      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung": 5,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung": 4,
       "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Immuntoleranz": 2,
       "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Autoimmunität und Entzündung": 1
     },
     "due_tomorrow_topics": [
       {
-        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
-        "count": 100
-      },
-      {
-        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann",
-        "count": 48
-      },
-      {
         "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann",
-        "count": 29
+        "count": 17
       },
       {
         "deck": "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel",
         "count": 13
       },
       {
-        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
-        "count": 12
-      },
-      {
         "deck": "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢",
         "count": 11
-      },
-      {
-        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann",
-        "count": 10
-      },
-      {
-        "deck": "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler",
-        "count": 10
-      },
-      {
-        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann",
-        "count": 10
       },
       {
         "deck": "TB Atmung :: Loffing :: Lunge / Loffing",
         "count": 9
       },
       {
-        "deck": "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel",
-        "count": 9
-      },
-      {
-        "deck": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann",
         "count": 8
       },
       {
@@ -583,19 +734,11 @@
         "count": 7
       },
       {
-        "deck": "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme",
-        "count": 7
-      },
-      {
         "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
         "count": 6
       },
       {
         "deck": "TB Atmung :: Loffing :: Atemmuskulatur / Loffing",
-        "count": 6
-      },
-      {
-        "deck": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
         "count": 6
       },
       {
@@ -607,19 +750,11 @@
         "count": 5
       },
       {
-        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu",
-        "count": 5
-      },
-      {
         "deck": "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler",
         "count": 5
       },
       {
-        "deck": "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf",
-        "count": 5
-      },
-      {
-        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung",
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel",
         "count": 5
       },
       {
@@ -639,6 +774,22 @@
         "count": 4
       },
       {
+        "deck": "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler",
+        "count": 4
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme",
+        "count": 4
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung",
+        "count": 4
+      },
+      {
         "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
         "count": 3
       },
@@ -648,6 +799,10 @@
       },
       {
         "deck": "TB Blut/Immunsystem :: Manatschal :: 1 Myoglobin, Hämoglobin 🟢",
+        "count": 3
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
         "count": 3
       },
       {
@@ -672,6 +827,10 @@
       },
       {
         "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann",
         "count": 2
       },
       {
@@ -715,6 +874,10 @@
         "count": 1
       },
       {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu",
+        "count": 1
+      },
+      {
         "deck": "TB Herz-Kreislauf :: Loffing :: Lymphsystem / Loffing",
         "count": 1
       },
@@ -723,7 +886,7 @@
         "count": 1
       },
       {
-        "deck": "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫",
+        "deck": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
         "count": 1
       },
       {
@@ -898,7 +1061,7 @@
         "front": "Was für Zellen enthält das Transplantat hämatopoetischer Zellen?Was verursachen diese?"
       }
     ],
-    "last_sync_timestamp": "2026-12-01T09:29:03.059789",
+    "last_sync_timestamp": "2026-12-01T23:59:03.221872",
     "current_day_index": 435,
     "target_day_index": 434,
     "next_day_index": 435
@@ -955,17 +1118,17 @@
       "TB Blut/Immunsystem :: Einführung und Abschluss": 4,
       "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger": 5
     },
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
     "due_today_count": 239,
     "due_reviews_count": 239,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6352,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 72.7,
     "curriculum_snapshot": [],
     "due_tomorrow_count": 0,
     "due_tomorrow_deck_breakdown": {},
@@ -1053,8 +1216,8 @@
       }
     ],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-01T09:28:19.649155",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-05T11:04:08.937105",
+    "current_day_index": 439,
     "target_day_index": 366,
     "next_day_index": 367
   },
@@ -1102,17 +1265,17 @@
       "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese": 20,
       "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen": 1
     },
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
     "due_today_count": 146,
     "due_reviews_count": 146,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6352,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 72.7,
     "curriculum_snapshot": [],
     "due_tomorrow_count": 0,
     "due_tomorrow_deck_breakdown": {},
@@ -1200,8 +1363,8 @@
       }
     ],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-01T09:28:03.493399",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-05T11:03:45.673984",
+    "current_day_index": 439,
     "target_day_index": 361,
     "next_day_index": 362
   },
@@ -1229,25 +1392,25 @@
     "new_by_deck": {},
     "new_opened_by_deck": {},
     "rep_by_deck": {},
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
     "due_today_count": 0,
     "due_reviews_count": 0,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6352,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 72.7,
     "curriculum_snapshot": [],
     "due_tomorrow_count": 0,
     "due_tomorrow_deck_breakdown": {},
     "due_tomorrow_topics": [],
     "recent_reviews_sample": [],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-01T09:27:54.354776",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-05T11:03:28.063092",
+    "current_day_index": 439,
     "target_day_index": 368,
     "next_day_index": 369
   },
@@ -1287,17 +1450,17 @@
       "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger": 22
     },
     "rep_by_deck": {},
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
     "due_today_count": 306,
     "due_reviews_count": 306,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6352,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 72.7,
     "curriculum_snapshot": [],
     "due_tomorrow_count": 0,
     "due_tomorrow_deck_breakdown": {},
@@ -1385,8 +1548,8 @@
       }
     ],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-01T09:28:02.463161",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-05T11:03:44.078131",
+    "current_day_index": 439,
     "target_day_index": 357,
     "next_day_index": 358
   },
@@ -1429,17 +1592,17 @@
       "TB Blut/Immunsystem :: Einführung und Abschluss": 23,
       "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger": 12
     },
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
     "due_today_count": 85,
     "due_reviews_count": 85,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6352,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 72.7,
     "curriculum_snapshot": [],
     "due_tomorrow_count": 0,
     "due_tomorrow_deck_breakdown": {},
@@ -1527,8 +1690,8 @@
       }
     ],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-01T09:28:31.182179",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-05T11:04:21.536256",
+    "current_day_index": 439,
     "target_day_index": 358,
     "next_day_index": 359
   },
@@ -1570,17 +1733,17 @@
       "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese": 26,
       "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich": 39
     },
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
     "due_today_count": 102,
     "due_reviews_count": 102,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6352,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 72.7,
     "curriculum_snapshot": [],
     "due_tomorrow_count": 0,
     "due_tomorrow_deck_breakdown": {},
@@ -1668,8 +1831,8 @@
       }
     ],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-01T09:28:19.043425",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-05T11:04:08.295419",
+    "current_day_index": 439,
     "target_day_index": 359,
     "next_day_index": 360
   },
@@ -1717,17 +1880,17 @@
       "TB Blut/Immunsystem :: Einführung und Abschluss": 4,
       "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger": 16
     },
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
     "due_today_count": 70,
     "due_reviews_count": 70,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6352,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 72.7,
     "curriculum_snapshot": [],
     "due_tomorrow_count": 0,
     "due_tomorrow_deck_breakdown": {},
@@ -1815,8 +1978,8 @@
       }
     ],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-01T09:27:58.560705",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-05T11:03:37.066288",
+    "current_day_index": 439,
     "target_day_index": 360,
     "next_day_index": 361
   },
@@ -1928,17 +2091,17 @@
       "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu": 2,
       "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu": 2
     },
-    "yesterday_reviewed_count": 124,
-    "yesterday_new_cards_count": 124,
-    "yesterday_new_opened_count": 124,
-    "yesterday_repetition_cards_count": 326,
-    "yesterday_total_reviews_count": 670,
-    "yesterday_time_minutes": 104,
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
     "due_today_count": 348,
     "due_reviews_count": 348,
-    "cumulative_cards_learned": 5902,
+    "cumulative_cards_learned": 6352,
     "total_curriculum_cards": 8740,
-    "curriculum_progress_pct": 67.5,
+    "curriculum_progress_pct": 72.7,
     "curriculum_snapshot": [],
     "due_tomorrow_count": 0,
     "due_tomorrow_deck_breakdown": {},
@@ -2026,9 +2189,1530 @@
       }
     ],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-01T09:28:17.656325",
-    "current_day_index": 435,
+    "last_sync_timestamp": "2026-12-05T11:04:06.687499",
+    "current_day_index": 439,
     "target_day_index": 396,
     "next_day_index": 397
+  },
+  "2026-12-02": {
+    "connected": true,
+    "source": "Anki Desktop (Benutzer 1)",
+    "target_date": "2026-12-02",
+    "is_today": false,
+    "collection_path": "C:\\Users\\Constantin Grandidie\\AppData\\Roaming\\Anki2\\Benutzer 1\\collection.anki2",
+    "first_review_time": null,
+    "last_review_time": null,
+    "today_reviewed_count": 0,
+    "new_cards_count": 0,
+    "new_cards_opened_count": 0,
+    "new_cards_in_learning_count": 0,
+    "repetition_cards_count": 0,
+    "total_reviews_count": 0,
+    "today_time_minutes": 0.0,
+    "today_session_time_minutes": 0.0,
+    "effective_study_minutes": 0.0,
+    "today_lapses_count": 0,
+    "today_new_count": 0,
+    "today_review_count": 0,
+    "today_deck_breakdown": {},
+    "new_by_deck": {},
+    "new_opened_by_deck": {},
+    "rep_by_deck": {},
+    "yesterday_reviewed_count": 0,
+    "yesterday_new_cards_count": 0,
+    "yesterday_new_opened_count": 0,
+    "yesterday_repetition_cards_count": 0,
+    "yesterday_total_reviews_count": 0,
+    "yesterday_time_minutes": 0.0,
+    "due_today_count": 0,
+    "due_reviews_count": 0,
+    "cumulative_cards_learned": 6102,
+    "total_curriculum_cards": 8740,
+    "curriculum_progress_pct": 69.8,
+    "curriculum_snapshot": [],
+    "due_tomorrow_count": 356,
+    "due_tomorrow_deck_breakdown": {
+      "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich": 6,
+      "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese": 3,
+      "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli": 3,
+      "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli": 5,
+      "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2": 2,
+      "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger": 2,
+      "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger": 1,
+      "TB Blut/Immunsystem :: Manatschal :: 2 CO2-Transport": 4,
+      "TB Blut/Immunsystem :: Stockmann :: Thymus und lymphatisches System / Ullrich": 7,
+      "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen": 3,
+      "TB Blut/Immunsystem :: Manatschal :: 3 Blutgerinnung": 3,
+      "TB Herz-Kreislauf :: Loffing :: Herzwand / Loffing": 2,
+      "TB Herz-Kreislauf :: Loffing :: Gefässversorgung und Innervation des Herzens / Loffing": 3,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu": 2,
+      "TB Herz-Kreislauf :: Loffing :: Arterien, Arteriolen, Kapillaren, Venulen und Venensystem / Loffing": 3,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu": 3,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 5,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu": 1,
+      "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing": 7,
+      "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing": 3,
+      "TB Atmung :: Loffing :: Lunge / Loffing": 2,
+      "TB Atmung :: Loffing :: Atemmuskulatur / Loffing": 9,
+      "TB Herz-Kreislauf :: Loffing :: Lymphsystem / Loffing": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu": 2,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing": 5,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing": 6,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 41,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 70,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 7,
+      "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler": 5,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 9,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 19,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann": 26,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 8,
+      "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel": 14,
+      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 3,
+      "TB Verdauung :: Lukic :: 1 Kaumuskelbeschwerden ⚫": 2,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 7,
+      "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 3,
+      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 6,
+      "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 13,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 6,
+      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 5,
+      "TB Atmung :: Einführung und Abschluss Atmung": 1,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Das angeborene und erworbene Immunsystem": 1,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Rekombination adaptiver Immunrezeptoren": 3,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung": 4,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Immuntoleranz": 2,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Autoimmunität und Entzündung": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu": 1,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Abschluss": 1,
+      "TB Verdauung :: Dutzler :: Ernährung / Dutzler": 1,
+      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 3
+    },
+    "due_tomorrow_topics": [
+      {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann",
+        "count": 70
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "count": 41
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann",
+        "count": 26
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann",
+        "count": 19
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel",
+        "count": 14
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme",
+        "count": 13
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Atemmuskulatur / Loffing",
+        "count": 9
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann",
+        "count": 9
+      },
+      {
+        "deck": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
+        "count": 8
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Thymus und lymphatisches System / Ullrich",
+        "count": 7
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing",
+        "count": 7
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "count": 7
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
+        "count": 7
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "count": 6
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing",
+        "count": 6
+      },
+      {
+        "deck": "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫",
+        "count": 6
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢",
+        "count": 6
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "count": 5
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu",
+        "count": 5
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing",
+        "count": 5
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler",
+        "count": 5
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf",
+        "count": 5
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Manatschal :: 2 CO2-Transport",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Manatschal :: 3 Blutgerinnung",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Gefässversorgung und Innervation des Herzens / Loffing",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Arterien, Arteriolen, Kapillaren, Venulen und Venensystem / Loffing",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu",
+        "count": 3
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing",
+        "count": 3
+      },
+      {
+        "deck": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
+        "count": 3
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Rekombination adaptiver Immunrezeptoren",
+        "count": 3
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Herzwand / Loffing",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Lunge / Loffing",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Verdauung :: Lukic :: 1 Kaumuskelbeschwerden ⚫",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Immuntoleranz",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Lymphsystem / Loffing",
+        "count": 1
+      },
+      {
+        "deck": "TB Atmung :: Einführung und Abschluss Atmung",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Das angeborene und erworbene Immunsystem",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Autoimmunität und Entzündung",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Abschluss",
+        "count": 1
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Ernährung / Dutzler",
+        "count": 1
+      }
+    ],
+    "recent_reviews_sample": [],
+    "due_tomorrow_sample": [
+      {
+        "card_id": 1598803349699,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "MCV (Mean Corpuscular Volume) eines einzelnen Erythrozyten?"
+      },
+      {
+        "card_id": 1598803349727,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Wie lange verweilen die Granulozyten im Knochenmark?"
+      },
+      {
+        "card_id": 1598806049891,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Merkmale der neutrophilen Granulozyten- <2 Segmente -> {{c1::jung (stabkernig).}}- 2-5 Seg"
+      },
+      {
+        "card_id": 1598814823684,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Schritte der Phagozytose1. {{c1::Opsonierung}}:- {{c1::Beladen des Mikroorganismus mit Ant"
+      },
+      {
+        "card_id": 1600618474383,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese",
+        "front": "Was entsteht nach dem ersten Differenzierungsschritt der hämapoetischen Stammzellen?"
+      },
+      {
+        "card_id": 1600618728439,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese",
+        "front": "Welche Zelltypen können sich aus myeloischen Stammzellen bilden? Welche Vorstufen?"
+      },
+      {
+        "card_id": 1600619351457,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese",
+        "front": "Welche beiden Leukozyten haben einen gemeinsamen Vorgänger?"
+      },
+      {
+        "card_id": 1600700241427,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "front": "Woher stammen dendritische Zellen/ wo werden sie produziert?"
+      },
+      {
+        "card_id": 1600702725921,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "front": "Wann findet die Antigenpräs. mit MHC-I Molekülen statt?"
+      },
+      {
+        "card_id": 1600703588766,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "front": "Welche Zellen sind in der Erkennungsphase einer typischen akuten Infektion aktiv? paste-c7"
+      },
+      {
+        "card_id": 1600704941990,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Innate/angeborene vs Adaptive/erworbene ImmunitätWelche Zellen gehören wozu?"
+      },
+      {
+        "card_id": 1600719591309,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Was genau bewirkt die Bindung von IL-2 an seinen Rezeptor?"
+      },
+      {
+        "card_id": 1600719713374,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Was ist die Funktion der Sezernierung und Bindung von IL-2 bei der Aktivierung einer T-Zel"
+      },
+      {
+        "card_id": 1600785418326,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Was passiert in einer durch TNF-a, IFN-g oder CD40/CD40L aktivierten Makrophage?"
+      },
+      {
+        "card_id": 1600786395236,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Was macht IL-12?"
+      }
+    ],
+    "last_sync_timestamp": "2026-12-03T23:59:02.594372",
+    "current_day_index": 437,
+    "target_day_index": 436,
+    "next_day_index": 437
+  },
+  "2026-12-03": {
+    "connected": true,
+    "source": "Anki Desktop (Benutzer 1)",
+    "target_date": "2026-12-03",
+    "is_today": false,
+    "collection_path": "C:\\Users\\Constantin Grandidie\\AppData\\Roaming\\Anki2\\Benutzer 1\\collection.anki2",
+    "first_review_time": null,
+    "last_review_time": null,
+    "today_reviewed_count": 0,
+    "new_cards_count": 0,
+    "new_cards_opened_count": 0,
+    "new_cards_in_learning_count": 0,
+    "repetition_cards_count": 0,
+    "total_reviews_count": 0,
+    "today_time_minutes": 0.0,
+    "today_session_time_minutes": 0.0,
+    "effective_study_minutes": 0.0,
+    "today_lapses_count": 0,
+    "today_new_count": 0,
+    "today_review_count": 0,
+    "today_deck_breakdown": {},
+    "new_by_deck": {},
+    "new_opened_by_deck": {},
+    "rep_by_deck": {},
+    "yesterday_reviewed_count": 0,
+    "yesterday_new_cards_count": 0,
+    "yesterday_new_opened_count": 0,
+    "yesterday_repetition_cards_count": 0,
+    "yesterday_total_reviews_count": 0,
+    "yesterday_time_minutes": 0.0,
+    "due_today_count": 0,
+    "due_reviews_count": 0,
+    "cumulative_cards_learned": 6252,
+    "total_curriculum_cards": 8740,
+    "curriculum_progress_pct": 71.5,
+    "curriculum_snapshot": [],
+    "due_tomorrow_count": 365,
+    "due_tomorrow_deck_breakdown": {
+      "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich": 4,
+      "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese": 2,
+      "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli": 2,
+      "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli": 3,
+      "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2": 4,
+      "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger": 5,
+      "TB Blut/Immunsystem :: Manatschal :: 2 CO2-Transport": 4,
+      "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen": 2,
+      "TB Blut/Immunsystem :: Manatschal :: 3 Blutgerinnung": 3,
+      "TB Blut/Immunsystem :: Stockmann :: Thymus und lymphatisches System / Ullrich": 5,
+      "TB Herz-Kreislauf :: Loffing :: Herzstruktur / Loffing": 2,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu": 3,
+      "TB Herz-Kreislauf :: Loffing :: Arterien, Arteriolen, Kapillaren, Venulen und Venensystem / Loffing": 4,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu": 4,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu": 2,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu": 3,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu": 2,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 3,
+      "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing": 4,
+      "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing": 3,
+      "TB Atmung :: Loffing :: Lunge / Loffing": 5,
+      "TB Atmung :: Loffing :: Atemmuskulatur / Loffing": 8,
+      "TB Herz-Kreislauf :: Loffing :: Lymphsystem / Loffing": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu": 3,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu": 2,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing": 6,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing": 11,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 22,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 111,
+      "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler": 4,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 2,
+      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 3,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 24,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann": 16,
+      "TB Blut/Immunsystem :: Manatschal :: 1 Myoglobin, Hämoglobin 🟢": 1,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 8,
+      "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel": 10,
+      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 12,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 7,
+      "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 6,
+      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 3,
+      "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 8,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 1 fettlösliche Vitamine 🟢": 2,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 6,
+      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 4,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Einführung": 1,
+      "TB Blut/Immunsystem :: Einführung und Abschluss": 1,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Das angeborene und erworbene Immunsystem": 3,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung": 1,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Immuntoleranz": 4,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Autoimmunität und Entzündung": 4,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Monoklonale Antikörper in Diagnostik und Therapie": 1
+    },
+    "due_tomorrow_topics": [
+      {
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "count": 111
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann",
+        "count": 24
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "count": 22
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann",
+        "count": 16
+      },
+      {
+        "deck": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
+        "count": 12
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing",
+        "count": 11
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel",
+        "count": 10
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Atemmuskulatur / Loffing",
+        "count": 8
+      },
+      {
+        "deck": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
+        "count": 8
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme",
+        "count": 8
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
+        "count": 7
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing",
+        "count": 6
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel",
+        "count": 6
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢",
+        "count": 6
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger",
+        "count": 5
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Thymus und lymphatisches System / Ullrich",
+        "count": 5
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Lunge / Loffing",
+        "count": 5
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Manatschal :: 2 CO2-Transport",
+        "count": 4
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Arterien, Arteriolen, Kapillaren, Venulen und Venensystem / Loffing",
+        "count": 4
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu",
+        "count": 4
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing",
+        "count": 4
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler",
+        "count": 4
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Immuntoleranz",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Autoimmunität und Entzündung",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Manatschal :: 3 Blutgerinnung",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu",
+        "count": 3
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu",
+        "count": 3
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler",
+        "count": 3
+      },
+      {
+        "deck": "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Das angeborene und erworbene Immunsystem",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Herzstruktur / Loffing",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann",
+        "count": 2
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 1 fettlösliche Vitamine 🟢",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Lymphsystem / Loffing",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Manatschal :: 1 Myoglobin, Hämoglobin 🟢",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Einführung",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Einführung und Abschluss",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Monoklonale Antikörper in Diagnostik und Therapie",
+        "count": 1
+      }
+    ],
+    "recent_reviews_sample": [],
+    "due_tomorrow_sample": [
+      {
+        "card_id": 1598803349700,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Aus welchen Bestandteilen setzt sich das Blutvolumen zusammen?"
+      },
+      {
+        "card_id": 1598803349718,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Welche Funktion haben Leukozyten?"
+      },
+      {
+        "card_id": 1598803349741,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Wie werden neutrophile Granulozyten gesteuert bzw. angelockt?"
+      },
+      {
+        "card_id": 1598803349754,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Welche 3 Typen von \"NETs\" unterscheidet man?"
+      },
+      {
+        "card_id": 1600619657547,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese",
+        "front": "Wie nennt man die Bildung von Thrombozyten?"
+      },
+      {
+        "card_id": 1600699280623,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "front": "Nenne Beispiele für Komplement/antimikrobielle Proteine (4 Ebenen von Schutzmechanismen vo"
+      },
+      {
+        "card_id": 1600703211823,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "front": "Was passiert in der Effektorphase der adaptiven Immunantwort?"
+      },
+      {
+        "card_id": 1600704897043,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Innate/angeborene vs Adaptive/erworbene ImmunitätZelluläre und humorale Komponente"
+      },
+      {
+        "card_id": 1600785923900,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Nenne 5 Stoffe, die von Makrophagen freigesetzt werden. Was ist speziell an Makrophagen im"
+      },
+      {
+        "card_id": 1600786583368,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "CD4-T-Zellen differenzieren sich zu ... "
+      },
+      {
+        "card_id": 1600934056954,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "front": "Wie wird die Erstaktivierung der B-Zelle ausgelöst? (T-zell-abhängige Akivation)"
+      },
+      {
+        "card_id": 1600935535975,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "front": "Inwiefern sind Komplemente den Antikörpern ähnlich?"
+      },
+      {
+        "card_id": 1600947817886,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "front": "Wie wird die Stammzelltransplantation durchgeführt?"
+      },
+      {
+        "card_id": 1601036762862,
+        "deck": "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger",
+        "front": "Welches sind die Reduktionsstoffe der Erythrozyten und wofür sind sie wichtig?"
+      },
+      {
+        "card_id": 1601036762869,
+        "deck": "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger",
+        "front": "Was ist der MCH?"
+      }
+    ],
+    "last_sync_timestamp": "2026-12-04T23:59:02.907728",
+    "current_day_index": 438,
+    "target_day_index": 437,
+    "next_day_index": 438
+  },
+  "2026-12-04": {
+    "connected": true,
+    "source": "Anki Desktop (Benutzer 1)",
+    "target_date": "2026-12-04",
+    "is_today": false,
+    "collection_path": "C:\\Users\\Constantin Grandidie\\AppData\\Roaming\\Anki2\\Benutzer 1\\collection.anki2",
+    "first_review_time": "14:30",
+    "last_review_time": "17:40",
+    "today_reviewed_count": 100,
+    "new_cards_count": 100,
+    "new_cards_opened_count": 100,
+    "new_cards_in_learning_count": 0,
+    "repetition_cards_count": 408,
+    "total_reviews_count": 767,
+    "today_time_minutes": 145.8,
+    "today_session_time_minutes": 173.8,
+    "effective_study_minutes": 173.8,
+    "today_lapses_count": 273,
+    "today_new_count": 100,
+    "today_review_count": 408,
+    "today_deck_breakdown": {
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 236,
+      "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler": 6,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Dünndarm / Stockmann": 67,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 146,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 39,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 273
+    },
+    "new_by_deck": {
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 69,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Dünndarm / Stockmann": 31
+    },
+    "new_opened_by_deck": {
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 69,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Dünndarm / Stockmann": 31
+    },
+    "rep_by_deck": {
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 175,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 105,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 89,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 34,
+      "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler": 5
+    },
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
+    "due_today_count": 408,
+    "due_reviews_count": 408,
+    "cumulative_cards_learned": 6352,
+    "total_curriculum_cards": 8740,
+    "curriculum_progress_pct": 72.7,
+    "curriculum_snapshot": [],
+    "due_tomorrow_count": 502,
+    "due_tomorrow_deck_breakdown": {
+      "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich": 5,
+      "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli": 3,
+      "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli": 2,
+      "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2": 3,
+      "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger": 4,
+      "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger": 2,
+      "TB Blut/Immunsystem :: Manatschal :: 2 CO2-Transport": 2,
+      "TB Blut/Immunsystem :: Stockmann :: Thymus und lymphatisches System / Ullrich": 4,
+      "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen": 6,
+      "TB Blut/Immunsystem :: Manatschal :: 3 Blutgerinnung": 3,
+      "TB Herz-Kreislauf :: Loffing :: Herzstruktur / Loffing": 4,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Kreislauf-Übersicht / Kurtcuoglu": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu": 3,
+      "TB Herz-Kreislauf :: Loffing :: Gefässversorgung und Innervation des Herzens / Loffing": 2,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu": 8,
+      "TB Herz-Kreislauf :: Loffing :: Arterien, Arteriolen, Kapillaren, Venulen und Venensystem / Loffing": 3,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu": 2,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu": 2,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu": 2,
+      "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing": 2,
+      "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing": 1,
+      "TB Atmung :: Loffing :: Lunge / Loffing": 8,
+      "TB Atmung :: Loffing :: Atemmuskulatur / Loffing": 12,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu": 4,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu": 2,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing": 9,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing": 11,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 61,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 84,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 69,
+      "TB Verdauung :: Dutzler :: Ernährung / Dutzler": 1,
+      "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler": 3,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Dünndarm / Stockmann": 24,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann": 6,
+      "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler": 6,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 21,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann": 10,
+      "TB Blut/Immunsystem :: Manatschal :: 1 Myoglobin, Hämoglobin 🟢": 2,
+      "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine": 5,
+      "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel": 13,
+      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 17,
+      "TB Verdauung :: Lukic :: 1 Kaumuskelbeschwerden ⚫": 1,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine": 8,
+      "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 11,
+      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 3,
+      "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 9,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 17,
+      "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf": 5,
+      "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 1 fettlösliche Vitamine 🟢": 1,
+      "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Abschluss": 2,
+      "TB Blut/Immunsystem :: Einführung und Abschluss": 2,
+      "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese": 1,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Das angeborene und erworbene Immunsystem": 1,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Rekombination adaptiver Immunrezeptoren": 2,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung": 2,
+      "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Autoimmunität und Entzündung": 2,
+      "TB Atmung :: Einführung und Abschluss Atmung": 1
+    },
+    "due_tomorrow_topics": [
+      {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann",
+        "count": 84
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "count": 69
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "count": 61
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Dünndarm / Stockmann",
+        "count": 24
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann",
+        "count": 21
+      },
+      {
+        "deck": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
+        "count": 17
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢",
+        "count": 17
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 5 Regulation Kohlenhydrat Stoffwechsel",
+        "count": 13
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Atemmuskulatur / Loffing",
+        "count": 12
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing",
+        "count": 11
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel",
+        "count": 11
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Colon und Rektum / Stockmann",
+        "count": 10
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane / Loffing",
+        "count": 9
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme",
+        "count": 9
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Erregungsleitungssystem / Kurtcuoglu",
+        "count": 8
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Lunge / Loffing",
+        "count": 8
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 2 wasserlösliche Vitamine",
+        "count": 8
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen",
+        "count": 6
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Duodenum und Pankreas / Stockmann",
+        "count": 6
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Spurenelemente&Mineralien / Dutzler",
+        "count": 6
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "count": 5
+      },
+      {
+        "deck": "TB Stoffwechsel :: 4 Robert :: 1 Lipoproteine",
+        "count": 5
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 7 Stoffwechsel bei erhöhtem Energiebedarf",
+        "count": 5
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Thymus und lymphatisches System / Ullrich",
+        "count": 4
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Herzstruktur / Loffing",
+        "count": 4
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Organkreisläufe / Kurtcuoglu",
+        "count": 4
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Manatschal :: 3 Blutgerinnung",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu",
+        "count": 3
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Arterien, Arteriolen, Kapillaren, Venulen und Venensystem / Loffing",
+        "count": 3
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler",
+        "count": 3
+      },
+      {
+        "deck": "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫",
+        "count": 3
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Manatschal :: 2 CO2-Transport",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Loffing :: Gefässversorgung und Innervation des Herzens / Loffing",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Lokale Durchblutung / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien / Loffing",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Übergeordnete Regulation / Kurtcuoglu",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Manatschal :: 1 Myoglobin, Hämoglobin 🟢",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Einführung/Abschluss :: Herz-Kreislauf Abschluss",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Einführung und Abschluss",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Rekombination adaptiver Immunrezeptoren",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Zellentstehung und Reifung",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Autoimmunität und Entzündung",
+        "count": 2
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Kreislauf-Übersicht / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Herzarbeit und Regulation der Herzfunktion / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Niederdrucksysteme / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Trachea und Bronchien 2 / Loffing",
+        "count": 1
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Ernährung / Dutzler",
+        "count": 1
+      },
+      {
+        "deck": "TB Verdauung :: Lukic :: 1 Kaumuskelbeschwerden ⚫",
+        "count": 1
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 2 Mikronährstoffe :: 1 Vitamine :: 1 fettlösliche Vitamine 🟢",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Erythropoiese, Myelopoiese",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Tuzlak (jetzt Becher) :: Das angeborene und erworbene Immunsystem",
+        "count": 1
+      },
+      {
+        "deck": "TB Atmung :: Einführung und Abschluss Atmung",
+        "count": 1
+      }
+    ],
+    "recent_reviews_sample": [
+      {
+        "time": "17:40:12",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Wiederholung",
+        "front": "Karte"
+      },
+      {
+        "time": "17:40:09",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Wiederholung",
+        "front": "In welche 5 Abschnitte kann der Magen eingeteilt werden?"
+      },
+      {
+        "time": "17:40:01",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 2,
+        "ease_label": "Schwer",
+        "type_label": "Wiederholung",
+        "front": "Karte"
+      },
+      {
+        "time": "17:39:59",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 1,
+        "ease_label": "Nochmal",
+        "type_label": "Wiederholung",
+        "front": "Karte"
+      },
+      {
+        "time": "17:39:56",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 1,
+        "ease_label": "Nochmal",
+        "type_label": "Wiederholung",
+        "front": "Welche Wandabschnitte des Magens kann man unterscheiden?"
+      },
+      {
+        "time": "17:39:44",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Wiederholung",
+        "front": "Karte"
+      },
+      {
+        "time": "17:39:41",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Wiederholung",
+        "front": "Aus welchen Bestandteilen besteht das Omentum minus?"
+      },
+      {
+        "time": "17:39:33",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Wiederholung",
+        "front": "Karte"
+      },
+      {
+        "time": "17:39:32",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Wiederholung",
+        "front": "Karte"
+      },
+      {
+        "time": "17:39:31",
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "ease": 3,
+        "ease_label": "Gut",
+        "type_label": "Wiederholung",
+        "front": "Karte"
+      }
+    ],
+    "due_tomorrow_sample": [
+      {
+        "card_id": 1598803349696,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Anzahl Leukozyten pro µl Blut?"
+      },
+      {
+        "card_id": 1598803349728,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Wie lange verweilen die Granulozyten im Blut?"
+      },
+      {
+        "card_id": 1598803349759,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Erläutere den Begriff Extravasation"
+      },
+      {
+        "card_id": 1598813143174,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Neutrophile Granulozyten - Links-Rechtsverschiebung- <2 Segmente -> {{c1::Jung}} -> {{c1::"
+      },
+      {
+        "card_id": 1598813841405,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "front": "Dunkle Granula der Neutrophilen: (primär)-{{c1::UNSPEZIFISCHE}} Granula (historische Bezei"
+      },
+      {
+        "card_id": 1600701406203,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "front": "Womit binden Zellen mit MHC-I Molekülen an der Oberfläche?"
+      },
+      {
+        "card_id": 1600702878023,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Phasen der Immunantwort Ulli",
+        "front": "Was passiert mit einer antigenpräsentierenden Zelle bei der Wanderung in das regionale lym"
+      },
+      {
+        "card_id": 1600704797485,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Innate/angeborene vs Adaptive/erworbene ImmunitätInduzierbarkeit"
+      },
+      {
+        "card_id": 1600706526272,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem Ulli",
+        "front": "Was muss passieren damit der TCR mit dem MHC-II Komplex interagieren kann?Was passiert nac"
+      },
+      {
+        "card_id": 1600934429538,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "front": "Wie führt die T-Zelle zur weiteren Aktivierung der B-Zelle und was geschieht mit ihr? (T-Z"
+      },
+      {
+        "card_id": 1600935157487,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "front": "Wie läuft der Lektinweg ab?"
+      },
+      {
+        "card_id": 1600938299093,
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Zelluläre Immunität und Immunsystem 2",
+        "front": "Wie funktioniert das detektieren von bösartigen MHC-I genau?"
+      },
+      {
+        "card_id": 1601036707375,
+        "deck": "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger",
+        "front": "Welche Elektrolyte befinden sich im Blutplasma?"
+      },
+      {
+        "card_id": 1601036707377,
+        "deck": "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger",
+        "front": "Welche sind die Unterschiede zwischen dem Blutplasma und dem Serum?"
+      },
+      {
+        "card_id": 1601036707599,
+        "deck": "TB Blut/Immunsystem :: Schneider :: Blut und Blutplasma / Wenger",
+        "front": "Was gibt der Hämatokrit (Hkt) an?"
+      }
+    ],
+    "last_sync_timestamp": "2026-12-05T11:04:48.663559",
+    "current_day_index": 439,
+    "target_day_index": 438,
+    "next_day_index": 439
+  },
+  "2026-12-05": {
+    "connected": true,
+    "source": "Anki Desktop (Benutzer 1)",
+    "target_date": "2026-12-05",
+    "is_today": true,
+    "collection_path": "C:\\Users\\Constantin Grandidie\\AppData\\Roaming\\Anki2\\Benutzer 1\\collection.anki2",
+    "first_review_time": null,
+    "last_review_time": null,
+    "today_reviewed_count": 0,
+    "new_cards_count": 0,
+    "new_cards_opened_count": 0,
+    "new_cards_in_learning_count": 0,
+    "repetition_cards_count": 0,
+    "total_reviews_count": 0,
+    "today_time_minutes": 0.0,
+    "today_session_time_minutes": 0.0,
+    "effective_study_minutes": 0.0,
+    "today_lapses_count": 0,
+    "today_new_count": 0,
+    "today_review_count": 0,
+    "today_deck_breakdown": {},
+    "new_by_deck": {},
+    "new_opened_by_deck": {},
+    "rep_by_deck": {},
+    "yesterday_reviewed_count": 100,
+    "yesterday_new_cards_count": 100,
+    "yesterday_new_opened_count": 100,
+    "yesterday_repetition_cards_count": 408,
+    "yesterday_total_reviews_count": 767,
+    "yesterday_time_minutes": 145,
+    "due_today_count": 2306,
+    "due_reviews_count": 2306,
+    "cumulative_cards_learned": 6352,
+    "total_curriculum_cards": 8740,
+    "curriculum_progress_pct": 72.7,
+    "curriculum_snapshot": [],
+    "due_tomorrow_count": 36,
+    "due_tomorrow_deck_breakdown": {
+      "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu": 1,
+      "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing": 1,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann": 9,
+      "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann": 3,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann": 3,
+      "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler": 2,
+      "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Dünndarm / Stockmann": 4,
+      "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann": 1,
+      "TB Verdauung :: Dutzler :: Ernährung / Dutzler": 1,
+      "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫": 1,
+      "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel": 1,
+      "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫": 1,
+      "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢": 2,
+      "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme": 1,
+      "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger": 1,
+      "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich": 1,
+      "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu": 1
+    },
+    "due_tomorrow_topics": [
+      {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "count": 9
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Dünndarm / Stockmann",
+        "count": 4
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann",
+        "count": 3
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Oesophagus bis Dünndarm :: Oesophagus und Magen / Stockmann",
+        "count": 3
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Makronährstoffe / Dutzler",
+        "count": 2
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: 3 Verdauung und Absorption 🟢",
+        "count": 2
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu",
+        "count": 1
+      },
+      {
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing",
+        "count": 1
+      },
+      {
+        "deck": "TB Verdauung :: Stockmann :: Dickdarm, Leber, Duodenum, Pankreas :: Leber und Gallenwege / Stockmann",
+        "count": 1
+      },
+      {
+        "deck": "TB Verdauung :: Dutzler :: Ernährung / Dutzler",
+        "count": 1
+      },
+      {
+        "deck": "TB Verdauung :: Rogler :: 1 Gastroenterolgie ⚫",
+        "count": 1
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 6 Leberspezifischer Stoffwechsel",
+        "count": 1
+      },
+      {
+        "deck": "TB Stoffwechsel :: 2 Hersberger :: 6 Regulation des Fettsäurestoffwechsels ⚫",
+        "count": 1
+      },
+      {
+        "deck": "TB Stoffwechsel :: 1 Emmert :: 4 Stoffwechselregulation im Bezug auf Nahrungsaufnahme",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Schneider :: Erythrozyten / Wenger",
+        "count": 1
+      },
+      {
+        "deck": "TB Blut/Immunsystem :: Stockmann :: Leukozyten I / Ullrich",
+        "count": 1
+      },
+      {
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Hochdrucksystem / Kurtcuoglu",
+        "count": 1
+      }
+    ],
+    "recent_reviews_sample": [],
+    "due_tomorrow_sample": [
+      {
+        "card_id": 1601463765746,
+        "deck": "TB Blut/Immunsystem :: Schneider :: Thrombozyten, Wundheilung, Blutgruppen",
+        "front": "Was geschieht als erster Schritt der Fibrinolyse?"
+      },
+      {
+        "card_id": 1602834246644,
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: Herzmechanik / Kurtcuoglu",
+        "front": "Wie kann die Kontraktion der Kardiomyozyten beeinflusst werden?"
+      },
+      {
+        "card_id": 1603706621132,
+        "deck": "TB Herz-Kreislauf :: Kurtcuoglu :: EKG / Kurtcuoglu",
+        "front": "Karte"
+      },
+      {
+        "card_id": 1605541703931,
+        "deck": "TB Atmung :: Loffing :: Anatomie der Atmungsorgane II / Loffing",
+        "front": "Welche Muskeln sind für das Öffnen der Stimmritze verantwortlich?"
+      },
+      {
+        "card_id": 1606841426854,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "Karte"
+      },
+      {
+        "card_id": 1606842171924,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "Wie heisst der Ausführungsgang der Glandula parotidea und wo mündet er?"
+      },
+      {
+        "card_id": 1607005793523,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "Karte"
+      },
+      {
+        "card_id": 1607007510854,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "Was ist die Pulpa dentis?"
+      },
+      {
+        "card_id": 1607008124989,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "Wie entsteht das Vestibulum oris? Was geschieht anschliessend?"
+      },
+      {
+        "card_id": 1607510568636,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "Wie ist das Kiefergelenk grob aufgebaut?"
+      },
+      {
+        "card_id": 1607511320597,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "M. masseter: U, A, I, F?"
+      },
+      {
+        "card_id": 1607515881585,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "Karte"
+      },
+      {
+        "card_id": 1607516477622,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne / Stockmann",
+        "front": "M. digastricus: U, A?"
+      },
+      {
+        "card_id": 1607517616998,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann",
+        "front": "Karte"
+      },
+      {
+        "card_id": 1607517824270,
+        "deck": "TB Verdauung :: Stockmann :: Mundhöhle, Kauapparat, Zähne Teil 2 / Stockmann",
+        "front": "Karte"
+      }
+    ],
+    "last_sync_timestamp": "2026-12-05T11:05:19.696373",
+    "current_day_index": 439,
+    "target_day_index": 439,
+    "next_day_index": 440
   }
 }

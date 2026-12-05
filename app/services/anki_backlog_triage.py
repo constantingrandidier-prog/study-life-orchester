@@ -959,10 +959,31 @@ def calculate_backlog_triage(
             ]
         ).fetchall()
 
+        # Detect cards currently trapped inside Anki Filtered Decks (odid != 0).
+        # Anki NEVER pulls cards out of an existing filtered deck into a new filtered deck!
+        filtered_deck_by_cid: Dict[int, str] = {}
+        filtered_deck_totals: Dict[str, int] = defaultdict(int)
+        try:
+            fd_rows = cur.execute(
+                """
+                SELECT c.id, d.name
+                FROM cards c
+                JOIN decks d ON d.id = c.did
+                WHERE c.odid != 0
+                """
+            ).fetchall()
+            for f_cid, f_dname in fd_rows:
+                clean_fname = _extract_exact_anki_deck_path(f_dname)
+                if clean_fname:
+                    filtered_deck_by_cid[int(f_cid)] = clean_fname
+                    filtered_deck_totals[clean_fname] += 1
+        except Exception:
+            pass
+
         # Per-card FSRS retrievability, Vortag & >=7d unseen time-risk inspection for Smart Efficiency Triage
         sql_due_cards_detail = f"""
         {scoped_rev_bounds_cte}
-        SELECT c.did, c.queue, c.due, c.ivl, c.lapses, c.reps, c.data, fr.first_rev, fr.last_rev
+        SELECT c.id, c.did, c.queue, c.due, c.ivl, c.lapses, c.reps, c.data, fr.first_rev, fr.last_rev
         FROM target_cards c
         LEFT JOIN card_revs fr ON c.id = fr.cid
         WHERE ((c.queue = 2 AND c.due <= ?) OR c.queue = 1 OR (c.queue = 3 AND c.due <= ?))
@@ -991,6 +1012,16 @@ def calculate_backlog_triage(
         prof_rep_yest_non_new[key] += (rep_yest or 0)
         did_rep_today[did] += (rep_tod or 0)
         did_rep_yest[did] += (rep_yest or 0)
+
+    filtered_deck_due_map = defaultdict(lambda: {
+        "due_cards": 0,
+        "subdeck_all": defaultdict(int),
+        "subdeck_smart": {
+            "0.78": defaultdict(int),
+            "0.80": defaultdict(int),
+            "0.82": defaultdict(int),
+        },
+    })
 
     prof_smart = defaultdict(lambda: {
         "total": 0,
@@ -1025,7 +1056,7 @@ def calculate_backlog_triage(
             "smart_82": 0,
         }),
     })
-    for did, q, due, ivl, card_lapses, card_reps, data_str, first_rev, last_rev in due_cards_detail_rows:
+    for cid, did, q, due, ivl, card_lapses, card_reps, data_str, first_rev, last_rev in due_cards_detail_rows:
         tb, prof, _, _, sub_title = deck_map[did]
         dmeta = did_meta.get(did, {})
         key = (tb, prof)
@@ -1046,6 +1077,11 @@ def calculate_backlog_triage(
         if is_young_card:
             ps["young_due"] += 1
         exact_path = dmeta.get("exact_anki_deck") or sub_title
+        trapped_fname = filtered_deck_by_cid.get(int(cid)) if cid is not None else None
+        if trapped_fname:
+            fd_rec = filtered_deck_due_map[trapped_fname]
+            fd_rec["due_cards"] += 1
+            fd_rec["subdeck_all"][exact_path] += 1
         sub_rec = ps["subdecks"][exact_path]
         if sub_rec["did"] is None:
             sub_rec["did"] = did
@@ -1087,6 +1123,8 @@ def calculate_backlog_triage(
                 ps["smart_od_sum"][tkey] += overdue_days
                 sub_rec["smart_r_sum"][tkey] += r_prob
                 sub_rec["smart_od_sum"][tkey] += overdue_days
+                if trapped_fname:
+                    filtered_deck_due_map[trapped_fname]["subdeck_smart"][tkey][exact_path] += 1
                 if unseen_card_days is not None:
                     ps["smart_unseen_sum"][tkey] += unseen_card_days
                     ps["smart_unseen_cnt"][tkey] += 1
@@ -1096,6 +1134,23 @@ def calculate_backlog_triage(
                     sub_rec["smart_80"] += 1
                 elif thr == 0.82:
                     sub_rec["smart_82"] += 1
+
+    filtered_decks_snapshot = []
+    for fname, tot_cnt in sorted(filtered_deck_totals.items(), key=lambda kv: kv[1], reverse=True):
+        if tot_cnt <= 0:
+            continue
+        fd_rec = filtered_deck_due_map.get(fname)
+        filtered_decks_snapshot.append({
+            "deck_name": fname,
+            "total_cards": int(tot_cnt),
+            "due_cards": int(fd_rec["due_cards"]) if fd_rec else 0,
+            "subdeck_all": dict(fd_rec["subdeck_all"]) if fd_rec else {},
+            "subdeck_smart": (
+                {k: dict(v) for k, v in fd_rec["subdeck_smart"].items()}
+                if fd_rec
+                else {"0.78": {}, "0.80": {}, "0.82": {}}
+            ),
+        })
 
     prof_groups = defaultdict(lambda: {
         "total_cards": 0, "due_today": 0, "due_tomorrow": 0, "active_reviews": 0,
@@ -1506,6 +1561,7 @@ def calculate_backlog_triage(
         "urgent_topics": urgent_topics,
         "deferrable_topics": deferrable_topics,
         "urgent_combined_anki_query": urgent_combined_anki_query,
+        "filtered_decks_snapshot": filtered_decks_snapshot,
         "max_capacity": effective_budget,
     }
 
@@ -2083,6 +2139,58 @@ def _apply_budget(
     else:
         days_to_clear_backlog = 0
 
+    # Compute exact overlap with any active non-empty Anki Filtered Decks (odid != 0).
+    # Because Anki never pulls cards out of an existing filtered deck into a new filtered deck,
+    # this accurately warns the student before copying a filter that would otherwise come up short.
+    selected_path_to_title = {
+        sd.get("full_anki_deck"): sd.get("subdeck", "")
+        for sd in selected_subdecks
+        if sd.get("full_anki_deck")
+    }
+    raw_fd_snap = result.get("filtered_decks_snapshot") or []
+    active_filtered_decks: List[Dict[str, Any]] = []
+    for fd_item in raw_fd_snap:
+        tot_fd = int(fd_item.get("total_cards", 0) or 0)
+        if tot_fd <= 0:
+            continue
+        if eff_mode == "smart":
+            src_sub_map = (fd_item.get("subdeck_smart") or {}).get(eff_r_key) or {}
+        else:
+            src_sub_map = fd_item.get("subdeck_all") or {}
+        blocked_subdecks = []
+        blocked_cnt = 0
+        for spath, scnt in src_sub_map.items():
+            c_int = int(scnt or 0)
+            if c_int > 0 and spath in selected_path_to_title:
+                blocked_cnt += c_int
+                blocked_subdecks.append({
+                    "subdeck": selected_path_to_title[spath],
+                    "full_anki_deck": spath,
+                    "count": c_int,
+                })
+        blocked_subdecks.sort(key=lambda x: x["count"], reverse=True)
+        active_filtered_decks.append({
+            "deck_name": fd_item.get("deck_name", "Filterstapel"),
+            "total_cards": tot_fd,
+            "due_cards": int(fd_item.get("due_cards", 0) or 0),
+            "blocked_in_today_plan": blocked_cnt,
+            "blocked_subdecks": blocked_subdecks,
+        })
+    active_filtered_decks.sort(
+        key=lambda x: (x["blocked_in_today_plan"], x["total_cards"]),
+        reverse=True,
+    )
+    trapped_cards_total = sum(x["total_cards"] for x in active_filtered_decks)
+    trapped_cards_in_plan = sum(x["blocked_in_today_plan"] for x in active_filtered_decks)
+    selected_subdecks_total_active_due = sum(
+        int(sd.get("active_due", 0) or 0) for sd in selected_subdecks
+    )
+    deck_build_limit = accumulated if (remaining_budget_for_today > 0 or a1_overflow_cards > 0) else 0
+    expected_new_filtered_deck_cards = max(
+        0,
+        min(deck_build_limit, selected_subdecks_total_active_due - trapped_cards_in_plan),
+    )
+
     result["triage_version"] = "3.0"
     result["focus_mode"] = eff_mode
     result["r_threshold"] = eff_r_val
@@ -2101,6 +2209,12 @@ def _apply_budget(
     result["focus_plan_completed_today"] = completed_today_list
     result["budget_deferred_topics"] = deferred_topics
     result["budget_accumulated_cards"] = accumulated
+    result["deck_build_limit"] = deck_build_limit
+    result["selected_subdecks_total_active_due"] = selected_subdecks_total_active_due
+    result["active_filtered_decks"] = active_filtered_decks
+    result["trapped_cards_total"] = trapped_cards_total
+    result["trapped_cards_in_plan"] = trapped_cards_in_plan
+    result["expected_new_filtered_deck_cards"] = expected_new_filtered_deck_cards
     result["a1_overflow_cards"] = a1_overflow_cards
     result["already_repeated_today"] = already_repeated_today
     result["remaining_budget_today"] = remaining_budget_for_today
@@ -2493,6 +2607,156 @@ def get_triage_rep_quota(
         "is_capped": raw_due_int > rep_open,
         "from_triage": False,
     }
+
+
+def find_verified_filtered_decks(col_path: Optional[Path] = None) -> List[Dict[str, Any]]:
+    """
+    Scans local `collection.anki2` read-only and returns ONLY strictly verified Anki Filtered Decks.
+    Safety invariants (ALL must hold for a deck to be considered a removable filtered shell):
+      1. `decks.kind` protobuf starts with `b'\\x12'` (Anki `DeckKind.Filtered`, never `b'\\x0a'` Normal).
+      2. Deck has ZERO native cards (`SUM(CASE WHEN odid = 0 THEN 1 ELSE 0 END) == 0`).
+      3. Deck name is top-level (no `::`), not `"Default"`, and does not contain `"2. SJ"` or `"TB "`.
+    """
+    target_path = Path(col_path) if col_path else find_local_anki_collection()
+    if not target_path or not target_path.exists():
+        return []
+
+    from app.db.anki_db import open_anki_db_readonly
+
+    verified: List[Dict[str, Any]] = []
+    with open_anki_db_readonly(target_path) as conn:
+        cur = conn.cursor()
+        for did, raw_name, kind_blob in cur.execute("SELECT id, name, kind FROM decks").fetchall():
+            if not kind_blob or bytes(kind_blob)[:1] != b"\x12":
+                continue
+            deck_name = _extract_exact_anki_deck_path(raw_name)
+            low = deck_name.lower()
+            if (
+                not deck_name
+                or "::" in deck_name
+                or low == "default"
+                or "2. sj" in low
+                or "tb " in low
+            ):
+                continue
+            row = cur.execute(
+                "SELECT COUNT(*), COALESCE(SUM(CASE WHEN odid = 0 THEN 1 ELSE 0 END), 0) FROM cards WHERE did = ?",
+                (did,),
+            ).fetchone()
+            total_in_deck = int(row[0] or 0) if row else 0
+            native_cards = int(row[1] or 0) if row else 0
+            if native_cards > 0:
+                continue
+            verified.append({
+                "deck_id": int(did),
+                "deck_name": deck_name,
+                "total_cards": total_in_deck,
+            })
+    return verified
+
+
+def empty_anki_filtered_decks(
+    deck_names: Optional[List[str]] = None,
+    col_path: Optional[Path] = None,
+    ankiconnect_url: str = "http://127.0.0.1:8765",
+) -> Dict[str, Any]:
+    """
+    Safely removes ONLY quadruple-verified Anki Filtered Decks via AnkiConnect so all trapped cards
+    (`odid != 0`) return intact to their original home decks without losing any card or review history.
+    Automatically loads the Anki profile if Anki Desktop is waiting on the profile picker,
+    triggers an AnkiWeb sync, and invalidates the local triage memory cache.
+    """
+    import urllib.request
+
+    verified = find_verified_filtered_decks(col_path=col_path)
+    if deck_names:
+        requested = {str(n).strip() for n in deck_names if str(n).strip()}
+        targets = [d for d in verified if d["deck_name"] in requested]
+    else:
+        targets = [d for d in verified if d["total_cards"] > 0]
+
+    if not targets:
+        return {
+            "ok": True,
+            "emptied_decks": [],
+            "returned_cards_count": 0,
+            "synced_to_ankiweb": False,
+            "message": "Keine blockierenden Filterstapel gefunden — alle Karten liegen frei in ihren Originaldecks.",
+        }
+
+    def _ac(action: str, params: Optional[Dict[str, Any]] = None, timeout: float = 8.0) -> Dict[str, Any]:
+        req = urllib.request.Request(
+            ankiconnect_url,
+            data=json.dumps({"action": action, "version": 6, "params": params or {}}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    try:
+        active_prof = _ac("getActiveProfile", timeout=3.0).get("result")
+        if not active_prof:
+            profiles = _ac("getProfiles", timeout=3.0).get("result") or []
+            chosen_prof = "Benutzer 1" if "Benutzer 1" in profiles else (profiles[0] if profiles else None)
+            if chosen_prof:
+                _ac("loadProfile", {"name": chosen_prof}, timeout=10.0)
+                time.sleep(1.5)
+    except Exception as exc:
+        return {
+            "ok": False,
+            "emptied_decks": [],
+            "returned_cards_count": 0,
+            "synced_to_ankiweb": False,
+            "message": f"Anki Desktop (AnkiConnect) ist lokal nicht erreichbar ({exc}). Bitte in Anki die alten Filterstapel manuell leeren/löschen.",
+        }
+
+    target_names = [d["deck_name"] for d in targets]
+    returned_cards = sum(int(d["total_cards"]) for d in targets)
+
+    try:
+        # On verified Filtered Decks (`kind == 0x12`, 0 native cards), Anki's `col.decks.remove`
+        # calls `empty_filtered_deck` first (returning every card to its `odid` home deck) and deletes the empty shell.
+        del_res = _ac("deleteDecks", {"decks": target_names, "cardsToo": True}, timeout=15.0)
+        if del_res.get("error"):
+            return {
+                "ok": False,
+                "emptied_decks": [],
+                "returned_cards_count": 0,
+                "synced_to_ankiweb": False,
+                "message": f"AnkiConnect Fehler beim Leeren: {del_res['error']}",
+            }
+    except Exception as exc:
+        return {
+            "ok": False,
+            "emptied_decks": [],
+            "returned_cards_count": 0,
+            "synced_to_ankiweb": False,
+            "message": f"Konnte Filterstapel nicht über AnkiConnect leeren: {exc}",
+        }
+
+    synced_ok = False
+    try:
+        sync_res = _ac("sync", timeout=25.0)
+        synced_ok = not bool(sync_res.get("error"))
+    except Exception:
+        synced_ok = False
+
+    # Invalidate in-memory triage cache so immediate UI reload shows 0 trapped cards
+    _MEM_TRIAGE_CACHE["ts"] = 0.0
+    _MEM_TRIAGE_CACHE["data"] = None
+
+    return {
+        "ok": True,
+        "emptied_decks": target_names,
+        "returned_cards_count": returned_cards,
+        "synced_to_ankiweb": synced_ok,
+        "message": (
+            f"{len(target_names)} Filterstapel sicher geleert ({returned_cards} Karten zurück in ihren Originaldecks"
+            + (" & mit AnkiWeb synchronisiert)." if synced_ok else ").")
+        ),
+    }
+
 
 
 

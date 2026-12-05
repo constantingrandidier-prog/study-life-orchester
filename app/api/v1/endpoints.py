@@ -1212,6 +1212,17 @@ def post_anki_triage_sync_endpoint(payload: dict):
     return {"status": "ok", "cached": True}
 
 
+@router.post(
+    "/anki/empty-filtered-decks",
+    summary="Safely empty verified Anki Filtered Decks so trapped cards return to their home decks",
+    description="Removes only quadruple-verified Anki Filtered Decks (kind=Filtered, 0 native cards) via local AnkiConnect so cards are no longer blocked from new Triage filtered decks.",
+)
+def post_anki_empty_filtered_decks_endpoint(payload: dict = Body(default={})):
+    from app.services.anki_backlog_triage import empty_anki_filtered_decks
+    deck_names = payload.get("deck_names") if isinstance(payload, dict) else None
+    return empty_anki_filtered_decks(deck_names=deck_names)
+
+
 from app.services.workload_forecast import (
     get_workload_forecast,
     cache_workload_forecast,

@@ -690,3 +690,131 @@ def test_b12_reset_cards_with_pre_semester_revlog_detected_as_a1_vortag(monkeypa
     assert res["focus_plan_open"][0]["zone"] == "A1"
 
 
+def test_b13_trapped_filtered_deck_detection_and_quadruple_safety(monkeypatch, tmp_path):
+    """
+    Cards stuck in old Anki Filtered Decks (odid != 0) must be detected accurately in triage,
+    and `find_verified_filtered_decks` / `empty_anki_filtered_decks` must NEVER touch normal decks.
+    """
+    import sqlite3
+    import io
+    from datetime import datetime, timedelta
+
+    db_path = tmp_path / "mini_col_filtered.anki2"
+    now = datetime.now()
+    today_4am = now.replace(hour=4, minute=0, second=0, microsecond=0)
+    if now < today_4am:
+        today_4am -= timedelta(days=1)
+    crt_dt = today_4am - timedelta(days=400)
+    crt_sec = int(crt_dt.timestamp())
+    current_day = (today_4am.date() - crt_dt.date()).days
+    yest_ms = int((today_4am - timedelta(days=1) + timedelta(hours=10)).timestamp() * 1000)
+
+    conn = sqlite3.connect(db_path)
+    conn.execute("CREATE TABLE col (crt INTEGER)")
+    conn.execute("INSERT INTO col VALUES (?)", (crt_sec,))
+    conn.execute("CREATE TABLE decks (id INTEGER PRIMARY KEY, name TEXT, kind BLOB)")
+    # Normal curriculum deck (kind starts with 0x0a)
+    conn.execute(
+        "INSERT INTO decks VALUES (10, '2. SJ - 1\x1fTB Verdauung\x1fStockmann\x1fOesophagus und Magen / Stockmann', ?)",
+        (b"\x0a\x02\x08\x01",),
+    )
+    # Verified old filtered deck (kind starts with 0x12, 0 native cards)
+    conn.execute(
+        "INSERT INTO decks VALUES (999, 'Filtered Deck 16:08', ?)",
+        (b"\x12\x05\x08\x01\x12\x01\x0a",),
+    )
+    # Malformed deck claiming 0x12 but owning a native card (odid=0) -> MUST be rejected!
+    conn.execute(
+        "INSERT INTO decks VALUES (888, 'Suspicious Deck', ?)",
+        (b"\x12\x05\x08\x01\x12\x01\x0a",),
+    )
+    conn.execute(
+        "CREATE TABLE cards (id INTEGER PRIMARY KEY, nid INTEGER, did INTEGER, ord INTEGER, mod INTEGER, usn INTEGER, "
+        "type INTEGER, queue INTEGER, due INTEGER, ivl INTEGER, factor INTEGER, reps INTEGER, lapses INTEGER, "
+        "left INTEGER, odue INTEGER, odid INTEGER, flags INTEGER, data TEXT)"
+    )
+    conn.execute("CREATE TABLE revlog (id INTEGER PRIMARY KEY, cid INTEGER, usn INTEGER, ease INTEGER, ivl INTEGER, lastIvl INTEGER, factor INTEGER, time INTEGER, type INTEGER)")
+
+    # 3 cards at home in deck 10 (odid=0), 2 cards trapped in Filtered Deck 16:08 (did=999, odid=10)
+    for cid in (1, 2, 3):
+        conn.execute(
+            "INSERT INTO cards VALUES (?, ?, 10, 0, 0, 0, 2, 2, ?, 1, 2500, 1, 0, 0, 0, 0, 0, '{\"s\":1.0,\"decay\":0.281,\"lrt\":1700000000}')",
+            (cid, cid, current_day),
+        )
+        conn.execute("INSERT INTO revlog VALUES (?, ?, 0, 3, 1, 0, 2500, 3000, 0)", (yest_ms + cid, cid))
+    for cid in (4, 5):
+        conn.execute(
+            "INSERT INTO cards VALUES (?, ?, 999, 0, 0, 0, 2, 2, 1, 1, 2500, 1, 0, 0, ?, 10, 0, '{\"s\":1.0,\"decay\":0.281,\"lrt\":1700000000}')",
+            (cid, cid, current_day),
+        )
+        conn.execute("INSERT INTO revlog VALUES (?, ?, 0, 3, 1, 0, 2500, 3000, 0)", (yest_ms + cid, cid))
+    # Native card in deck 888 (odid=0)
+    conn.execute(
+        "INSERT INTO cards VALUES (6, 6, 888, 0, 0, 0, 0, 0, 1, 0, 2500, 0, 0, 0, 0, 0, 0, '{}')",
+    )
+    conn.commit()
+    conn.close()
+
+    # 1. Triage detects 2 trapped cards out of 5 due cards
+    tmp_snap = tmp_path / "cached_backlog_triage.json"
+    monkeypatch.setattr(abt, "BACKLOG_TRIAGE_SNAPSHOT_PATH", tmp_snap)
+    monkeypatch.setattr(abt, "_MEM_TRIAGE_CACHE", {"ts": 0.0, "data": None})
+
+    res = abt.calculate_backlog_triage(col_path=db_path, max_capacity=450)
+    assert res["trapped_cards_total"] == 2
+    assert res["trapped_cards_in_plan"] == 2
+    assert res["deck_build_limit"] == 5
+    assert res["expected_new_filtered_deck_cards"] == 3
+    assert len(res["active_filtered_decks"]) == 1
+    assert res["active_filtered_decks"][0]["deck_name"] == "Filtered Deck 16:08"
+    assert res["active_filtered_decks"][0]["blocked_in_today_plan"] == 2
+
+    # 2. find_verified_filtered_decks ONLY returns 'Filtered Deck 16:08' (rejects normal deck 10 AND deck 888 with native card!)
+    verified = abt.find_verified_filtered_decks(col_path=db_path)
+    assert [d["deck_name"] for d in verified] == ["Filtered Deck 16:08"]
+    assert verified[0]["total_cards"] == 2
+
+    # 3. empty_anki_filtered_decks auto-loads profile if None, ONLY deletes verified filtered deck, never normal decks!
+    ac_calls = []
+
+    class _FakeResp(io.BytesIO):
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return False
+
+    def _fake_urlopen(req, timeout=8.0):
+        body = json.loads(req.data.decode("utf-8"))
+        action = body["action"]
+        ac_calls.append((action, body.get("params")))
+        if action == "getActiveProfile":
+            return _FakeResp(json.dumps({"result": None, "error": None}).encode())
+        if action == "getProfiles":
+            return _FakeResp(json.dumps({"result": ["Benutzer 1"], "error": None}).encode())
+        return _FakeResp(json.dumps({"result": None, "error": None}).encode())
+
+    monkeypatch.setattr("urllib.request.urlopen", _fake_urlopen)
+    monkeypatch.setattr(abt.time, "sleep", lambda _: None)
+
+    out = abt.empty_anki_filtered_decks(
+        deck_names=["Filtered Deck 16:08", "2. SJ - 1::TB Verdauung::Stockmann::Oesophagus und Magen / Stockmann", "Suspicious Deck"],
+        col_path=db_path,
+    )
+    assert out["ok"] is True
+    assert out["emptied_decks"] == ["Filtered Deck 16:08"]
+    assert out["returned_cards_count"] == 2
+    assert out["synced_to_ankiweb"] is True
+    actions_seq = [a for a, _ in ac_calls]
+    assert "loadProfile" in actions_seq
+    del_params = next(p for a, p in ac_calls if a == "deleteDecks")
+    assert del_params["decks"] == ["Filtered Deck 16:08"]
+
+    # 4. UI integrity markers
+    js_text = (ROOT / "app" / "static" / "app.js").read_text(encoding="utf-8")
+    html_text = (ROOT / "app" / "static" / "index.html").read_text(encoding="utf-8")
+    assert 'id="pageTriageFilteredDeckAlert"' in html_text
+    assert "function emptyActiveAnkiFilteredDecks" in js_text
+    assert "window.emptyActiveAnkiFilteredDecks = emptyActiveAnkiFilteredDecks" in js_text
+
+
+

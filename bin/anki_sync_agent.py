@@ -84,6 +84,12 @@ def ensure_anki_desktop_running():
         Path(os.path.expandvars(r"%PROGRAMFILES%\Anki\anki.exe")),
         Path(os.path.expandvars(r"%PROGRAMFILES(X86)%\Anki\anki.exe")),
     ]
+    # Determine preferred Anki profile so Anki never stalls on the profile picker dialog
+    profile_args = []
+    appdata = os.environ.get("APPDATA", "")
+    if appdata and (Path(appdata) / "Anki2" / "Benutzer 1" / "collection.anki2").exists():
+        profile_args = ["-p", "Benutzer 1"]
+
     for p in anki_paths:
         if p.exists():
             try:
@@ -91,12 +97,43 @@ def ensure_anki_desktop_running():
                 si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
                 si.wShowWindow = 7  # SW_SHOWMINNOACTIVE (minimized in taskbar, absolutely no focus stealing)
                 DETACHED = 0x00000008
-                subprocess.Popen([str(p)], startupinfo=si, creationflags=DETACHED)
-                log_msg("[AUTO-START] Anki Desktop im Hintergrund minimiert gestartet.")
+                subprocess.Popen([str(p)] + profile_args, startupinfo=si, creationflags=DETACHED)
+                log_msg(f"[AUTO-START] Anki Desktop im Hintergrund minimiert gestartet{' (' + profile_args[1] + ')' if profile_args else ''}.")
                 return True
             except Exception as e:
                 log_msg(f"[AUTO-START] Fehler beim Starten von Anki: {e}")
                 return False
+    return False
+
+
+def _ankiconnect_call(action: str, params=None, timeout: float = 5.0):
+    req = urllib.request.Request(
+        "http://127.0.0.1:8765",
+        data=json.dumps({"action": action, "version": 6, "params": params or {}}).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _ensure_anki_profile_loaded() -> bool:
+    """If Anki Desktop is waiting on the profile picker (activeProfile is None), load 'Benutzer 1' automatically."""
+    try:
+        active = _ankiconnect_call("getActiveProfile", timeout=3.0).get("result")
+        if active:
+            return True
+        profiles = _ankiconnect_call("getProfiles", timeout=3.0).get("result") or []
+        chosen = "Benutzer 1" if "Benutzer 1" in profiles else (profiles[0] if profiles else None)
+        if not chosen:
+            return False
+        res = _ankiconnect_call("loadProfile", {"name": chosen}, timeout=10.0)
+        if not res.get("error"):
+            log_msg(f"[ANKI-SYNC] Profil '{chosen}' automatisch geladen (war auf Profil-Auswahl).")
+            time.sleep(1.5)
+            return True
+    except Exception:
+        pass
     return False
 
 
@@ -106,7 +143,7 @@ def trigger_anki_desktop_sync(timeout: float = 30.0) -> bool:
     This pulls the latest card reviews/progress from the iPad/AnkiWeb down into the
     local collection.anki2 SQLite database completely silently without any popups!
     Uses 'multi' with barrier so that the true sync status is waited for and verified.
-    If an editorConflict or blocking dialog is detected, gracefully restarts Anki Desktop.
+    If Anki sits on the profile picker or an editorConflict occurs, resolves automatically.
     """
     if not is_ankiconnect_alive():
         ensure_anki_desktop_running()
@@ -114,19 +151,10 @@ def trigger_anki_desktop_sync(timeout: float = 30.0) -> bool:
         if not is_ankiconnect_alive():
             return False
 
+    _ensure_anki_profile_loaded()
+
     def _call_sync():
-        req = urllib.request.Request(
-            "http://127.0.0.1:8765",
-            data=json.dumps({
-                "action": "multi",
-                "version": 6,
-                "params": {"actions": [{"action": "sync"}]}
-            }).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return json.loads(resp.read().decode("utf-8"))
+        return _ankiconnect_call("multi", {"actions": [{"action": "sync"}]}, timeout=timeout)
 
     try:
         data = _call_sync()
@@ -140,17 +168,21 @@ def trigger_anki_desktop_sync(timeout: float = 30.0) -> bool:
             return True
 
         err_str = str(err).lower()
+        if "collection is not available" in err_str:
+            if _ensure_anki_profile_loaded():
+                retry_data = _call_sync()
+                retry_res = retry_data.get("result") or []
+                retry_err = retry_data.get("error") or (retry_res[0].get("error") if (retry_res and isinstance(retry_res[0], dict)) else None)
+                if not retry_err:
+                    log_msg("[ANKI-SYNC] Nach Profil-Laden: Anki Desktop erfolgreich mit AnkiWeb synchronisiert.")
+                    return True
+                err = retry_err
+                err_str = str(err).lower()
+
         if "close editors" in err_str or "editorconflict" in err_str:
             log_msg(f"[ANKI-SYNC] Editor-Konflikt in Anki Desktop ({err}) -> Starte Anki Desktop sauber neu...")
             try:
-                exit_req = urllib.request.Request(
-                    "http://127.0.0.1:8765",
-                    data=json.dumps({"action": "guiExitAnki", "version": 6}).encode("utf-8"),
-                    headers={"Content-Type": "application/json"},
-                    method="POST",
-                )
-                with urllib.request.urlopen(exit_req, timeout=5.0):
-                    pass
+                _ankiconnect_call("guiExitAnki", timeout=5.0)
             except Exception:
                 subprocess.run(["taskkill", "/F", "/IM", "anki.exe"], capture_output=True, errors="ignore")
 
@@ -159,6 +191,7 @@ def trigger_anki_desktop_sync(timeout: float = 30.0) -> bool:
             time.sleep(2.5)
 
             if is_ankiconnect_alive():
+                _ensure_anki_profile_loaded()
                 retry_data = _call_sync()
                 retry_res = retry_data.get("result") or []
                 retry_err = retry_data.get("error") or (retry_res[0].get("error") if (retry_res and isinstance(retry_res[0], dict)) else None)

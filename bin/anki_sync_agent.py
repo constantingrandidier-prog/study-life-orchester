@@ -179,16 +179,30 @@ def trigger_anki_desktop_sync(timeout: float = 30.0) -> bool:
                 err = retry_err
                 err_str = str(err).lower()
 
-        if "close editors" in err_str or "editorconflict" in err_str:
-            log_msg(f"[ANKI-SYNC] Editor-Konflikt in Anki Desktop ({err}) -> Starte Anki Desktop sauber neu...")
+        needs_restart = (
+            "close editors" in err_str
+            or "editorconflict" in err_str
+            or "lifecycle operation is active" in err_str
+            or "collection is not available" in err_str
+        )
+        if needs_restart:
+            log_msg(f"[ANKI-SYNC] Anki Desktop blockiert ({err}) -> Starte Anki Desktop sauber neu...")
             try:
                 _ankiconnect_call("guiExitAnki", timeout=5.0)
             except Exception:
-                subprocess.run(["taskkill", "/F", "/IM", "anki.exe"], capture_output=True, errors="ignore")
+                pass
+            time.sleep(1.5)
+            # Ensure process is actually gone before relaunching
+            try:
+                chk = subprocess.run(["tasklist", "/FI", "IMAGENAME eq anki.exe"], capture_output=True, text=True, errors="ignore")
+                if "anki.exe" in chk.stdout.lower():
+                    subprocess.run(["taskkill", "/F", "/IM", "anki.exe"], capture_output=True, errors="ignore")
+            except Exception:
+                pass
 
             time.sleep(2.0)
             ensure_anki_desktop_running()
-            time.sleep(2.5)
+            time.sleep(3.5)
 
             if is_ankiconnect_alive():
                 _ensure_anki_profile_loaded()

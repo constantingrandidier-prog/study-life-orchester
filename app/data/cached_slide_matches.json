@@ -4,11 +4,11 @@
   "high_emphasis_slides_count": 0,
   "cluster_distribution": {
     "TB Atmung": 1,
-    "Allgemein": 28,
+    "Allgemein": 31,
     "TB Herz-Kreislauf": 1,
-    "TB Blut & Immunsystem": 10,
+    "TB Blut & Immunsystem": 8,
     "TB Endokrinologie": 14,
-    "TB Verdauung": 18,
+    "TB Verdauung": 17,
     "TB Stoffwechsel": 3
   },
   "slides": [
@@ -151,26 +151,6 @@
       "emphasis_cues": [],
       "modified": "2026-09-13 18:44",
       "size_kb": 2155.2
-    },
-    {
-      "filename": "8_CM_Komplementsystem.pdf",
-      "relative_path": "Desktop\\UNI sem app\\Vorlesungen im Themenblock Blut und Immunsystem\\Cristina Manatschal\\8_CM_Komplementsystem.pdf",
-      "cluster": "TB Blut & Immunsystem",
-      "professor": "Dr. Selma Tuzlak",
-      "is_high_emphasis": false,
-      "emphasis_cues": [],
-      "modified": "2026-09-13 18:44",
-      "size_kb": 792.2
-    },
-    {
-      "filename": "8_CM_Komplementsystem_update.pdf",
-      "relative_path": "Desktop\\UNI sem app\\Vorlesungen im Themenblock Blut und Immunsystem\\Cristina Manatschal\\8_CM_Komplementsystem_update.pdf",
-      "cluster": "TB Blut & Immunsystem",
-      "professor": "Dr. Selma Tuzlak",
-      "is_high_emphasis": false,
-      "emphasis_cues": [],
-      "modified": "2026-09-13 18:45",
-      "size_kb": 852.5
     },
     {
       "filename": "Sommer_Endokrin-Entw-VAM.pdf",
@@ -393,16 +373,6 @@
       "size_kb": 41078.6
     },
     {
-      "filename": "Anatomie_Oesophagus_Magen.pdf",
-      "relative_path": "Desktop\\UNI sem app\\Vorlesungen im Themenblock Verdauung und Ernährung\\Anatomie_Oesophagus_Magen.pdf",
-      "cluster": "TB Verdauung",
-      "professor": "Prof. Dr. Christian Stockmann",
-      "is_high_emphasis": false,
-      "emphasis_cues": [],
-      "modified": "2026-09-13 18:49",
-      "size_kb": 20592.5
-    },
-    {
       "filename": "Mundhohle_Kauapparat_Zahne.pdf",
       "relative_path": "Desktop\\UNI sem app\\Vorlesungen im Themenblock Verdauung und Ernährung\\Mundhohle_Kauapparat_Zahne.pdf",
       "cluster": "TB Verdauung",
@@ -511,6 +481,36 @@
       "emphasis_cues": [],
       "modified": "2026-09-13 18:55",
       "size_kb": 4725.2
+    },
+    {
+      "filename": "Regulation des Kohlenhydratstoffwechsels.pdf",
+      "relative_path": "Desktop\\UNI sem app\\Vorlesungen im Themenblock Verdauung und Ernährung\\Archive_1\\Emmert_TB_Verdauung\\Skripte_HE\\Regulation des Kohlenhydratstoffwechsels.pdf",
+      "cluster": "TB Verdauung",
+      "professor": "Prof. Dr. Heimo Emmert",
+      "is_high_emphasis": false,
+      "emphasis_cues": [],
+      "modified": "2026-09-13 18:55",
+      "size_kb": 3468.6
+    },
+    {
+      "filename": "Handout_POL_Fall1_Symptome.docx.pdf",
+      "relative_path": "alles\\Studium\\POL\\Handout_POL_Fall1_Symptome.docx.pdf",
+      "cluster": "Allgemein",
+      "professor": null,
+      "is_high_emphasis": false,
+      "emphasis_cues": [],
+      "modified": "2026-11-05 23:18",
+      "size_kb": 104.5
+    },
+    {
+      "filename": "POL Kurs Merkblatt_ 2026_1_FINAL.pdf",
+      "relative_path": "alles\\Studium\\POL\\POL Kurs Merkblatt_ 2026_1_FINAL.pdf",
+      "cluster": "Allgemein",
+      "professor": null,
+      "is_high_emphasis": false,
+      "emphasis_cues": [],
+      "modified": "2026-11-04 08:35",
+      "size_kb": 317.7
     }
   ],
   "cross_match_summary": "75 Vorlesungsfolien erfolgreich mit 2. SJ Anki-Themen synchronisiert."

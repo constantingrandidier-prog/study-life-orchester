@@ -1081,7 +1081,7 @@ body {
 /* Pacing KPI Grid */
 .pacing-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 0.75rem;
 }
 
@@ -1724,7 +1724,7 @@ body {
   border-radius: var(--radius-xs);
   padding: 0.35rem 0.65rem;
   flex: 1;
-  min-width: 240px;
+  min-width: min(240px, 100%);
 }
 
 .deck-search-wrap input {
@@ -1971,7 +1971,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  min-width: 260px;
+  min-width: min(260px, 100%);
   flex: 1;
 }
 
@@ -4630,16 +4630,21 @@ body {
   display: none;
 }
 
+.mobile-only-triage-copy-bar {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  /* Prevent any horizontal overflow */
+  /* Prevent horizontal overflow WITHOUT breaking fixed/sticky positioning on iOS Safari */
   html, body {
-    overflow-x: hidden !important;
+    overflow-x: clip !important;
     max-width: 100vw !important;
     width: 100% !important;
   }
 
-  /* Safe space at bottom for mobile bottom dock */
+  /* Safe space at top for fixed header + iPhone 15 Dynamic Island, and bottom for mobile dock */
   body {
+    padding-top: calc(52px + env(safe-area-inset-top, 0px)) !important;
     padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
@@ -4648,12 +4653,21 @@ body {
     display: none !important;
   }
 
-  /* Compact Mobile Header with iOS Notch / Dynamic Island Safe Area */
+  /* Permanently Fixed Mobile Header with iPhone 15 Dynamic Island Safe Area */
   .app-header {
-    padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.65rem 0.5rem 0.65rem !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 950 !important;
+    padding: calc(0.42rem + env(safe-area-inset-top, 0px)) 0.65rem 0.48rem 0.65rem !important;
     gap: 0.4rem;
     flex-wrap: nowrap !important;
     align-items: center !important;
+    background: rgba(22, 27, 34, 0.97) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
   }
 
   .header-left {
@@ -4783,16 +4797,185 @@ body {
   }
 
   /* Triage 3.0 Mobile Ergonomics & Zero Overflow */
+  .mobile-only-triage-copy-bar {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .mobile-only-triage-copy-bar button {
+    width: 100%;
+    min-height: 42px;
+    font-size: 12px !important;
+    padding: 0.45rem 0.5rem !important;
+    border-radius: 7px !important;
+    justify-content: center;
+  }
+
   .triage-3-shell {
-    padding: 0.75rem 0.7rem !important;
+    padding: 0.75rem 0.65rem !important;
+    overflow: hidden;
   }
 
   #pageTriageTopFocusBox,
-  #pageTriageProfBriefingBox {
-    padding: 0.8rem 0.75rem !important;
+  #pageTriageProfBriefingBox,
+  .triage-briefing-card,
+  .triage-tb-card {
+    padding: 0.75rem 0.7rem !important;
     min-width: 0 !important;
     max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .triage-tb-card {
+    padding: 0 !important;
+  }
+
+  #pageTriageTopFocusBox span,
+  #pageTriageProfBriefingBox span,
+  .triage-briefing-card li,
+  .triage-briefing-card div,
+  .triage-checklist-main div {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* Global iPhone 15 Zero-Overflow Guard across ALL 7 Pages */
+  .app-page,
+  .app-page > *,
+  .executive-mission-card,
+  .timeline-panel,
+  .topic-card,
+  .rhythm-row-card,
+  .advisor-decision-card,
+  .advisor-ts-hero-box,
+  .advisor-chapter-card,
+  .advisor-anki-fact-item,
+  .deck-topic-card,
+  .exam-intel-accordion-card,
+  .anki-deck-yield-card {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  input, select, textarea {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* PAGE 1 (Heute): Rhythm Cards & Mission Footer on iPhone 15 */
+  .rhythm-card-top-row {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    gap: 0.45rem !important;
+  }
+
+  .rhythm-card-time-col {
+    min-width: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+  }
+
+  .rhythm-card-main-col {
+    flex: 1 1 200px !important;
+    min-width: 0 !important;
+  }
+
+  .curriculum-footer-strip {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.45rem !important;
+  }
+
+  .topic-card-left,
+  .topic-card-info {
+    min-width: 0 !important;
     overflow-wrap: break-word;
+  }
+
+  /* PAGE 2 (Berater): Metrics, Decision Cards & Facts on iPhone 15 */
+  .advisor-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+  }
+
+  .advisor-decision-header,
+  .advisor-ts-hero-box,
+  .advisor-chapter-card,
+  .advisor-anki-fact-item {
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+  }
+
+  /* PAGE 3 (Roadmap): Clean Stacked Day Rows on iPhone 15 */
+  .roadmap-modules-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    padding: 0.65rem 0 !important;
+    gap: 0.5rem !important;
+  }
+
+  .roadmap-days-list {
+    padding: 0.5rem 0 !important;
+    max-height: none !important;
+  }
+
+  .roadmap-day-row {
+    flex-wrap: wrap !important;
+    gap: 0.5rem !important;
+    padding: 0.65rem 0.7rem !important;
+    align-items: flex-start !important;
+  }
+
+  .roadmap-drag-handle,
+  .roadmap-quick-btn {
+    display: none !important;
+  }
+
+  .roadmap-day-row > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* PAGE 4 (Decks) & PAGE 6 (Deck Tree): Compact Hierarchy on iPhone 15 */
+  .deck-tree-toolbar {
+    padding: 0.65rem 0.65rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .deck-tree-container {
+    padding: 0.5rem 0.35rem !important;
+    max-height: 65vh !important;
+  }
+
+  .tree-folder-row,
+  .tree-leaf-card {
+    flex-wrap: wrap !important;
+    gap: 0.35rem !important;
+    padding: 0.45rem 0.55rem !important;
+  }
+
+  .tree-folder-children {
+    padding-left: 0.65rem !important;
+    margin-left: 0.35rem !important;
+  }
+
+  #deckStatsSortSelect {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* PAGE 7 (Setup): Safe 2-col time inputs */
+  .form-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 0.5rem !important;
   }
 
   .triage-action-buttons {

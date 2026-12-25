@@ -329,30 +329,59 @@ function init() {
   switchAppPage(initialPage);
   loadAdvisorData();
 
+  function forceReloadAppNow() {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('_r', String(Date.now()));
+      window.location.replace(url.toString());
+    } catch (e) {
+      window.location.reload();
+    }
+  }
+  window.forceReloadAppNow = forceReloadAppNow;
+
   let _currentAppServerId = null;
   async function checkServerVersionAndAutoUpdate() {
     try {
-      const res = await fetch('/api/v1/system/version', { cache: 'no-store' });
+      const res = await fetch('/api/v1/system/version?_t=' + Date.now(), { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
-      const serverId = data.commit || data.boot_timestamp;
-      if (!serverId) return;
+      const serverId = `${data.commit || ''}_${data.boot_timestamp || ''}`;
+      if (!serverId || serverId === '_') return;
 
+      const storedId = localStorage.getItem('sl_last_server_version_id');
       if (_currentAppServerId === null) {
         _currentAppServerId = serverId;
+        if (storedId && storedId !== serverId) {
+          localStorage.setItem('sl_last_server_version_id', serverId);
+          forceReloadAppNow();
+          return;
+        }
+        localStorage.setItem('sl_last_server_version_id', serverId);
       } else if (_currentAppServerId !== serverId) {
         console.log('App update detected on server! Reloading with latest version...');
         _currentAppServerId = serverId;
+        localStorage.setItem('sl_last_server_version_id', serverId);
         if (typeof showToast === 'function') {
           showToast('✨ Neue App-Version bereitgestellt! Aktualisiere...', 2500);
         }
         setTimeout(() => {
-          window.location.reload();
-        }, 1200);
+          forceReloadAppNow();
+        }, 900);
       }
     } catch (e) {}
   }
   checkServerVersionAndAutoUpdate();
+
+  // Handle iOS Safari / Home-Screen PWA BFCache restore
+  window.addEventListener('pageshow', (evt) => {
+    if (evt && evt.persisted) {
+      checkServerVersionAndAutoUpdate();
+    }
+  });
+  window.addEventListener('focus', () => {
+    checkServerVersionAndAutoUpdate();
+  });
 
   // Auto-refresh today's rhythm every 60 seconds so the plan catches up live
   setInterval(() => {
@@ -3404,7 +3433,7 @@ function renderRoadmapDaysList(days) {
           <span style="font-weight: 400; color: var(--text-dim); font-size: 11px;">${d.date} (${d.day_of_week || ''})</span>
         </div>
 
-        <div style="flex: 1; font-size: 12px; color: var(--text-main); min-width: 180px; cursor: pointer;" onclick="handleSelectRoadmapDay('${d.date}')">
+        <div style="flex: 1; font-size: 12px; color: var(--text-main); min-width: min(180px, 100%); cursor: pointer;" onclick="handleSelectRoadmapDay('${d.date}')">
           <span style="color: var(--text-muted); font-size: 10.5px; display: block;">${escapeHtml(d.current_module)}</span>
           ${slotsText}
         </div>
@@ -5227,14 +5256,14 @@ async function copyTriageModalQuery(btn) {
   }
 }
 
-async function copyPageTriageQuery() {
+async function copyPageTriageQuery(clickedBtn = null) {
   let neededFetch = false;
   if (!latestTriageData && typeof loadBacklogTriage === 'function') {
     neededFetch = true;
     await loadBacklogTriage(currentTriageBudget || 350);
   }
   const { query, limit } = getActiveTriageQueryAndMeta();
-  const btn = document.getElementById('btnCopyPageTriageQuery');
+  const btn = clickedBtn || document.getElementById('btnCopyPageTriageQuery');
   const ok = await copyTextToClipboardReliable(query);
 
   if (ok) {
@@ -7273,7 +7302,7 @@ function renderScienceRhythm(data) {
            style="border-left: ${borderLeft}; background: ${bg}; flex-direction: column; align-items: stretch; gap: 0.35rem;"
            title="${isDraggable ? 'Gedrückt halten &amp; ziehen oder ▲ / ▼ nutzen zum Umstellen im Stundenplan • ' : ''}${escapeHtml(b.description || '')}">
         <!-- Top Row: Drag Handle, Time, Title, Badges, Delete & Checkbox -->
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;">
+        <div class="rhythm-card-top-row" style="display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;">
           <!-- Far Left: Drag Handle & Quick Reorder (unless evening_free) -->
           ${isDraggable ? `
             <div style="display: flex; align-items: center; gap: 0.18rem; flex-shrink: 0;">
@@ -7286,7 +7315,7 @@ function renderScienceRhythm(data) {
           ` : ''}
 
           <!-- Left: Time & Duration with Nudge & Click-to-edit -->
-          <div style="min-width: 95px; flex-shrink: 0;">
+          <div class="rhythm-card-time-col" style="min-width: 95px; flex-shrink: 0;">
             <div class="rhythm-card-times" style="font-family: monospace; font-size: 12px; font-weight: 700; color: #f0f6fc;">
               ${b.start_time} <span style="font-weight: 400; color: var(--text-dim);">–</span> ${b.end_time}
             </div>
@@ -7298,7 +7327,7 @@ function renderScienceRhythm(data) {
           </div>
 
           <!-- Center: Icon & Title & Subtitle -->
-          <div style="display: flex; align-items: center; gap: 0.65rem; min-width: 0; flex: 1;">
+          <div class="rhythm-card-main-col" style="display: flex; align-items: center; gap: 0.65rem; min-width: 0; flex: 1;">
             <span style="font-size: 16px; flex-shrink: 0;">${b.icon}</span>
             <div style="min-width: 0;">
               <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
@@ -8070,8 +8099,8 @@ function renderAdvisorHero(lect) {
   let slideLinkHtml = '';
   if (lect.slide_pdf) {
     slideLinkHtml = `
-      <div style="margin-top: 0.35rem; font-size: 11.5px; color: var(--text-dim);">
-        Kurs-Folie: <span style="color: var(--accent-blue); font-family: monospace;">${escapeHtml(lect.slide_pdf)}</span>
+      <div style="margin-top: 0.35rem; font-size: 11.5px; color: var(--text-dim); overflow-wrap: anywhere; word-break: break-word;">
+        Kurs-Folie: <span style="color: var(--accent-blue); font-family: monospace; word-break: break-all;">${escapeHtml(lect.slide_pdf)}</span>
       </div>
     `;
   }
@@ -9285,7 +9314,7 @@ function renderExamSimulation() {
 
         tHtml += `
           <div style="display: flex; flex-direction: column; gap: 2px; margin-top: 3px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; color: var(--text-dim); font-size: 11px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.2rem; color: var(--text-dim); font-size: 11px;">
               <span>${escapeHtml(tb.topic_name)} (${tb.weight_pct}%)</span>
               <span style="font-size: 10.5px;">${cardInfo}</span>
             </div>
@@ -9336,7 +9365,7 @@ function renderExamSimulation() {
 
         tHtml += `
           <div style="display: flex; flex-direction: column; gap: 2px; margin-top: 3px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; color: var(--text-dim); font-size: 11px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.2rem; color: var(--text-dim); font-size: 11px;">
               <span>${escapeHtml(tb.topic_name)} (${tb.weight_pct}%)</span>
               <span style="font-size: 10.5px;">${cardInfo}</span>
             </div>
@@ -9495,7 +9524,7 @@ function renderKprimTraps() {
             </span>
             <strong style="color: #ff7b72; font-size: 13px;">${escapeHtml(trap.trap_label || 'Kprim-Fangfrage')}</strong>
           </div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 11px; color: var(--text-dim);">
+          <div style="display: flex; align-items: center; gap: 0.4rem 0.5rem; flex-wrap: wrap; font-size: 11px; color: var(--text-dim);">
             <span>📁 ${escapeHtml(deckShort)}</span>
             <span>·</span>
             <span style="color: #c4b5fd;">👨‍🏫 ${escapeHtml(profName)}</span>
@@ -9504,7 +9533,7 @@ function renderKprimTraps() {
         </div>
 
         <!-- Question & Answer Preview -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem; background: rgba(13, 17, 23, 0.6); padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border-subtle); font-size: 12px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0.75rem; background: rgba(13, 17, 23, 0.6); padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border-subtle); font-size: 12px;">
           <div>
             <div style="font-size: 10.5px; font-weight: 700; color: #79c0ff; text-transform: uppercase; margin-bottom: 3px;">Karten-Vorderseite / Fragestellung:</div>
             <div style="color: #f0f6fc; line-height: 1.45;">${escapeHtml(fText)}</div>

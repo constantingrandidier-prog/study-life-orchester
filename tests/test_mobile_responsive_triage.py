@@ -15,8 +15,10 @@ def test_mobile_triage_grid_and_no_unguarded_wide_inline_dimensions():
 
     # Triage 3.0 mobile stack must use minmax(0, 1fr) so long query previews never blow out viewport width
     assert "grid-template-columns: minmax(0, 1fr);" in html
-    assert "/static/style.css?v=23.0" in html
-    assert "/static/app.js?v=61.0" in html
+    assert "/static/style.css?v=24.0" in html
+    assert "/static/app.js?v=62.0" in html
+    assert "mobile-only-triage-copy-bar" in html
+    assert "forceReloadAppNow()" in html
 
     # No unguarded inline minmax(3xx/4xx, 1fr) or min-width >= 200px that overflow 375px phones
     bad_html = re.findall(r"minmax\([3-9]\d\dpx|min-width:\s*[2-9]\d\dpx", html)
@@ -27,12 +29,17 @@ def test_mobile_css_safe_areas_and_triage_rules():
     css = (STATIC_DIR / "style.css").read_text(encoding="utf-8")
 
     assert css.count("{") == css.count("}"), "Unbalanced braces in style.css"
+    assert "overflow-x: clip !important;" in css
+    assert "position: fixed !important;" in css
     assert "env(safe-area-inset-top" in css
     assert "env(safe-area-inset-bottom" in css
+    assert ".mobile-only-triage-copy-bar" in css
     assert ".triage-checklist-row" in css
     assert ".triage-action-buttons" in css
     assert ".forecast-bars-track" in css
     assert ".app-page-container" in css
+    assert ".rhythm-card-top-row" in css
+    assert ".roadmap-day-row" in css
 
 
 def test_mobile_triage_deck_helper_and_reliable_clipboard():
@@ -68,9 +75,13 @@ def test_mobile_triage_deck_helper_and_reliable_clipboard():
     for fn in required_fns:
         assert f"function {fn}(" in js, f"Missing JS function {fn}"
 
-    # Ensure unguarded wide minmax(360px, 1fr) in JS templates was replaced with min(360px, 100%)
+    # Ensure unguarded wide minmax in JS templates was replaced with min(..., 100%)
     assert "minmax(360px, 1fr)" not in js
+    assert "minmax(280px, 1fr)" not in js
     assert "minmax(min(360px, 100%), 1fr)" in js
+    assert "minmax(min(280px, 100%), 1fr)" in js
+    assert "function forceReloadAppNow()" in js
+    assert "pageshow" in js
 
 
 def test_login_page_and_static_assets_served():

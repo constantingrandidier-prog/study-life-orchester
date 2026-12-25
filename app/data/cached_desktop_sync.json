@@ -577,7 +577,7 @@
     "next_day_index": 436
   },
   "_latest_target_date": "2026-12-25",
-  "_updated_at": "2026-12-25T18:24:21.372454",
+  "_updated_at": "2026-12-25T18:32:16.916706",
   "2099-01-01": {
     "target_date": "2099-01-01",
     "today_reviewed_count": 25,
@@ -1690,7 +1690,7 @@
       }
     ],
     "due_tomorrow_sample": [],
-    "last_sync_timestamp": "2026-12-25T18:23:53.663549",
+    "last_sync_timestamp": "2026-12-25T18:31:50.451074",
     "current_day_index": 459,
     "target_day_index": 358,
     "next_day_index": 359
@@ -13151,7 +13151,7 @@
         "front": "Welches Verhalten haben die Erythrozyten in kleinen Kapillaren (5 Mikrometer)?Welche Eigen"
       }
     ],
-    "last_sync_timestamp": "2026-12-25T18:22:14.190343",
+    "last_sync_timestamp": "2026-12-25T18:29:03.009702",
     "current_day_index": 459,
     "target_day_index": 458,
     "next_day_index": 459
@@ -13670,7 +13670,7 @@
         "front": "Wie ist der Normalwert des Hk?"
       }
     ],
-    "last_sync_timestamp": "2026-12-25T18:24:21.272210",
+    "last_sync_timestamp": "2026-12-25T18:32:16.828757",
     "current_day_index": 459,
     "target_day_index": 459,
     "next_day_index": 460

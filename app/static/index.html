@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="StudyLife Orchestrator - Professioneller akademischer Tages- und Lernplaner für Studierende.">
-  <link rel="stylesheet" href="/static/style.css?v=23.0">
+  <link rel="stylesheet" href="/static/style.css?v=24.0">
   <link rel="manifest" href="/static/manifest.json">
   <meta name="theme-color" content="#161b22">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -127,6 +127,9 @@
           </button>
           <button type="button" class="side-action-btn" onclick="loadCurriculumToday(true); toggleSideMenu(false);">
             Tagesplan neu laden
+          </button>
+          <button type="button" class="side-action-btn" onclick="forceReloadAppNow()">
+            🔄 App-Update laden (Cache leeren)
           </button>
         </div>
       </div>
@@ -1409,7 +1412,15 @@
             </div>
 
             <!-- Focus Mode, FSRS Threshold & Capacity Budget Controls -->
-            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <div class="mobile-only-triage-copy-bar">
+              <button type="button" onclick="copyPageTriageQuery(this)" class="btn-primary" style="background: #238636; border-color: #2ea043; color: #fff; font-weight: 700;">
+                📋 Triage-Filter kopieren
+              </button>
+              <button type="button" onclick="openTriageDeckHelperModal()" class="btn-secondary" style="background: rgba(56, 139, 253, 0.18); border-color: rgba(56, 139, 253, 0.5); color: #79c0ff; font-weight: 700;">
+                📱 Triage-Deck erstellen
+              </button>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; max-width: 100%;">
               <!-- Smart vs All Toggle -->
               <div style="display: flex; align-items: center; gap: 0.25rem; background: rgba(0,0,0,0.3); padding: 0.22rem 0.35rem; border-radius: 6px; border: 1px solid rgba(63, 185, 80, 0.35);">
                 <button type="button" id="btnTriageModeSmart" class="btn-triage-mode active" data-mode="smart" onclick="setTriageFocusMode('smart', this)" style="padding: 0.2rem 0.55rem; font-size: 10.5px; border-radius: 4px; border: none; background: #238636; color: #fff; font-weight: 700; cursor: pointer;">🎯 Nur Nötiges</button>
@@ -1600,9 +1611,9 @@
             <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 0.65rem;">
               Kurs <strong>2. Studienjahr (2. SJ B Med)</strong> indexiert (<a href="https://lms.uzh.ch/auth/RepositoryEntry/666697737/CourseNode/76022446801983" target="_blank" style="color: var(--accent-blue);">VAM Kurs #666697737 öffnen</a>).
             </div>
-            <div style="display: flex; gap: 0.4rem; margin-top: 0.5rem;">
-              <a href="https://lms.uzh.ch/auth/RepositoryEntry/666697737/CourseNode/76022446801983" target="_blank" class="btn-primary" style="flex: 1; text-align: center; text-decoration: none; font-size: 11px; padding: 0.4rem 0.6rem;">VAM-Archiv &amp; Aufzeichnungen</a>
-              <a href="https://lms.uzh.ch/url/RepositoryEntry/666697737" target="_blank" class="btn-secondary" style="flex: 1; text-align: center; text-decoration: none; font-size: 11px; padding: 0.4rem 0.6rem;">Kursordner</a>
+            <div style="display: flex; gap: 0.4rem; margin-top: 0.5rem; flex-wrap: wrap;">
+              <a href="https://lms.uzh.ch/auth/RepositoryEntry/666697737/CourseNode/76022446801983" target="_blank" class="btn-primary" style="flex: 1 1 160px; text-align: center; text-decoration: none; font-size: 11px; padding: 0.4rem 0.6rem;">VAM-Archiv &amp; Aufzeichnungen</a>
+              <a href="https://lms.uzh.ch/url/RepositoryEntry/666697737" target="_blank" class="btn-secondary" style="flex: 1 1 120px; text-align: center; text-decoration: none; font-size: 11px; padding: 0.4rem 0.6rem;">Kursordner</a>
             </div>
           </div>
         </div>
@@ -2499,7 +2510,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="/static/app.js?v=61.0"></script>
+  <script src="/static/app.js?v=62.0"></script>
   <script>
     // NUCLEAR SW RESET: Unregister ALL service workers unconditionally.
     // The SW caused cache poisoning bugs. We disable it permanently.

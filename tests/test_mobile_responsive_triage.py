@@ -15,9 +15,13 @@ def test_mobile_triage_grid_and_no_unguarded_wide_inline_dimensions():
 
     # Triage 3.0 mobile stack must use minmax(0, 1fr) so long query previews never blow out viewport width
     assert "grid-template-columns: minmax(0, 1fr);" in html
-    assert "/static/style.css?v=24.0" in html
-    assert "/static/app.js?v=62.0" in html
+    assert "/static/style.css?v=25.0" in html
+    assert "/static/app.js?v=63.0" in html
     assert "mobile-only-triage-copy-bar" in html
+    assert "pageTriageAutopilotBanner" in html
+    assert "pageTriageCompanionFilters" in html
+    assert "triageExamFocusGroup" in html
+    assert "tab-semester-page" in html
     assert "forceReloadAppNow()" in html
 
     # No unguarded inline minmax(3xx/4xx, 1fr) or min-width >= 200px that overflow 375px phones
@@ -71,6 +75,11 @@ def test_mobile_triage_deck_helper_and_reliable_clipboard():
         "copyPageTriageQueryChunk",
         "copyAnkiQuery",
         "copyDeckQueryToClipboard",
+        "setTriageExamFocus",
+        "copyCompanionTriageFilter",
+        "openCompanionFilterInModal",
+        "loadSemesterProfileUI",
+        "saveSemesterProfileFromPage",
     ]
     for fn in required_fns:
         assert f"function {fn}(" in js, f"Missing JS function {fn}"

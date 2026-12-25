@@ -5712,6 +5712,147 @@ body {
   min-width: 0;
 }
 
+/* ==========================================================================
+   TRIAGE 4.0 BOMBENFEST AUTOPILOT, COMPANION FILTERS & SEMESTER PROFILE UI
+   ========================================================================== */
+
+.triage-autopilot-banner {
+  background: linear-gradient(90deg, rgba(163, 113, 247, 0.14) 0%, rgba(31, 111, 235, 0.1) 100%);
+  border: 1px solid rgba(163, 113, 247, 0.42);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.triage-companion-strip {
+  background: rgba(13, 17, 23, 0.72);
+  border: 1px solid rgba(210, 168, 255, 0.28);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.triage-companion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.triage-companion-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(22, 27, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e6edf3;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.triage-companion-btn:hover {
+  border-color: rgba(88, 166, 255, 0.55);
+  background: rgba(31, 111, 235, 0.14);
+}
+
+.triage-helper-companion-box {
+  background: rgba(13, 17, 23, 0.85);
+  border: 1px solid rgba(88, 166, 255, 0.28);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.semester-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.semester-vacation-add-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: end;
+  min-width: 0;
+}
+
+.discovered-roots-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.discovered-root-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 14px;
+  background: rgba(56, 139, 253, 0.12);
+  border: 1px solid rgba(56, 139, 253, 0.35);
+  color: #79c0ff;
+  cursor: pointer;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discovered-root-chip.active {
+  background: #1f6feb;
+  border-color: #58a6ff;
+  color: #fff;
+}
+
+.vacation-block-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(163, 113, 247, 0.1);
+  border: 1px solid rgba(163, 113, 247, 0.3);
+  font-size: 12px;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .semester-vacation-add-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .triage-companion-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .triage-autopilot-banner {
+    padding: 0.55rem 0.7rem;
+  }
+}
+
 /* Ultra-narrow phones (<= 370px, e.g. iPhone SE) */
 @media (max-width: 370px) {
   .brand-title {

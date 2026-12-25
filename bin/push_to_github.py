@@ -136,6 +136,16 @@ def refresh_local_snapshots(root_dir: Path):
     print("0. Refreshing local Anki snapshots for Render...")
     try:
         sys.path.insert(0, str(root_dir))
+        from app.services.semester_config import get_active_semester_profile, SEMESTER_PROFILE_SNAPSHOT_PATH
+        prof = get_active_semester_profile(user_id="student")
+        SEMESTER_PROFILE_SNAPSHOT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        SEMESTER_PROFILE_SNAPSHOT_PATH.write_text(json.dumps(prof, ensure_ascii=False, indent=2), encoding="utf-8")
+        print("   + semester profile & vacation snapshot refreshed")
+    except Exception as e:
+        print(f"   [Snapshot warning] semester_config: {e}")
+
+    try:
+        sys.path.insert(0, str(root_dir))
         from app.services.anki_desktop_sync import read_live_anki_desktop_state
         read_live_anki_desktop_state()
         print("   + anki desktop live state snapshot refreshed")

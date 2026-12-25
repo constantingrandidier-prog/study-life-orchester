@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="StudyLife Orchestrator - Professioneller akademischer Tages- und Lernplaner für Studierende.">
-  <link rel="stylesheet" href="/static/style.css?v=24.0">
+  <link rel="stylesheet" href="/static/style.css?v=25.0">
   <link rel="manifest" href="/static/manifest.json">
   <meta name="theme-color" content="#161b22">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1401,13 +1401,13 @@
           <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
             <div>
               <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                <span style="font-size: 15px; font-weight: 700; color: #58a6ff;">🎯 Workload-Triage 3.0: 3-Zonen-Fokus &amp; Prof-Briefing</span>
+                <span style="font-size: 15px; font-weight: 700; color: #58a6ff;">🎯 Workload-Triage 4.0: Bombenfest FSRS-Fokus &amp; Prof-Briefing</span>
                 <span id="triageActiveBudgetBadge" style="font-size: 10.5px; padding: 0.15rem 0.5rem; background: rgba(56, 139, 253, 0.15); border: 1px solid rgba(56, 139, 253, 0.3); color: #79c0ff; border-radius: 12px; font-weight: 600;">
                   Ziel: 350 Karten (Standard)
                 </span>
               </div>
               <div style="color: var(--text-muted); font-size: 11.5px; margin-top: 3px;">
-                Subdeck-genaue Kaskade: <strong>🔥 A1 Vortag</strong> → <strong>🛡️ A2 Jung ≤5d</strong> → <strong>🎯 B High-Yield</strong> → <strong>🔄 C Rotation + ⏰ Anti-Starvation (≥10d)</strong>.
+                Subdeck-genaue Kaskade: <strong>🔥 A1 Vortag</strong> → <strong>🛡️ A2 Jung ≤5d</strong> → <strong>🎯 B High-Yield (35%-Garantie)</strong> → <strong>🔄 C Rotation (Deck-Cap 45) + ⏰ Anti-Starvation</strong>.
               </div>
             </div>
 
@@ -1428,11 +1428,20 @@
               </div>
 
               <!-- FSRS Retrievability Threshold Selector -->
-              <div id="triageRThresholdGroup" style="display: flex; align-items: center; gap: 0.25rem; background: rgba(0,0,0,0.28); padding: 0.22rem 0.4rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);">
+              <div id="triageRThresholdGroup" style="display: flex; align-items: center; gap: 0.22rem; background: rgba(0,0,0,0.28); padding: 0.22rem 0.4rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap;">
                 <span style="font-size: 10px; color: var(--text-muted); margin-right: 0.1rem;">Recall:</span>
                 <button type="button" class="btn-triage-r" data-r="0.78" onclick="setTriageRThreshold(0.78, this)" title="Streng: Nur Vortag + ≤5d + akute Karten unter 78% Abrufwahrscheinlichkeit" style="padding: 0.18rem 0.42rem; font-size: 10px; border-radius: 4px; border: none; background: transparent; color: #8b949e; cursor: pointer;">&lt;78%</button>
                 <button type="button" class="btn-triage-r active" data-r="0.80" onclick="setTriageRThreshold(0.80, this)" title="Standard: Vortag + ≤5d + Karten unter 80% Abrufwahrscheinlichkeit" style="padding: 0.18rem 0.45rem; font-size: 10px; border-radius: 4px; border: none; background: #1f6feb; color: #fff; font-weight: 600; cursor: pointer;">&lt;80%</button>
                 <button type="button" class="btn-triage-r" data-r="0.82" onclick="setTriageRThreshold(0.82, this)" title="Gründlich: Vortag + ≤5d + Karten unter 82% Abrufwahrscheinlichkeit" style="padding: 0.18rem 0.42rem; font-size: 10px; border-radius: 4px; border: none; background: transparent; color: #8b949e; cursor: pointer;">&lt;82%</button>
+                <button type="button" class="btn-triage-r" data-r="0.85" onclick="setTriageRThreshold(0.85, this)" title="Bombenfest / Semester-Aufbau: Vortag + ≤5d + alle Karten unter 85% Abrufwahrscheinlichkeit" style="padding: 0.18rem 0.45rem; font-size: 10px; border-radius: 4px; border: none; background: transparent; color: #8b949e; cursor: pointer;">&lt;85% 🔥</button>
+              </div>
+
+              <!-- Exam Module Focus Selector (Alle / MP1 / MP2) -->
+              <div id="triageExamFocusGroup" style="display: flex; align-items: center; gap: 0.22rem; background: rgba(0,0,0,0.28); padding: 0.22rem 0.4rem; border-radius: 6px; border: 1px solid rgba(210, 168, 255, 0.28); flex-wrap: wrap;">
+                <span style="font-size: 10px; color: var(--text-muted); margin-right: 0.08rem;">Fokus:</span>
+                <button type="button" class="btn-triage-exam active" data-exam="all" onclick="setTriageExamFocus('all', this)" style="padding: 0.18rem 0.42rem; font-size: 10px; border-radius: 4px; border: none; background: #8957e5; color: #fff; font-weight: 700; cursor: pointer;">Alle</button>
+                <button type="button" class="btn-triage-exam" data-exam="mp1" onclick="setTriageExamFocus('mp1', this)" title="MP1: Blut &amp; Immunsystem, Herz-Kreislauf, Atmung" style="padding: 0.18rem 0.42rem; font-size: 10px; border-radius: 4px; border: none; background: transparent; color: #8b949e; cursor: pointer;">MP1</button>
+                <button type="button" class="btn-triage-exam" data-exam="mp2" onclick="setTriageExamFocus('mp2', this)" title="MP2: Endokrinologie, Verdauung, Stoffwechsel &amp; Weitere" style="padding: 0.18rem 0.42rem; font-size: 10px; border-radius: 4px; border: none; background: transparent; color: #8b949e; cursor: pointer;">MP2</button>
               </div>
 
               <div style="display: flex; align-items: center; gap: 0.3rem; background: rgba(0,0,0,0.35); padding: 0.22rem 0.5rem; border-radius: 6px; border: 1px solid rgba(88, 166, 255, 0.3);">
@@ -1455,6 +1464,9 @@
               </div>
             </div>
           </div>
+
+          <!-- 3-Phase Semester Autopilot & Vacation (Budapest) Live Status Banner -->
+          <div id="pageTriageAutopilotBanner" class="triage-autopilot-banner" style="display: none;"></div>
 
           <!-- 2-COLUMN SPLIT: Left = Today's Focus Checklist & Anki Filter | Right = Daily Prof Exam Briefing -->
           <div class="triage-3-split-grid">
@@ -1482,6 +1494,9 @@
                 </div>
               </div>
 
+              <!-- 1-Tap Bombenfest Companion Filters (Abend-Anker, Leech-Knacker, Akut-Rettung, Pre-Trip) -->
+              <div id="pageTriageCompanionFilters" class="triage-companion-strip" style="display: none;"></div>
+
               <!-- Live warning when old Anki Filtered Decks trap cards from today's Triage plan -->
               <div id="pageTriageFilteredDeckAlert" style="display: none; margin-bottom: 0.7rem;"></div>
 
@@ -1503,7 +1518,7 @@
                 </div>
                 <div id="pageTriageQueryChunks" style="display: none; flex-wrap: wrap; align-items: center; gap: 0.35rem;"></div>
                 <div id="pageTriageIpadTip" style="font-size: 10.5px; color: #8b949e; background: rgba(56, 139, 253, 0.08); border: 1px solid rgba(56, 139, 253, 0.22); border-radius: 5px; padding: 0.28rem 0.55rem;">
-                  📱 <strong>Tipp Handy &amp; iPad (AnkiMobile):</strong> Stapel-Limit im Filterstapel passend auf <strong>350</strong> stellen.
+                  📱 <strong>Tipp Handy &amp; iPad (AnkiMobile):</strong> Stapel-Limit auf <strong>350</strong> • Sortierung: <strong>Aufsteigende Abrufwahrscheinlichkeit (FSRS)</strong>.
                 </div>
               </div>
             </div>
@@ -1567,17 +1582,135 @@
   <div id="page-setup" class="app-page">
     <div class="app-page-container">
       <div class="advisor-hero-search-card">
-        <h2 style="margin: 0 0 1rem 0; font-size: 17px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
-          Stundenplan-Import, Kalender-URL &amp; Einstellungen
+        <h2 style="margin: 0 0 1rem 0; font-size: 17px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          Semester-Profil, Urlaubs-Planer &amp; Stundenplan-Setup
         </h2>
 
         <!-- Control Center Tabs -->
         <nav class="tabs-nav" role="tablist" style="margin-bottom: 1rem;">
+          <button class="tab-btn" data-tab="tab-semester-page" id="btnPageTabSemester">🎓 Semester &amp; Urlaub</button>
           <button class="tab-btn active" data-tab="tab-schedule-page" id="btnPageTabSchedule">Stundenplan &amp; URL</button>
           <button class="tab-btn" data-tab="tab-activity-page" id="btnPageTabActivity">Aktivitäten erfassen</button>
           <button class="tab-btn" data-tab="tab-anki-page" id="btnPageTabAnki">Anki-Planung</button>
           <button class="tab-btn" data-tab="tab-efficiency-page" id="btnPageTabEfficiency">Vorlesungs-Effizienz</button>
         </nav>
+
+        <!-- SUB-TAB 0: Universal Semester-Profil & Urlaubs-Autopilot (Multi-Semester + Budapest) -->
+        <div class="tab-content" id="tab-semester-page">
+          <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 0.9rem; line-height: 1.45;">
+            Steuert die gesamte App (<strong>Triage 4.0</strong>, <strong>14-Tage-Radar</strong> &amp; <strong>Prüfungs-Pacing</strong>). Im <strong>neuen Semester</strong> einfach dein neues Anki-Hauptdeck antippen und die neuen Prüfungsdaten setzen – die FSRS-Triage funktioniert sofort ab Tag 1 ohne Code-Anpassung!
+          </div>
+
+          <!-- Live Autopilot Status Box -->
+          <div id="setupSemesterAutopilotCard" style="background: rgba(31, 111, 235, 0.1); border: 1px solid rgba(56, 139, 253, 0.35); border-radius: 8px; padding: 0.75rem 0.9rem; margin-bottom: 1rem; font-size: 12px;">
+            <div style="color: #79c0ff; font-weight: 700;">Lade aktives Semester-Profil &amp; Autopilot-Phase...</div>
+          </div>
+
+          <!-- Block 1: Semester & Anki Root Deck -->
+          <div style="background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.9rem 1rem; margin-bottom: 1rem;">
+            <div style="font-weight: 700; font-size: 13px; color: var(--text-main); margin-bottom: 0.65rem;">1. Aktives Semester &amp; Anki-Hauptdeck</div>
+            <div class="semester-profile-grid">
+              <div class="form-group">
+                <label class="form-label" for="semProfileLabel">Semester-Bezeichnung</label>
+                <input type="text" id="semProfileLabel" class="form-input" placeholder="z. B. 2. SJ – Frühjahrssemester">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="semProfileRootDeck">Anki Hauptdeck-Präfix (Root)</label>
+                <input type="text" id="semProfileRootDeck" class="form-input" placeholder="z. B. 2. SJ - 1 oder 2. SJ - 2">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="semProfileStartDate">Semester-Startdatum</label>
+                <input type="date" id="semProfileStartDate" class="form-input">
+              </div>
+            </div>
+            <div style="margin-top: 0.45rem;">
+              <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 0.35rem;">Erkannte Anki-Hauptdecks (1-Klick Übernahme fürs neue Semester):</div>
+              <div id="semDiscoveredRootsList" class="discovered-roots-strip">
+                <span style="font-size: 11px; color: var(--text-dim);">Suche Anki-Decks...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2: Exam Dates -->
+          <div style="background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.9rem 1rem; margin-bottom: 1rem;">
+            <div style="font-weight: 700; font-size: 13px; color: var(--text-main); margin-bottom: 0.65rem;">2. Prüfungstermine (Steuert Pacing &amp; 28-Tage Bombenfest-Endspurt)</div>
+            <div class="semester-profile-grid">
+              <div class="form-group">
+                <label class="form-label" for="semProfilePrimExamName">Hauptprüfung (MP1)</label>
+                <input type="text" id="semProfilePrimExamName" class="form-input" placeholder="z. B. Modulprüfung 1">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="semProfilePrimExamDate">Datum Hauptprüfung</label>
+                <input type="date" id="semProfilePrimExamDate" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="semProfileSecExamName">Zweitprüfung (optional, z. B. MP2)</label>
+                <input type="text" id="semProfileSecExamName" class="form-input" placeholder="z. B. Modulprüfung 2">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="semProfileSecExamDate">Datum Zweitprüfung</label>
+                <input type="date" id="semProfileSecExamDate" class="form-input">
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 3: Vacation / Lernfreie Tage (Budapest etc.) -->
+          <div style="background: var(--bg-base); border: 1px solid rgba(163, 113, 247, 0.35); border-radius: var(--radius-sm); padding: 0.9rem 1rem; margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.35rem;">
+              <div style="font-weight: 700; font-size: 13px; color: #d2a8ff;">✈️ 3. Urlaub &amp; Lernfreie Tage (0 Karten + Pre-Trip-Schutz)</div>
+              <span style="font-size: 10.5px; color: #8b949e;">Automatisches Rollover im 14-Tage-Radar &amp; Pacing</span>
+            </div>
+            <div style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 0.7rem; line-height: 1.4;">
+              Während eingetragener Reisen plant die App <strong>0 Karten</strong> ein. <strong>48h vor Abreise</strong> empfiehlt der Pre-Trip-Schutz automatisch <strong>0 neue Karten</strong> und festigt junge Karten über die Reise hinweg.
+            </div>
+
+            <div id="semesterVacationBlocksList" style="display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 0.75rem;"></div>
+
+            <div class="semester-vacation-add-row">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="vacNewName">Reise / Pause</label>
+                <input type="text" id="vacNewName" class="form-input" placeholder="z. B. Budapest, Skiwoche...">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="vacNewStart">Von (erster freier Tag)</label>
+                <input type="date" id="vacNewStart" class="form-input">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="vacNewEnd">Bis (letzter freier Tag)</label>
+                <input type="date" id="vacNewEnd" class="form-input">
+              </div>
+              <button type="button" class="btn-secondary" onclick="addSemesterVacationBlock()" style="min-height: 38px; font-weight: 700; color: #d2a8ff; border-color: rgba(163, 113, 247, 0.45); background: rgba(163, 113, 247, 0.14);">
+                + Zeitraum hinzufügen
+              </button>
+            </div>
+          </div>
+
+          <!-- Block 4: Triage Balance & Ignored Keywords -->
+          <div style="background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0.9rem 1rem; margin-bottom: 1rem;">
+            <div style="font-weight: 700; font-size: 13px; color: var(--text-main); margin-bottom: 0.65rem;">4. Triage-Balance &amp; Ausgeschlossene Decks</div>
+            <div class="form-group">
+              <label class="form-label" for="semProfileIgnoredKeywords">Ignorierte Deck-/Dozenten-Stichwörter (kommagetrennt)</label>
+              <input type="text" id="semProfileIgnoredKeywords" class="form-input" placeholder="z. B. mündlich, muendlich, wenger, sommer">
+            </div>
+            <div class="semester-profile-grid">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="semProfileZoneBShare">Min. Zone-B High-Yield Garantie (%)</label>
+                <input type="number" id="semProfileZoneBShare" class="form-input" min="0" max="80" step="5" value="35">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="semProfileDeckCap">Zone-C Deck-Cap (Max. Karten/Subdeck in Pass 1)</label>
+                <input type="number" id="semProfileDeckCap" class="form-input" min="15" max="500" step="5" value="45">
+              </div>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" id="btnSaveSemesterProfile" class="btn-primary" onclick="saveSemesterProfileFromPage(this)" style="flex: 1 1 220px; min-width: 0; min-height: 44px; font-weight: 700; background: #238636; border-color: #2ea043; justify-content: center;">
+              💾 Semester-Profil &amp; Urlaub speichern
+            </button>
+            <span id="semProfileSaveStatus" style="font-size: 11.5px; color: #3fb950; font-weight: 600; display: none;"></span>
+          </div>
+        </div>
 
         <!-- SUB-TAB 1: Stundenplan & URL-Sync -->
         <div class="tab-content active" id="tab-schedule-page">
@@ -2403,6 +2536,9 @@
       </div>
 
       <div style="padding: 1rem 1.15rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem;">
+        <!-- Quick Switch: Haupt-Triage vs Bombenfest Companion Filters (Abend-Anker / Leech-Knacker / Akut) -->
+        <div id="triageHelperCompanionBox" class="triage-helper-companion-box" style="display: none;"></div>
+
         <!-- Key Settings Chips -->
         <div id="triageHelperSettingsGrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
           <div style="background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(63, 185, 80, 0.35); border-radius: 8px; padding: 0.55rem 0.65rem; text-align: center;">
@@ -2410,12 +2546,12 @@
             <div id="triageHelperLimitVal" style="font-size: 18px; font-weight: 800; color: #3fb950; margin-top: 2px;">350</div>
           </div>
           <div style="background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(88, 166, 255, 0.35); border-radius: 8px; padding: 0.55rem 0.65rem; text-align: center;">
-            <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Subdecks</div>
+            <div id="triageHelperMidLabel" style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Subdecks</div>
             <div id="triageHelperSubdeckVal" style="font-size: 18px; font-weight: 800; color: #79c0ff; margin-top: 2px;">--</div>
           </div>
           <div style="background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(210, 168, 255, 0.35); border-radius: 8px; padding: 0.55rem 0.65rem; text-align: center;">
             <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Sortierung</div>
-            <div style="font-size: 11px; font-weight: 700; color: #d2a8ff; margin-top: 4px; line-height: 1.2;">Aufst. Intervall</div>
+            <div id="triageHelperSortVal" style="font-size: 11px; font-weight: 700; color: #d2a8ff; margin-top: 4px; line-height: 1.2;">Aufst. Recall (FSRS)</div>
           </div>
         </div>
 
@@ -2443,7 +2579,7 @@
           <ol style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem;">
             <li>Oben auf <strong>„Triage-Filter jetzt kopieren“</strong> tippen.</li>
             <li>In <strong>AnkiMobile</strong> oben rechts auf <strong>+ / Zahnrad → Gefilterter Stapel</strong> tippen (oder bestehenden Triage-Stapel öffnen → <strong>Optionen</strong>).</li>
-            <li>Bei <strong>Suche</strong> einfügen, <strong>Limit</strong> auf <strong id="triageHelperLimitStep">350</strong> stellen, Sortierung auf <strong>Aufsteigende Intervalle</strong>, <strong>Karten neu planen</strong> AN lassen → <strong>Erstellen / Neu aufbauen</strong>.</li>
+            <li>Bei <strong>Suche</strong> einfügen, <strong>Limit</strong> auf <strong id="triageHelperLimitStep">350</strong> stellen, Sortierung auf <strong id="triageHelperSortStep">Aufsteigende Abrufwahrscheinlichkeit (FSRS)</strong>, <strong>Karten neu planen</strong>: <strong id="triageHelperReschedStep" style="color: #3fb950;">AN</strong> → <strong>Erstellen / Neu aufbauen</strong>.</li>
           </ol>
           <div style="font-size: 11px; color: #8b949e; margin-top: 0.45rem; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 0.35rem;">
             💡 <strong>Tipp:</strong> Am einfachsten immer denselben Filterstapel behalten und täglich nur über <em>Optionen → Suche ersetzen → Neu aufbauen</em> aktualisieren (keine blockierten Karten!).
@@ -2510,7 +2646,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="/static/app.js?v=62.0"></script>
+  <script src="/static/app.js?v=63.0"></script>
   <script>
     // NUCLEAR SW RESET: Unregister ALL service workers unconditionally.
     // The SW caused cache poisoning bugs. We disable it permanently.

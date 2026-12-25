@@ -1191,14 +1191,58 @@ def post_anki_desktop_sync_endpoint(payload: dict):
 def get_anki_backlog_triage_endpoint(
     max_capacity: Optional[int] = Query(350, description="Max cards student can manage today"),
     focus_mode: str = Query("smart", description="Focus mode: 'smart' (Vortag + weak R<threshold) or 'all' (full backlog)"),
-    r_threshold: float = Query(0.80, description="FSRS retrievability cutoff (e.g. 0.78, 0.80, 0.82)"),
+    r_threshold: float = Query(0.80, description="FSRS retrievability cutoff (e.g. 0.78, 0.80, 0.82, 0.85)"),
+    exam_focus: str = Query("all", description="Exam module focus: 'all', 'mp1', or 'mp2'"),
 ):
     """Retrieve backlog triage and priority ranking for Anki topics."""
     return calculate_backlog_triage(
         max_capacity=max_capacity,
         focus_mode=focus_mode,
         r_threshold=r_threshold,
+        exam_focus=exam_focus,
     )
+
+
+@router.get(
+    "/semester-profile",
+    summary="Get active Semester Profile, Vacation Blocks, Autopilot Phase, and discovered Anki Root Decks",
+)
+def get_semester_profile_endpoint():
+    from app.services.semester_config import (
+        get_active_semester_profile,
+        get_autopilot_semester_phase,
+        discover_anki_root_decks,
+    )
+    prof = get_active_semester_profile()
+    return {
+        "ok": True,
+        "profile": prof,
+        "autopilot": get_autopilot_semester_phase(profile=prof),
+        "discovered_anki_roots": discover_anki_root_decks(),
+    }
+
+
+@router.post(
+    "/semester-profile",
+    summary="Save Semester Profile (Root Deck, Exam Dates, Ignored Keywords, Vacation Blocks like Budapest)",
+)
+def post_semester_profile_endpoint(payload: dict = Body(default={})):
+    from app.services.semester_config import (
+        save_active_semester_profile,
+        get_autopilot_semester_phase,
+        discover_anki_root_decks,
+    )
+    from app.services.anki_backlog_triage import _MEM_TRIAGE_CACHE
+    updated = save_active_semester_profile(payload if isinstance(payload, dict) else {})
+    # Invalidate in-memory triage cache so new semester root / vacations apply immediately
+    _MEM_TRIAGE_CACHE["ts"] = 0.0
+    _MEM_TRIAGE_CACHE["data"] = None
+    return {
+        "ok": True,
+        "profile": updated,
+        "autopilot": get_autopilot_semester_phase(profile=updated),
+        "discovered_anki_roots": discover_anki_root_decks(),
+    }
 
 
 @router.post(
@@ -1384,9 +1428,18 @@ def get_daily_rhythm_endpoint(
     )
     
     from app.services.curriculum_roadmap_service import get_daily_curriculum_assignment
+    from app.services.semester_config import get_vacation_phase_status
+    vac_phase = get_vacation_phase_status(ref_date=t_date)
     curr_assign = get_daily_curriculum_assignment(t_date)
-    is_rest = curr_assign.get("is_rest_day", False) if curr_assign else (t_date.weekday() == 6)
-    if is_rest:
+    is_rest = (
+        bool(vac_phase.get("is_vacation_day"))
+        or (curr_assign.get("is_rest_day", False) if curr_assign else (t_date.weekday() == 6))
+    )
+    if vac_phase.get("is_vacation_day"):
+        planned_due = 0
+        due_today = 0
+        new_target = 0
+    elif is_rest or vac_phase.get("recommend_zero_new_cards"):
         new_target = 0
     elif curr_assign and curr_assign.get("adjusted_target_cards", 0) > 0:
         new_target = curr_assign["adjusted_target_cards"]

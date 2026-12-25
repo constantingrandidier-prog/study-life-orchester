@@ -14,8 +14,11 @@ from app.services.semester_config import (
     DEFAULT_DAILY_REP_BUDGET,
     IGNORED_DOZENTEN,
     is_ignored_dozent,
+    is_ignored_deck_name,
     is_ignored_topic_entry as _is_ignored_topic_entry,
     build_anki_deck_clause,
+    get_active_semester_profile,
+    get_autopilot_semester_phase,
 )
 from app.db.repository import get_db_connection
 from app.services.uzh_exam_intelligence import classify_deck_yield
@@ -86,34 +89,85 @@ def clean_prof_name(raw: str) -> str:
     return p
 
 
-def parse_curriculum_deck(raw_name: str):
+def parse_curriculum_deck(raw_name: str, profile: Optional[Dict[str, Any]] = None):
     """
     Extracts the university module (Themenblock) and lecturer (Dozent) from an Anki deck name.
-    Ignores non-2. SJ decks and oral exam decks.
+    Works out-of-the-box for BOTH the current 3rd semester (`2. SJ - 1` / `TB ...`) AND any
+    future semester root deck configured in `semester_profile` (2, 3, or 4 hierarchy levels).
     """
+    prof_cfg = profile if isinstance(profile, dict) else get_active_semester_profile()
+    root_pfx = str(prof_cfg.get("root_deck_prefix") or "2. SJ - 1").strip()
+    ignored_kw = [str(k).strip().lower() for k in (prof_cfg.get("ignored_keywords") or ["mündlich", "muendlich", "wenger", "sommer"]) if str(k).strip()]
+
     low = raw_name.lower()
-    if ("2. sj" not in low and "hs 2021" not in low) or "mündlich" in low or "muendlich" in low:
+    parts = [p.strip() for p in (raw_name.split("\x1f") if "\x1f" in raw_name else raw_name.split("::")) if p.strip()]
+    if not parts:
         return None, None
-    parts = [p.strip() for p in (raw_name.split("\x1f") if "\x1f" in raw_name else raw_name.split("::"))]
-    tb_part = None
-    prof_part = None
-    for i, p in enumerate(parts):
-        if p.startswith("TB ") or "themenblock" in p.lower():
-            tb_part = p
-            if i + 1 < len(parts):
-                prof_part = parts[i + 1]
-            break
-    if not tb_part:
-        for p in parts:
-            if any(k in p.lower() for k in ["blut", "herz", "atmung", "verdauung", "stoffwechsel", "endokrin"]):
+
+    is_default_2sj_root = root_pfx.lower() in ("2. sj", "2. sj - 1", "vorklinik::2. sj - 1")
+
+    if is_default_2sj_root:
+        if "2. sj" not in low and "hs 2021" not in low:
+            return None, None
+        if is_ignored_deck_name(raw_name, profile=prof_cfg):
+            return None, None
+        if any(k in low for k in ignored_kw if k not in ("wenger", "sommer")):
+            return None, None
+        tb_part = None
+        prof_part = None
+        for i, p in enumerate(parts):
+            if p.startswith("TB ") or "themenblock" in p.lower():
                 tb_part = p
+                if i + 1 < len(parts):
+                    prof_part = parts[i + 1]
                 break
-    if not tb_part:
+        if not tb_part:
+            for i, p in enumerate(parts):
+                if any(k in p.lower() for k in ["blut", "herz", "atmung", "verdauung", "stoffwechsel", "endokrin"]):
+                    tb_part = p
+                    if i + 1 < len(parts):
+                        prof_part = parts[i + 1]
+                    break
+        if not tb_part:
+            return None, None
+        tb_clean = clean_tb_name(tb_part)
+        prof_clean = clean_prof_name(prof_part or "Allgemein")
+        if is_ignored_dozent(prof_clean, extra_keywords=ignored_kw):
+            return None, None
+        return tb_clean, prof_clean
+
+    # Generic Multi-Semester Mode (works on Day 1 for ANY new semester root deck!)
+    norm_joined = "::".join(parts)
+    norm_low = norm_joined.lower()
+    rp_low = root_pfx.lower()
+    if norm_low != rp_low and not norm_low.startswith(rp_low + "::") and f"::{rp_low}::" not in norm_low and not norm_low.endswith(f"::{rp_low}"):
         return None, None
-    tb_clean = clean_tb_name(tb_part)
-    prof_clean = clean_prof_name(prof_part or "Allgemein")
-    # Exclude Wenger and Sommer as requested (learned via summaries, not Anki repetitions)
-    if is_ignored_dozent(prof_clean):
+    if is_ignored_deck_name(norm_joined, profile=prof_cfg):
+        return None, None
+    if any(k in norm_low for k in ignored_kw if k not in ("wenger", "sommer")):
+        return None, None
+
+    # Slice segments strictly below `root_pfx`
+    rp_parts = [x.strip().lower() for x in root_pfx.split("::") if x.strip()]
+    rel_parts: List[str] = []
+    matched_idx = -1
+    for idx in range(len(parts) - len(rp_parts) + 1):
+        if [p.lower() for p in parts[idx: idx + len(rp_parts)]] == rp_parts:
+            matched_idx = idx + len(rp_parts)
+            break
+    rel_parts = parts[matched_idx:] if matched_idx >= 0 else parts[1:]
+
+    if len(rel_parts) >= 2:
+        tb_clean = clean_tb_name(rel_parts[0])
+        prof_clean = clean_prof_name(rel_parts[1])
+    elif len(rel_parts) == 1:
+        tb_clean = clean_tb_name(rel_parts[0])
+        prof_clean = "Allgemein"
+    else:
+        tb_clean = clean_tb_name(parts[-1])
+        prof_clean = "Allgemein"
+
+    if is_ignored_dozent(prof_clean, extra_keywords=ignored_kw):
         return None, None
     return tb_clean, prof_clean
 
@@ -141,7 +195,8 @@ def _extract_exact_anki_deck_path(raw_name: str) -> str:
     return "::".join(parts) if parts else raw_name.strip()
 
 
-SMART_R_THRESHOLDS = (0.78, 0.80, 0.82)
+SMART_R_THRESHOLDS = (0.78, 0.80, 0.82, 0.85)
+SMART_R_KEYS = ("0.78", "0.80", "0.82", "0.85")
 SMART_UNSEEN_DAYS = 7
 SMART_OVERDUE_GUARD_DAYS = 6
 SMART_YOUNG_IVL_DAYS = 5
@@ -384,12 +439,14 @@ def _score_and_describe_topic(
 
     r_pct_label = int(round(eff_r_val * 100))
     sc_map = t.get("smart_due_counts")
+    fb_key = eff_r_key
     if isinstance(sc_map, dict) and sc_map:
-        smart_val = int(sc_map.get(eff_r_key, t.get("smart_due_today", due_tot)) or 0)
-        time_val = int(t.get("time_risk_due_counts", {}).get(eff_r_key, t.get("time_risk_due_today", 0)) or 0)
+        fb_key = eff_r_key if eff_r_key in sc_map else ("0.82" if "0.82" in sc_map else "0.80")
+        smart_val = int(sc_map.get(fb_key, t.get("smart_due_today", due_tot)) or 0)
+        time_val = int(t.get("time_risk_due_counts", {}).get(fb_key, t.get("time_risk_due_today", 0)) or 0)
         weak_val = int(
             t.get("weak_due_counts", {}).get(
-                eff_r_key,
+                fb_key,
                 max(0, smart_val - int(t.get("vortag_due_today", 0) or 0) - time_val),
             )
             or 0
@@ -415,9 +472,9 @@ def _score_and_describe_topic(
     sm_un_map = t.get("smart_avg_unseen_map") or {}
 
     if eff_mode == "smart" and smart_val > 0:
-        active_ret_pct = float(sm_ret_map.get(eff_r_key, all_ret_pct))
-        active_od_days = float(sm_od_map.get(eff_r_key, all_od_days))
-        active_unseen_days = float(sm_un_map.get(eff_r_key, t.get("days_since_last_review") or 0.0))
+        active_ret_pct = float(sm_ret_map.get(fb_key, all_ret_pct))
+        active_od_days = float(sm_od_map.get(fb_key, all_od_days))
+        active_unseen_days = float(sm_un_map.get(fb_key, t.get("days_since_last_review") or 0.0))
     else:
         active_ret_pct = all_ret_pct
         active_od_days = all_od_days
@@ -586,7 +643,8 @@ def _score_subdeck_entry(
     """
     all_due = int(sd.get("all_due", 0) or 0)
     sc_map = sd.get("smart_due_counts") or {}
-    smart_due = int(sc_map.get(eff_r_key, all_due) or 0)
+    sd_r_key = eff_r_key if eff_r_key in sc_map else ("0.82" if "0.82" in sc_map else "0.80")
+    smart_due = int(sc_map.get(sd_r_key, all_due) or 0)
     active_due = smart_due if eff_mode == "smart" else all_due
     vortag_due = int(sd.get("vortag_due", 0) or 0)
     young_due = int(sd.get("young_due", 0) or 0)
@@ -596,7 +654,7 @@ def _score_subdeck_entry(
     days_ago = float(raw_days_ago) if raw_days_ago is not None else 999.0
     avg_od_map = sd.get("avg_overdue_map") or {}
     avg_overdue = float(
-        avg_od_map.get(eff_r_key, sd.get("avg_overdue_days", 0.0))
+        avg_od_map.get(sd_r_key, sd.get("avg_overdue_days", 0.0))
         if eff_mode == "smart"
         else sd.get("avg_overdue_days", 0.0)
     )
@@ -604,7 +662,7 @@ def _score_subdeck_entry(
 
     avg_r_map = sd.get("avg_r_map") or {}
     avg_r_pct = float(
-        avg_r_map.get(eff_r_key, sd.get("avg_r_pct", 80.0))
+        avg_r_map.get(sd_r_key, sd.get("avg_r_pct", 80.0))
         if eff_mode == "smart"
         else sd.get("avg_r_pct", 80.0)
     )
@@ -695,11 +753,92 @@ def _get_anki_collection_mtime(target_path: Path) -> float:
         return 0.0
 
 
+def _matches_exam_focus(themenblock_name: str, exam_focus: str = "all") -> bool:
+    ef = str(exam_focus or "all").strip().lower()
+    if ef not in ("mp1", "mp2"):
+        return True
+    low = str(themenblock_name or "").lower()
+    is_mp1 = any(k in low for k in ("blut", "immun", "herz", "kreislauf", "atmung", "lunge"))
+    return is_mp1 if ef == "mp1" else (not is_mp1)
+
+
+def _build_companion_filters(
+    profile: Optional[Dict[str, Any]],
+    introduced_today_count: int = 0,
+    leech_cards_count: int = 0,
+    acute_below_70_count: int = 0,
+    vacation_phase: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    prof = profile if isinstance(profile, dict) else get_active_semester_profile()
+    root_pfx = str(prof.get("root_deck_prefix") or "2. SJ - 1").strip()
+    root_clause = f'deck:"*{_escape_deck_path(root_pfx)}*"'
+    excl_parts: List[str] = []
+    for kw in (prof.get("ignored_keywords") or []):
+        kw_s = str(kw).strip()
+        if not kw_s or kw_s.lower() == "wenger":
+            continue
+        excl_parts.append(f'-deck:"*{_escape_deck_path(kw_s)}*"')
+    if any(str(k).lower() == "wenger" for k in (prof.get("ignored_keywords") or [])):
+        excl_parts.append('-deck:"*Atmung_Physiologie_Wenger*"')
+    excl_str = (" " + " ".join(excl_parts)) if excl_parts else ""
+
+    evening_q = f"{root_clause}{excl_str} introduced:1 -is:suspended".strip()
+    leech_q = f"{root_clause}{excl_str} prop:lapses>=5 -is:suspended".strip()
+    acute_q = f"{root_clause}{excl_str} is:due prop:r<0.70 -is:suspended".strip()
+    pretrip_q = f"{root_clause}{excl_str} is:due (introduced:3 or is:learn or prop:ivl<=7 or prop:r<0.85) -is:suspended".strip()
+
+    filters: Dict[str, Any] = {
+        "evening_anchor": {
+            "id": "evening_anchor",
+            "label": "🌙 Abend-Anker (Heute neu)",
+            "query": evening_q,
+            "card_count": int(introduced_today_count or 0),
+            "recommended_limit": 150,
+            "reschedule": False,
+            "sort_order": "Erstellungsreihenfolge / Zufällig",
+            "instruction": "Filterstapel mit „Karten neu planen“ = AUS! 10 Min. am Abend über die heute neu gelernten Karten hebt die Tag-1-Retention von ~77% auf ~90%.",
+        },
+        "leech_clinic": {
+            "id": "leech_clinic",
+            "label": "🩺 Leech-Knacker (≥5 Fails)",
+            "query": leech_q,
+            "card_count": int(leech_cards_count or 0),
+            "recommended_limit": 15,
+            "reschedule": False,
+            "sort_order": "Meiste Fehlversuche",
+            "instruction": "Täglich 10–15 deiner härtesten Problemkarten aktiv mit Eselsbrücke / Gegenüberstellung knacken statt stumpf weiterzuklicken.",
+        },
+        "acute_rescue": {
+            "id": "acute_rescue",
+            "label": "🚨 Akut-Rettung (R < 70%)",
+            "query": acute_q,
+            "card_count": int(acute_below_70_count or 0),
+            "recommended_limit": 100,
+            "reschedule": True,
+            "sort_order": "Aufsteigende Abrufwahrscheinlichkeit (FSRS)",
+            "instruction": "Zieht ausschliesslich akut abstürzende Karten (Recall <70%), sortiert nach niedrigster Abrufwahrscheinlichkeit.",
+        },
+    }
+    if vacation_phase and vacation_phase.get("mode") == "pre_trip":
+        filters["pre_trip_shield"] = {
+            "id": "pre_trip_shield",
+            "label": f"🛡️ Pre-{vacation_phase.get('trip_name') or 'Reise'}-Schutz",
+            "query": pretrip_q,
+            "card_count": None,
+            "recommended_limit": 350,
+            "reschedule": True,
+            "sort_order": "Aufsteigende Intervalle",
+            "instruction": "Stabilisiert alle frischen & jungen Karten (≤7d) vor deiner Abreise auf reisesichere Intervalle.",
+        }
+    return filters
+
+
 def calculate_backlog_triage(
     col_path=None,
     max_capacity: Optional[int] = 350,
     focus_mode: str = "smart",
     r_threshold: float = 0.80,
+    exam_focus: str = "all",
 ) -> Dict[str, Any]:
     """
     Calculates intelligent workload triage aggregated at Themenblock and Dozent/Prof level.
@@ -715,6 +854,10 @@ def calculate_backlog_triage(
     """
     effective_budget = int(max_capacity) if (max_capacity is not None and int(max_capacity) > 0) else 350
     eff_mode, eff_r_val, eff_r_key = _normalize_focus_params(focus_mode, r_threshold)
+    eff_exam_focus = str(exam_focus or "all").strip().lower()
+    if eff_exam_focus not in ("all", "mp1", "mp2"):
+        eff_exam_focus = "all"
+    sem_profile = get_active_semester_profile()
     target_path = Path(col_path) if col_path else find_local_anki_collection()
     now = datetime.now()
 
@@ -723,7 +866,7 @@ def calculate_backlog_triage(
         cached = get_cached_triage()
         if cached:
             cached["max_capacity"] = effective_budget
-            _apply_budget(cached, effective_budget, focus_mode=eff_mode, r_threshold=eff_r_val)
+            _apply_budget(cached, effective_budget, focus_mode=eff_mode, r_threshold=eff_r_val, exam_focus=eff_exam_focus)
             return cached
         if not target_path or not target_path.exists():
             return {
@@ -750,16 +893,18 @@ def calculate_backlog_triage(
 
     # Fast in-memory mtime cache: avoid heavy SQLite WAL copy & revlog scan when Anki hasn't changed
     cur_mtime = _get_anki_collection_mtime(target_path)
+    cur_prof_sig = f"{sem_profile.get('root_deck_prefix')}|{','.join(sem_profile.get('ignored_keywords') or [])}"
     if (
         col_path is None
         and _MEM_TRIAGE_CACHE.get("data") is not None
         and cur_mtime > 0
         and cur_mtime == _MEM_TRIAGE_CACHE.get("mtime")
+        and cur_prof_sig == _MEM_TRIAGE_CACHE.get("prof_sig")
         and (time.time() - _MEM_TRIAGE_CACHE.get("ts", 0.0)) < 45.0
     ):
         cached_copy = json.loads(json.dumps(_MEM_TRIAGE_CACHE["data"]))
         cached_copy["max_capacity"] = effective_budget
-        _apply_budget(cached_copy, effective_budget, focus_mode=eff_mode, r_threshold=eff_r_val)
+        _apply_budget(cached_copy, effective_budget, focus_mode=eff_mode, r_threshold=eff_r_val, exam_focus=eff_exam_focus)
         return cached_copy
 
     # Anki day rollover at 04:00 AM local time
@@ -791,7 +936,7 @@ def calculate_backlog_triage(
         deck_map = {}
         did_meta = {}
         for did, dname in raw_decks:
-            tb, prof = parse_curriculum_deck(dname)
+            tb, prof = parse_curriculum_deck(dname, profile=sem_profile)
             if tb:
                 cleaned = clean_deck_name(dname)
                 y_info = classify_deck_yield(cleaned)
@@ -853,7 +998,11 @@ def calculate_backlog_triage(
             [current_day, current_day, next_day, next_day, current_day, current_day] + dids
         ).fetchall()
 
-        sem_start_ts = SEMESTER_START_TS
+        try:
+            sem_start_dt = datetime.strptime(sem_profile.get("semester_start_date") or "2026-09-14", "%Y-%m-%d")
+            sem_start_ts = int(sem_start_dt.timestamp() * 1000)
+        except Exception:
+            sem_start_ts = SEMESTER_START_TS
         sql_revs = f"""
         SELECT c.did, MAX(r.id) as last_ms, COUNT(*) as total_revs,
                SUM(CASE WHEN r.ease = 1 THEN 1 ELSE 0 END) as fail_count
@@ -993,6 +1142,28 @@ def calculate_backlog_triage(
             dids + [sem_start_ts] + [current_day, current_day],
         ).fetchall()
 
+        # Bombenfest Telemetry: today's newly learned count (Abend-Anker) & active 5+-lapse Leeches (Leech-Knacker)
+        introduced_today_count = 0
+        leech_cards_count = 0
+        problem_cards_count = 0
+        try:
+            sql_bombenfest_counts = f"""
+            {scoped_rev_bounds_cte}
+            SELECT
+                SUM(CASE WHEN fr.first_rev >= ? THEN 1 ELSE 0 END) as intro_today,
+                SUM(CASE WHEN c.lapses >= 5 THEN 1 ELSE 0 END) as leeches_5,
+                SUM(CASE WHEN c.lapses >= 3 AND c.lapses < 5 THEN 1 ELSE 0 END) as probs_3_4
+            FROM target_cards c
+            LEFT JOIN card_revs fr ON c.id = fr.cid
+            """
+            bf_row = cur.execute(sql_bombenfest_counts, dids + [sem_start_ts, today_ms]).fetchone()
+            if bf_row:
+                introduced_today_count = int(bf_row[0] or 0)
+                leech_cards_count = int(bf_row[1] or 0)
+                problem_cards_count = int(bf_row[2] or 0)
+        except Exception:
+            pass
+
     prof_day_revs = defaultdict(lambda: defaultdict(int))
     did_day_revs = defaultdict(lambda: defaultdict(int))
     for did, rev_day, rev_cnt in session_rows:
@@ -1016,25 +1187,23 @@ def calculate_backlog_triage(
     filtered_deck_due_map = defaultdict(lambda: {
         "due_cards": 0,
         "subdeck_all": defaultdict(int),
-        "subdeck_smart": {
-            "0.78": defaultdict(int),
-            "0.80": defaultdict(int),
-            "0.82": defaultdict(int),
-        },
+        "subdeck_smart": {k: defaultdict(int) for k in SMART_R_KEYS},
     })
 
+    acute_below_70_due_count = 0
     prof_smart = defaultdict(lambda: {
         "total": 0,
         "vortag_due": 0,
         "young_due": 0,
+        "acute_70_due": 0,
         "r_sum": 0.0,
-        "smart": {"0.78": 0, "0.80": 0, "0.82": 0},
-        "weak": {"0.78": 0, "0.80": 0, "0.82": 0},
-        "time_risk": {"0.78": 0, "0.80": 0, "0.82": 0},
-        "smart_r_sum": {"0.78": 0.0, "0.80": 0.0, "0.82": 0.0},
-        "smart_od_sum": {"0.78": 0.0, "0.80": 0.0, "0.82": 0.0},
-        "smart_unseen_sum": {"0.78": 0.0, "0.80": 0.0, "0.82": 0.0},
-        "smart_unseen_cnt": {"0.78": 0, "0.80": 0, "0.82": 0},
+        "smart": {k: 0 for k in SMART_R_KEYS},
+        "weak": {k: 0 for k in SMART_R_KEYS},
+        "time_risk": {k: 0 for k in SMART_R_KEYS},
+        "smart_r_sum": {k: 0.0 for k in SMART_R_KEYS},
+        "smart_od_sum": {k: 0.0 for k in SMART_R_KEYS},
+        "smart_unseen_sum": {k: 0.0 for k in SMART_R_KEYS},
+        "smart_unseen_cnt": {k: 0 for k in SMART_R_KEYS},
         "subdecks": defaultdict(lambda: {
             "did": None,
             "subdeck": "",
@@ -1045,15 +1214,17 @@ def calculate_backlog_triage(
             "all_due": 0,
             "vortag_due": 0,
             "young_due": 0,
+            "acute_70_due": 0,
             "r_sum": 0.0,
             "od_sum": 0.0,
-            "smart_r_sum": {"0.78": 0.0, "0.80": 0.0, "0.82": 0.0},
-            "smart_od_sum": {"0.78": 0.0, "0.80": 0.0, "0.82": 0.0},
-            "weak": {"0.78": 0, "0.80": 0, "0.82": 0},
-            "time_risk": {"0.78": 0, "0.80": 0, "0.82": 0},
+            "smart_r_sum": {k: 0.0 for k in SMART_R_KEYS},
+            "smart_od_sum": {k: 0.0 for k in SMART_R_KEYS},
+            "weak": {k: 0 for k in SMART_R_KEYS},
+            "time_risk": {k: 0 for k in SMART_R_KEYS},
             "smart_78": 0,
             "smart_80": 0,
             "smart_82": 0,
+            "smart_85": 0,
         }),
     })
     for cid, did, q, due, ivl, card_lapses, card_reps, data_str, first_rev, last_rev in due_cards_detail_rows:
@@ -1072,6 +1243,9 @@ def calculate_backlog_triage(
         unseen_card_days = max(0.0, (now_ts - (float(last_rev) / 1000.0)) / 86400.0) if last_rev else None
         ps["total"] += 1
         ps["r_sum"] += r_prob
+        if r_prob < 0.70:
+            acute_below_70_due_count += 1
+            ps["acute_70_due"] += 1
         if is_v_card:
             ps["vortag_due"] += 1
         if is_young_card:
@@ -1093,6 +1267,8 @@ def calculate_backlog_triage(
         sub_rec["all_due"] += 1
         sub_rec["r_sum"] += r_prob
         sub_rec["od_sum"] += overdue_days
+        if r_prob < 0.70:
+            sub_rec["acute_70_due"] += 1
         if is_v_card:
             sub_rec["vortag_due"] += 1
         if is_young_card:
@@ -1134,6 +1310,8 @@ def calculate_backlog_triage(
                     sub_rec["smart_80"] += 1
                 elif thr == 0.82:
                     sub_rec["smart_82"] += 1
+                elif thr == 0.85:
+                    sub_rec["smart_85"] += 1
 
     filtered_decks_snapshot = []
     for fname, tot_cnt in sorted(filtered_deck_totals.items(), key=lambda kv: kv[1], reverse=True):
@@ -1148,7 +1326,7 @@ def calculate_backlog_triage(
             "subdeck_smart": (
                 {k: dict(v) for k, v in fd_rec["subdeck_smart"].items()}
                 if fd_rec
-                else {"0.78": {}, "0.80": {}, "0.82": {}}
+                else {k: {} for k in SMART_R_KEYS}
             ),
         })
 
@@ -1230,7 +1408,7 @@ def calculate_backlog_triage(
         topic_yield_label = _YIELD_LABELS.get(topic_yield_level, "Medium-Yield (Standard-Stoff)")
 
         real_prefixes = sorted(g["real_prefixes"])
-        deck_clause = build_anki_deck_clause(real_prefixes, tb, prof)
+        deck_clause = build_anki_deck_clause(real_prefixes, tb, prof, root_prefix=sem_profile.get("root_deck_prefix") or "2. SJ")
         anki_filter_query_all = f"{deck_clause} is:due"
         smart_anki_filter_query = f"{deck_clause} {_build_smart_filter_suffix(eff_r_val)}"
         anki_filter_query = smart_anki_filter_query if eff_mode == "smart" else anki_filter_query_all
@@ -1253,16 +1431,16 @@ def calculate_backlog_triage(
                 "starvation_triggered": False,
                 "zone": "C",
                 "zone_badge": "🌱 Neu",
-                "smart_due_counts": {"0.78": 0, "0.80": 0, "0.82": 0},
-                "weak_due_counts": {"0.78": 0, "0.80": 0, "0.82": 0},
-                "time_risk_due_counts": {"0.78": 0, "0.80": 0, "0.82": 0},
-                "solid_due_counts": {"0.78": 0, "0.80": 0, "0.82": 0},
+                "smart_due_counts": {k: 0 for k in SMART_R_KEYS},
+                "weak_due_counts": {k: 0 for k in SMART_R_KEYS},
+                "time_risk_due_counts": {k: 0 for k in SMART_R_KEYS},
+                "solid_due_counts": {k: 0 for k in SMART_R_KEYS},
                 "smart_due_today": 0,
                 "weak_due_today": 0,
                 "time_risk_due_today": 0,
                 "solid_due_today": 0,
                 "all_avg_retrievability_pct": 100.0,
-                "smart_avg_retrievability_map": {"0.78": 100.0, "0.80": 100.0, "0.82": 100.0},
+                "smart_avg_retrievability_map": {k: 100.0 for k in SMART_R_KEYS},
                 "avg_retrievability_pct": 100.0,
                 "smart_subdecks": [],
                 "due_tomorrow": 0,
@@ -1274,8 +1452,8 @@ def calculate_backlog_triage(
                 "is_vortag_new": False,
                 "rotated_cooldown": False,
                 "all_avg_overdue_days": 0.0,
-                "smart_avg_overdue_map": {"0.78": 0.0, "0.80": 0.0, "0.82": 0.0},
-                "smart_avg_unseen_map": {"0.78": 0.0, "0.80": 0.0, "0.82": 0.0},
+                "smart_avg_overdue_map": {k: 0.0 for k in SMART_R_KEYS},
+                "smart_avg_unseen_map": {k: 0.0 for k in SMART_R_KEYS},
                 "avg_overdue_days": 0.0,
                 "active_reviews": 0,
                 "raw_days_since_last_review": None,
@@ -1307,19 +1485,19 @@ def calculate_backlog_triage(
         young_due_cnt = ps["young_due"] if ps else 0
         smart_counts = {
             tkey: (ps["smart"][tkey] if ps else 0)
-            for tkey in ("0.78", "0.80", "0.82")
+            for tkey in SMART_R_KEYS
         }
         weak_counts = {
             tkey: (ps["weak"][tkey] if ps else 0)
-            for tkey in ("0.78", "0.80", "0.82")
+            for tkey in SMART_R_KEYS
         }
         time_risk_counts = {
             tkey: (ps["time_risk"][tkey] if ps else 0)
-            for tkey in ("0.78", "0.80", "0.82")
+            for tkey in SMART_R_KEYS
         }
         solid_counts = {
             tkey: max(0, due_cnt_total - smart_counts[tkey])
-            for tkey in ("0.78", "0.80", "0.82")
+            for tkey in SMART_R_KEYS
         }
 
         last_ms = g["last_ms"]
@@ -1340,7 +1518,7 @@ def calculate_backlog_triage(
         smart_ret_map = {}
         smart_od_map = {}
         smart_unseen_map = {}
-        for tkey in ("0.78", "0.80", "0.82"):
+        for tkey in SMART_R_KEYS:
             sc_n = smart_counts[tkey]
             if ps and sc_n > 0:
                 smart_ret_map[tkey] = round((ps["smart_r_sum"][tkey] / sc_n) * 100.0, 1)
@@ -1388,10 +1566,11 @@ def calculate_backlog_triage(
                     "0.78": svals["smart_78"],
                     "0.80": svals["smart_80"],
                     "0.82": svals["smart_82"],
+                    "0.85": svals["smart_85"],
                 }
                 sub_avg_r_map = {}
                 sub_avg_od_map = {}
-                for tkey in ("0.78", "0.80", "0.82"):
+                for tkey in SMART_R_KEYS:
                     sc_cnt = sub_smart_counts[tkey]
                     if sc_cnt > 0:
                         sub_avg_r_map[tkey] = round((svals["smart_r_sum"][tkey] / sc_cnt) * 100.0, 1)
@@ -1413,6 +1592,7 @@ def calculate_backlog_triage(
                     "all_due": sub_all_due,
                     "vortag_due": svals["vortag_due"],
                     "young_due": svals["young_due"],
+                    "acute_70_due": svals.get("acute_70_due", 0),
                     "smart_due_counts": sub_smart_counts,
                     "weak_due_counts": dict(svals["weak"]),
                     "time_risk_due_counts": dict(svals["time_risk"]),
@@ -1562,6 +1742,12 @@ def calculate_backlog_triage(
         "deferrable_topics": deferrable_topics,
         "urgent_combined_anki_query": urgent_combined_anki_query,
         "filtered_decks_snapshot": filtered_decks_snapshot,
+        "bombenfest_metrics": {
+            "introduced_today_count": introduced_today_count,
+            "leech_cards_count": leech_cards_count,
+            "problem_cards_count": problem_cards_count,
+            "acute_below_70_due_count": acute_below_70_due_count,
+        },
         "max_capacity": effective_budget,
     }
 
@@ -1569,19 +1755,20 @@ def calculate_backlog_triage(
     # (e.g. max_capacity=50 or 700) NEVER pollute cached_backlog_triage.json on disk!
     base_result = json.loads(json.dumps(result))
     base_result["max_capacity"] = 350
-    _apply_budget(base_result, 350, focus_mode="smart", r_threshold=0.80)
+    _apply_budget(base_result, 350, focus_mode="smart", r_threshold=0.80, exam_focus="all")
 
     if col_path is None and cur_mtime > 0:
         _MEM_TRIAGE_CACHE["mtime"] = cur_mtime
+        _MEM_TRIAGE_CACHE["prof_sig"] = cur_prof_sig
         _MEM_TRIAGE_CACHE["ts"] = time.time()
         _MEM_TRIAGE_CACHE["data"] = json.loads(json.dumps(base_result))
 
     cache_triage(base_result, update_mem_cache=False)
 
-    if effective_budget == 350 and eff_mode == "smart" and abs(eff_r_val - 0.80) < 1e-6:
+    if effective_budget == 350 and eff_mode == "smart" and abs(eff_r_val - 0.80) < 1e-6 and eff_exam_focus == "all":
         return base_result
 
-    _apply_budget(result, effective_budget, focus_mode=eff_mode, r_threshold=eff_r_val)
+    _apply_budget(result, effective_budget, focus_mode=eff_mode, r_threshold=eff_r_val, exam_focus=eff_exam_focus)
     return result
 
 
@@ -1627,6 +1814,7 @@ def _apply_budget(
     budget: int,
     focus_mode: str = "smart",
     r_threshold: float = 0.80,
+    exam_focus: str = "all",
 ):
     """
     Triage 3.0 — Strict 3-Zone Subdeck-Precise Allocation from #1 downwards:
@@ -1642,6 +1830,11 @@ def _apply_budget(
     """
     _sanitize_triage_payload(result)
     eff_mode, eff_r_val, eff_r_key = _normalize_focus_params(focus_mode, r_threshold)
+    eff_exam_focus = str(exam_focus or result.get("exam_focus") or "all").strip().lower()
+    if eff_exam_focus not in ("all", "mp1", "mp2"):
+        eff_exam_focus = "all"
+    sem_profile = get_active_semester_profile()
+    autopilot_info = get_autopilot_semester_phase(profile=sem_profile)
     r_pct_label = int(round(eff_r_val * 100))
     budget = max(1, int(budget or 350))
     all_topics = result.get("topics", [])
@@ -1751,6 +1944,8 @@ def _apply_budget(
     all_scored_subdecks: List[Dict[str, Any]] = []
     active_subdeck_count_by_prof = defaultdict(int)
     for t in all_topics:
+        if not _matches_exam_focus(t.get("themenblock", ""), eff_exam_focus):
+            continue
         t_active = int(t.get("active_due_today", t.get("due_today", 0)) or 0)
         if t_active <= 0:
             continue
@@ -1807,12 +2002,13 @@ def _apply_budget(
             x.get("subdeck_score", 0.0),
             x.get("vortag_due", 0),
             x.get("young_due", 0),
+            x.get("acute_70_due", 0),
             x.get("effective_unseen_days", 0.0),
         ),
         reverse=True,
     )
 
-    # ── STEP 2: Pack subdecks strictly by 3-zone order up to packing_target (with 100% A1 Vortag guarantee) ──
+    # ── STEP 2: Pack subdecks by 3-zone order + Zone-B High-Yield Guarantee + Zone-C Monster-Deck Cap ──
     all_known_deck_paths = {
         str(s.get("full_anki_deck") or "")
         for topic_item in all_topics
@@ -1838,34 +2034,41 @@ def _apply_budget(
     leftover_subdecks = []  # tuples of (subdeck_dict, remaining_cards)
     accumulated = 0
 
-    for sd in all_scored_subdecks:
-        pool_cnt = int(sd.get("active_due", 0) or 0)
-        if pool_cnt <= 0:
-            continue
-
-        exact_path = sd.get("full_anki_deck") or ""
-        sd_has_children = bool(sd.get("has_children", False)) or (
+    def _prepare_sd_meta(sd_raw: Dict[str, Any]):
+        exact_path = sd_raw.get("full_anki_deck") or ""
+        sd_has_children = bool(sd_raw.get("has_children", False)) or (
             bool(exact_path) and any(op.startswith(exact_path + "::") for op in all_known_deck_paths)
         )
         if exact_path:
             sd_clause = _build_exact_subdeck_clause(exact_path, has_children=sd_has_children)
         else:
-            pfxs = sd.get("real_anki_prefixes") or []
-            sd_clause = build_anki_deck_clause(pfxs, sd.get("themenblock", ""), sd.get("dozent", ""))
+            pfxs = sd_raw.get("real_anki_prefixes") or []
+            sd_clause = build_anki_deck_clause(
+                pfxs, sd_raw.get("themenblock", ""), sd_raw.get("dozent", ""),
+                root_prefix=sem_profile.get("root_deck_prefix") or "2. SJ",
+            )
         sd_query_all = f"{sd_clause} is:due"
         sd_query = f"{sd_clause} {smart_suffix}" if eff_mode == "smart" else sd_query_all
+        return sd_has_children, sd_clause, sd_query_all, sd_query
 
+    # Split into mandatory A-zones (A1, A2) and post-A zones (B, C) so Zone B High-Yield is never starved
+    a_zone_sds = [sd for sd in all_scored_subdecks if sd.get("zone") in ("A1", "A2") or int(sd.get("vortag_due", 0) or 0) > 0]
+    bc_zone_sds = [sd for sd in all_scored_subdecks if sd not in a_zone_sds]
+
+    # 2a. Pack Zone A1 (100% hard Vortag guarantee) & Zone A2 (<=5d consolidation)
+    for sd in a_zone_sds:
+        pool_cnt = int(sd.get("active_due", 0) or 0)
+        if pool_cnt <= 0:
+            continue
+        sd_has_children, sd_clause, sd_query_all, sd_query = _prepare_sd_meta(sd)
         vortag_cnt = int(sd.get("vortag_due", 0) or 0)
         min_vortag_req = min(pool_cnt, vortag_cnt) if vortag_cnt > 0 else 0
 
         if accumulated < packing_target:
             room_left = packing_target - accumulated
-            # Zone A1 hard guarantee: ALL yesterday's newly learned cards are ALWAYS scheduled
             assigned = max(min(pool_cnt, room_left), min_vortag_req)
             is_partial = assigned < pool_cnt
             rem_after = max(0, pool_cnt - assigned)
-            # B6: If budget forced this A1 subdeck down to ONLY its Vortag cards (assigned == min_vortag_req < pool_cnt),
-            # restrict Anki query to `introduced:2` so older cards don't displace true Vortag cards!
             is_a1_only = bool(min_vortag_req > 0 and assigned == min_vortag_req and is_partial and room_left <= min_vortag_req)
 
             entry = dict(sd)
@@ -1884,7 +2087,6 @@ def _apply_budget(
             if rem_after > 0:
                 leftover_subdecks.append((sd, rem_after))
         elif min_vortag_req > 0:
-            # Zone A1 hard guarantee: Vortag newly learned cards are NEVER dropped even when budget is full
             rem_after = max(0, pool_cnt - min_vortag_req)
             is_a1_only = rem_after > 0
             entry = dict(sd)
@@ -1904,6 +2106,118 @@ def _apply_budget(
                 leftover_subdecks.append((sd, rem_after))
         else:
             leftover_subdecks.append((sd, pool_cnt))
+
+    # 2b. Pack Zone B (High-Yield) & Zone C (Anti-Starvation / Rotation) with Zone-B Reserve + Monster-Deck Cap
+    post_a_room = max(0, packing_target - accumulated)
+    total_bc_due = sum(max(0, int(sd.get("active_due", 0) or 0)) for sd in bc_zone_sds)
+    use_smart_bc_balance = (
+        budget < 9000
+        and post_a_room > 0
+        and total_bc_due > post_a_room
+        and len(bc_zone_sds) > 1
+    )
+
+    if not use_smart_bc_balance:
+        # Fits completely in budget (or unlimited budget=9999) -> straight greedy fill in strict score order
+        for sd in bc_zone_sds:
+            pool_cnt = int(sd.get("active_due", 0) or 0)
+            if pool_cnt <= 0:
+                continue
+            sd_has_children, sd_clause, sd_query_all, sd_query = _prepare_sd_meta(sd)
+            if accumulated < packing_target:
+                room_left = packing_target - accumulated
+                assigned = min(pool_cnt, room_left)
+                rem_after = max(0, pool_cnt - assigned)
+                entry = dict(sd)
+                entry["has_children"] = sd_has_children
+                entry["anki_deck_clause"] = sd_clause
+                entry["a1_only_filter"] = False
+                entry["rank"] = len(selected_subdecks) + 1
+                entry["assigned_cards"] = assigned
+                entry["is_partial"] = rem_after > 0
+                entry["deferred_from_subdeck"] = rem_after
+                entry["vortag_guaranteed"] = False
+                entry["anki_filter_query"] = sd_query
+                entry["anki_filter_query_all"] = sd_query_all
+                selected_subdecks.append(entry)
+                accumulated += assigned
+                if rem_after > 0:
+                    leftover_subdecks.append((sd, rem_after))
+            else:
+                leftover_subdecks.append((sd, pool_cnt))
+    else:
+        deck_cap = int(sem_profile.get("deck_cap_per_day", 45) or 0)
+        zb_pct = int(sem_profile.get("zone_b_min_share_pct", 35) or 0) / 100.0
+        b_candidates = [sd for sd in bc_zone_sds if sd.get("zone") == "B"]
+        c_candidates = [sd for sd in bc_zone_sds if sd.get("zone") != "B"]
+
+        alloc_by_idx: Dict[int, int] = {}
+        # Step 1: Guarantee Zone-B High-Yield Reserve so High-Yield exam topics are never starved to 0
+        if b_candidates and c_candidates and zb_pct > 0:
+            b_total = sum(int(s.get("active_due", 0) or 0) for s in b_candidates)
+            b_reserve = min(b_total, max(15, int(round(post_a_room * zb_pct))))
+            b_used = 0
+            for idx_bc, sd in enumerate(bc_zone_sds):
+                if sd.get("zone") != "B" or b_used >= b_reserve or accumulated >= packing_target:
+                    continue
+                pool_cnt = int(sd.get("active_due", 0) or 0)
+                cap_here = min(pool_cnt, deck_cap) if deck_cap > 0 else pool_cnt
+                take = min(cap_here, b_reserve - b_used, packing_target - accumulated)
+                if take > 0:
+                    alloc_by_idx[idx_bc] = take
+                    b_used += take
+                    accumulated += take
+
+        # Step 2: Pass 1 over all B & C candidates in strict score order with Monster-Deck Cap
+        for idx_bc, sd in enumerate(bc_zone_sds):
+            if accumulated >= packing_target:
+                break
+            pool_cnt = int(sd.get("active_due", 0) or 0)
+            already_here = alloc_by_idx.get(idx_bc, 0)
+            cap_here = min(pool_cnt, deck_cap) if deck_cap > 0 else pool_cnt
+            can_add = max(0, cap_here - already_here)
+            take = min(can_add, packing_target - accumulated)
+            if take > 0:
+                alloc_by_idx[idx_bc] = already_here + take
+                accumulated += take
+
+        # Step 3: Pass 2 top-up if budget still has room after capped Pass 1
+        if accumulated < packing_target:
+            for idx_bc, sd in enumerate(bc_zone_sds):
+                if accumulated >= packing_target:
+                    break
+                pool_cnt = int(sd.get("active_due", 0) or 0)
+                already_here = alloc_by_idx.get(idx_bc, 0)
+                rem_pool = max(0, pool_cnt - already_here)
+                take = min(rem_pool, packing_target - accumulated)
+                if take > 0:
+                    alloc_by_idx[idx_bc] = already_here + take
+                    accumulated += take
+
+        # Emit selected_subdecks & leftover_subdecks preserving strict priority ranking
+        for idx_bc, sd in enumerate(bc_zone_sds):
+            pool_cnt = int(sd.get("active_due", 0) or 0)
+            if pool_cnt <= 0:
+                continue
+            assigned = alloc_by_idx.get(idx_bc, 0)
+            rem_after = max(0, pool_cnt - assigned)
+            if assigned > 0:
+                sd_has_children, sd_clause, sd_query_all, sd_query = _prepare_sd_meta(sd)
+                entry = dict(sd)
+                entry["has_children"] = sd_has_children
+                entry["anki_deck_clause"] = sd_clause
+                entry["a1_only_filter"] = False
+                entry["rank"] = len(selected_subdecks) + 1
+                entry["assigned_cards"] = assigned
+                entry["is_partial"] = rem_after > 0
+                entry["deferred_from_subdeck"] = rem_after
+                entry["vortag_guaranteed"] = False
+                entry["deck_capped"] = bool(deck_cap > 0 and assigned == deck_cap and rem_after > 0)
+                entry["anki_filter_query"] = sd_query
+                entry["anki_filter_query_all"] = sd_query_all
+                selected_subdecks.append(entry)
+            if rem_after > 0:
+                leftover_subdecks.append((sd, rem_after))
 
     a1_overflow_cards = max(0, accumulated - packing_target)
 
@@ -2191,9 +2505,24 @@ def _apply_budget(
         min(deck_build_limit, selected_subdecks_total_active_due - trapped_cards_in_plan),
     )
 
+    bf_metrics = result.get("bombenfest_metrics") or {}
+    companion_filters = _build_companion_filters(
+        profile=sem_profile,
+        introduced_today_count=int(bf_metrics.get("introduced_today_count", 0) or 0),
+        leech_cards_count=int(bf_metrics.get("leech_cards_count", 0) or 0),
+        acute_below_70_count=int(bf_metrics.get("acute_below_70_due_count", 0) or 0),
+        vacation_phase=autopilot_info.get("vacation"),
+    )
+
     result["triage_version"] = "3.0"
+    result["triage_engine"] = "4.0-bombenfest"
     result["focus_mode"] = eff_mode
     result["r_threshold"] = eff_r_val
+    result["exam_focus"] = eff_exam_focus
+    result["recommended_anki_sort"] = "Aufsteigende Abrufwahrscheinlichkeit (FSRS)"
+    result["semester_profile"] = sem_profile
+    result["autopilot"] = autopilot_info
+    result["companion_filters"] = companion_filters
     result["smart_total_due_today"] = smart_total_due_today
     result["vortag_total_due_today"] = vortag_total_due_today
     result["young_total_due_today"] = young_total_due_today

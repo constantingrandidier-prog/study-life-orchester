@@ -261,6 +261,48 @@ def init_db() -> None:
             );
         """)
 
+        # 12. Universal Semester Profile & Vacation / Blackout Blocks (Multi-Semester Ready)
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS semester_profile (
+                user_id TEXT PRIMARY KEY NOT NULL DEFAULT 'student',
+                semester_label TEXT NOT NULL DEFAULT '3. Semester (2. SJ HS 2026)',
+                root_deck_prefix TEXT NOT NULL DEFAULT '2. SJ - 1',
+                semester_start_date TEXT NOT NULL DEFAULT '2026-09-14',
+                primary_exam_date TEXT NOT NULL DEFAULT '2027-01-19',
+                primary_exam_name TEXT NOT NULL DEFAULT 'Modulprüfung 1',
+                secondary_exam_date TEXT DEFAULT '2027-01-21',
+                secondary_exam_name TEXT DEFAULT 'Modulprüfung 2',
+                ignored_keywords_json TEXT NOT NULL DEFAULT '["mündlich", "muendlich", "wenger", "sommer"]',
+                vacation_blocks_json TEXT NOT NULL DEFAULT '[{"id": "budapest_2026", "name": "Budapest", "start_date": "2026-12-29", "end_date": "2027-01-03"}]',
+                deck_cap_per_day INTEGER NOT NULL DEFAULT 45,
+                zone_b_min_share_pct INTEGER NOT NULL DEFAULT 35,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+        """)
+
+        cursor.execute("SELECT user_id FROM semester_profile WHERE user_id = 'student'")
+        if not cursor.fetchone():
+            cursor.execute("""
+                INSERT INTO semester_profile (
+                    user_id, semester_label, root_deck_prefix, semester_start_date,
+                    primary_exam_date, primary_exam_name, secondary_exam_date, secondary_exam_name,
+                    ignored_keywords_json, vacation_blocks_json, deck_cap_per_day, zone_b_min_share_pct
+                ) VALUES (
+                    'student',
+                    '3. Semester (2. SJ HS 2026)',
+                    '2. SJ - 1',
+                    '2026-09-14',
+                    '2027-01-19',
+                    'Modulprüfung 1',
+                    '2027-01-21',
+                    'Modulprüfung 2',
+                    '["mündlich", "muendlich", "wenger", "sommer"]',
+                    '[{"id": "budapest_2026", "name": "Budapest", "start_date": "2026-12-29", "end_date": "2027-01-03"}]',
+                    45,
+                    35
+                );
+            """)
+
         # Insert default student profile if not present
         cursor.execute("SELECT id FROM user_profile WHERE username = 'student'")
         if not cursor.fetchone():

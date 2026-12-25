@@ -1,0 +1,26 @@
+{
+  "user_id": "student",
+  "semester_label": "3. Semester (2. SJ HS 2026)",
+  "root_deck_prefix": "2. SJ - 1",
+  "semester_start_date": "2026-09-14",
+  "primary_exam_date": "2027-01-19",
+  "primary_exam_name": "Modulprüfung 1",
+  "secondary_exam_date": "2027-01-21",
+  "secondary_exam_name": "Modulprüfung 2",
+  "ignored_keywords": [
+    "mündlich",
+    "muendlich",
+    "wenger",
+    "sommer"
+  ],
+  "vacation_blocks": [
+    {
+      "id": "budapest_2026",
+      "name": "Budapest",
+      "start_date": "2026-12-29",
+      "end_date": "2027-01-03"
+    }
+  ],
+  "deck_cap_per_day": 45,
+  "zone_b_min_share_pct": 35
+}

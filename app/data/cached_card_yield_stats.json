@@ -25,10 +25,10 @@
       "front_snippet": "Was sind die Komponenten der langfristigen Regulation des MAP?",
       "back_snippet": "Vasopressin (ADH) , Aldosteron , Angiotensin (durch Renin Akt.) modulieren die Sympathikuswirkung , Reninsezernierung und Nierenfunktion Also RAA & Vasopresin über Blutvolumen (Angiotensin: Vasokonstriktion & Aldosteron bild. In Niere) (Aldosteron: Weniger Na-",
       "hy_terms_detected": [
-        "aldosteron",
+        "renin",
         "angiotensin",
         "raas",
-        "renin"
+        "aldosteron"
       ]
     },
     {
@@ -52,9 +52,9 @@
       "front_snippet": "Allosterische Regulation von Glykolyse und Gluconeogenese Was ist die Funktion von PFK-2/FBP-2?",
       "back_snippet": "Synthese/Abbau von Fructose-2,6-Biphosphat und somit Regulation der Glykolyse/GNG Reguliert über: - Phosphofructokinase-1 (PFK-1) - Fructose-1,6-bisphosphatase-1 (FBPase-1)",
       "hy_terms_detected": [
-        "pfk-2",
-        "glykolyse",
         "pfk-1",
+        "glykolyse",
+        "pfk-2",
         "phosphat"
       ]
     },
@@ -79,9 +79,9 @@
       "front_snippet": "Regulation von Glykolyse und Gluconeogenese Was sind wichtige Funktionen und Auswirkungen der Fructose-2,6-Biphosphat?",
       "back_snippet": "➢ Starker Aktivator der PFK-1 und hemmt die FBPase-1 ➢ Hebt inhibierende Wirkung von ATP auf PFK-1 auf ➢ Hohe F-2,6-BP Konzentration beschleunigt die gesamte Glykolyse da: F-6-P → F-1,6-BP beschleunigt wird und F-1,6-BP ein allosterischer Aktivator der Pyruvat",
       "hy_terms_detected": [
-        "pfk-2",
-        "glykolyse",
         "pfk-1",
+        "glykolyse",
+        "pfk-2",
         "phosphat"
       ]
     },
@@ -106,12 +106,12 @@
       "front_snippet": "Was sind die Hauptendokrinen Organe? (Grob)",
       "back_snippet": "Drüsen, die Hormone direkt in das Blutkreislaufsystem abgeben, um zu einem entfernten Zielorgan transportiert zu werden Im Kopf (ZNS-Achse): • Hypothalamus – oberste Schaltzentrale (Releasing-/Inhibiting-Hormone, ADH, Oxytocin). • Hypophyse (Hirnanhangsdrüse) ",
       "hy_terms_detected": [
+        "adrenalin",
         "acth",
-        "aldosteron",
-        "glukagon",
-        "calcitonin",
+        "cortisol",
+        "noradrenalin",
         "schilddrüse",
-        "adrenalin"
+        "parathormon"
       ]
     },
     {
@@ -135,12 +135,12 @@
       "front_snippet": "Wie schaltet Fructose-2,6-bisphosphat die Leber zwischen Glykolyse und Gluconeogenese um?",
       "back_snippet": "Insulin: PFK-2/FBPase-2 (Leberisoform) dephosphoryliert → PFK-2 aktiv → F-2,6-BP ↑ → PFK-1 stimuliert, FBPase-1 gehemmt → Glykolyse ↑. Glucagon: PKA phosphoryliert das bifunktionelle Enzym → FBPase-2 aktiv → F-2,6-BP ↓ → Gluconeogenese ↑. PKA = cAMP-abhängige ",
       "hy_terms_detected": [
-        "pfk-2",
-        "insulin",
-        "glykolyse",
         "pfk-1",
-        "phosphat",
-        "fructose-2,6-bisphosphat"
+        "glykolyse",
+        "insulin",
+        "pfk-2",
+        "fructose-2,6-bisphosphat",
+        "phosphat"
       ]
     },
     {
@@ -164,9 +164,9 @@
       "front_snippet": "Transkriptionelle Regulation von Glykolyse in der Leber Was ist die Wirkung von SREBP-1c in der Glykolyse?",
       "back_snippet": "Glykolyse : Glykolyse ↑ durch erhöhte Transkription von Glukokinase , PFK-1, Pyruvatkinase & PFK-2/ FBPase-2 -> Hexokinase ausserhalb der Leber nihct durch SREBP-1c transkribiert",
       "hy_terms_detected": [
-        "pfk-2",
+        "pfk-1",
         "glykolyse",
-        "pfk-1"
+        "pfk-2"
       ]
     },
     {
@@ -190,9 +190,9 @@
       "front_snippet": "Wie erhöht das Renin-Angiotensin-Aldosteron-System das effektive zirkulierende Volumen und den Blutdruck?",
       "back_snippet": "Angiotensin II fördert Vasokonstriktion , Aldosteronsekretion und ADH-Freisetzung . Na⁺- und Wasserretention erhöhen das zirkulierende Volumen; die verbesserte Nierenperfusion hemmt Renin als Rückkopplung . (Weniger Ang2 Vorstufe)",
       "hy_terms_detected": [
-        "aldosteron",
+        "renin",
         "angiotensin",
-        "renin"
+        "aldosteron"
       ]
     },
     {
@@ -216,9 +216,9 @@
       "front_snippet": "Transkriptionelle Regulation von Glykolyse in der Leber Wie ist die Wirkung von ChREBP?",
       "back_snippet": "Transkription der Gene, die PFK-1, PFK-2/FPBase-2 und Pyruvatkinase kodieren ( nicht aber für Glucokinase !)",
       "hy_terms_detected": [
-        "pfk-2",
+        "pfk-1",
         "glykolyse",
-        "pfk-1"
+        "pfk-2"
       ]
     },
     {
@@ -243,8 +243,8 @@
       "back_snippet": "Corticoliberin ( CRH ) Hypothalamus Corticotropin ( ACTH ) HVL Cortisol Nebennierenrinde Zona fasciculata & Aldosteron Nebennierenrinde Zona glomerulosa ⇒ Wirkung Feed-Back Mechanismus ➢ Cortisol hemmt im Hypothalamus und in der Adenohypophyse die Freisetzung ",
       "hy_terms_detected": [
         "acth",
-        "aldosteron",
-        "cortisol"
+        "cortisol",
+        "aldosteron"
       ]
     },
     {
@@ -268,8 +268,8 @@
       "front_snippet": "Welche drei Zonen der Nebennierenrinde produzieren welche Hauptgruppen von Hormonen?",
       "back_snippet": "Von aussen nach innen: Zona glomerulosa → Mineralocorticoide (Aldosteron); Zona fasciculata → Glucocorticoide (Cortisol); Zona reticularis → Androgene (DHEA, Androstendion).",
       "hy_terms_detected": [
-        "aldosteron",
-        "cortisol"
+        "cortisol",
+        "aldosteron"
       ]
     },
     {
@@ -293,8 +293,8 @@
       "front_snippet": "Warum stellen Zona glomerulosa und Zona fasciculata trotz gleicher Cholesterin-Vorstufe unterschiedliche Hormone her?",
       "back_snippet": "Sie exprimieren verschiedene Enzyme . Glomerulosa: kein CYP17A1, dafür CYP11B2 → Aldosteron . Fasciculata: CYP17A1 und CYP11B1, kein CYP11B2 → Cortisol .",
       "hy_terms_detected": [
-        "aldosteron",
-        "cortisol"
+        "cortisol",
+        "aldosteron"
       ]
     },
     {
@@ -390,8 +390,8 @@
       "front_snippet": "Welches Hormon produzieren die jeweiligen histologischen Zonen der Nebennieren rinde ?",
       "back_snippet": "➢ Zona glomerulosa → Aldosteron ➢ Zona fasciculata → Cortisol (+ Androgen) ➢ Zona reticularis → Androgen",
       "hy_terms_detected": [
-        "aldosteron",
-        "cortisol"
+        "cortisol",
+        "aldosteron"
       ]
     },
     {
@@ -694,8 +694,8 @@
           "front_snippet": "Besitzen Erythrozyten Mitochondrien?",
           "back_snippet": "Nein! - KEINE Mitochondrien -> Anaerobe Glykolyse (O2 ist ja an Hämoglobin gebunden und würde somit auch nicht zur Verfügung stehen) -> Entstehung von Laktat und ATP.",
           "hy_terms_detected": [
-            "glykolyse",
-            "hämoglobin"
+            "hämoglobin",
+            "glykolyse"
           ]
         },
         {
@@ -719,10 +719,10 @@
           "front_snippet": "Welche Merkmale haben Thrombozyten? Funktion, Grösse, Vorkommen, Lebensdauer, Besonderheiten",
           "back_snippet": "Funktion: - Adhäsion , Aggregation & Freisetzung . - Wichtig für Blutgerinnung -> Sehr formvariabel im Blut in inaktivem Zustand, bei Oberflächenkontakt (z.B. Verletzung eines Gefässes) werden sie aktiviert. Durchmesser: - 2.5 μm . Vorkommen: - 150'000-350'000",
           "hy_terms_detected": [
-            "fibrinogen",
             "thrombozyt",
-            "blutgerinnung",
-            "calcium"
+            "fibrinogen",
+            "calcium",
+            "blutgerinnung"
           ]
         }
       ]
@@ -1176,8 +1176,8 @@
           "front_snippet": "Welche sind die Unterschiede zwischen dem Blutplasma und dem Serum?",
           "back_snippet": "Das Serum ist der Überstand von geronnenem Blut (Nach Gerinnung zentrifugiert) und enthält kein Fribrinogen . Im Serum sind die Thrombozyten aktiviert !* Das Blutplasma ist aus direkt zentrifugiertem Blut und enthält Fibrinogen. —> Serum = Plasma - Gerinnungsf",
           "hy_terms_detected": [
-            "fibrinogen",
-            "thrombozyt"
+            "thrombozyt",
+            "fibrinogen"
           ]
         },
         {
@@ -1434,9 +1434,9 @@
           "front_snippet": "Was versteht man unter negativer Selektion? Wo findet sie statt?",
           "back_snippet": "Vermeidung von Autoreaktivität und Erzeugung von zentraler Toleranz gegenüber körpereigenem Gewebe (damit sie nur fremdes angreiffen) --> DP-Zellen werden durch dendritische Zellen/ mTEC an der Kortex/Mark-Grenze auf TCRs mit zu hoher Affinität für körpereigen",
           "hy_terms_detected": [
-            "thymus",
             "t-zell",
-            "negative selektion"
+            "negative selektion",
+            "thymus"
           ]
         },
         {
@@ -1624,9 +1624,9 @@
           "front_snippet": "Was geschieht nach der Thrombozytenadhäsion? (Überblick)",
           "back_snippet": "3. Aktivierung : Signaltransduktion führt zu Pseudopodien und Phosphatidylserin-Präsentation an der Membran. 4. GPIIb/IIIa-Aktivierung : Der Rezeptor wechselt in seine hochaffine Form. 5. Verstärkung & Aggregation : Aktiviertes GPIIb/IIIa bindet an vWF (feste ",
           "hy_terms_detected": [
-            "fibrinogen",
             "thrombozyt",
             "von-willebrand",
+            "fibrinogen",
             "phosphat"
           ]
         },
@@ -2045,8 +2045,8 @@
           "front_snippet": "Was geschieht wenn die Atrien vollständig depolarisiert sind?",
           "back_snippet": "Isoelektrische Strecke (PQ) —> Kein Signal das wirklich ausgedrückt wird (Ladungsunterschiede werden durch den Körper ausgeglichen). Weiterleitung über AV-Knoten ist nicht sichtbar, da dieser zu klein ist. Durch elektrische Isolation der Ventilebene kann nur ü",
           "hy_terms_detected": [
-            "av-knoten",
-            "epo"
+            "epo",
+            "av-knoten"
           ]
         },
         {
@@ -2071,9 +2071,9 @@
           "back_snippet": "Prominenteste Zacke im EKG! So gross weil Ventrikel von Masse her gross . Weiterverlauf der Depolarisation. Dipolmoment zeigt eher Richtung linke Herzseite , da linke Herzseite von der Masse her grösser (muskulöser) --> grösserer Beitrag Repolarisation in den ",
           "hy_terms_detected": [
             "repolarisation",
-            "depolarisation",
+            "ekg",
             "epo",
-            "ekg"
+            "depolarisation"
           ]
         },
         {
@@ -2097,8 +2097,8 @@
           "front_snippet": "Was ist die ST-Strecke? Was ist besonders zu beachten?",
           "back_snippet": "Ein STEMI* ist ein schwerer Infarkt, der im EKG gut mitverfolgbar ist. Eine Evaluation des Stadiums ist für die Behandlung wichtig --> Stadium 2-3/3 müssen nicht unbedingt vorkommen * vollständiger Verschluss einer Koronararterie. Kein ATP durch unzureichende ",
           "hy_terms_detected": [
-            "epo",
-            "ekg"
+            "ekg",
+            "epo"
           ]
         },
         {
@@ -3534,11 +3534,11 @@
           "front_snippet": "Was sind die Funktionen der Leber im Überblick? (9)",
           "back_snippet": "KH -Stoffwechsel AS - und Protein-Stoffwechsel Lipidstoffwechsel , Ketogenese Biotransformation : Entgiftung und Ausscheidung von SW-Produkten und körperfremden Substanzen Abwehrfunktion (Komplementfaktoren, Phagozytose) Speicher für Glykogen, Lipide, Vitamine",
           "hy_terms_detected": [
+            "hämoglobin",
             "erythropoietin",
             "angiotensin",
-            "t3",
-            "hämoglobin",
-            "t4"
+            "t4",
+            "t3"
           ]
         },
         {
@@ -3802,8 +3802,8 @@
           "back_snippet": "—> Rein elektrische Spannungsachwankungen (keine M. Kontraktion) Schrittmacher in der grossen Kurvatur des Magens generieren durch spontane Depolarisationen die intestinalen Slow waves Diese Slow waves haben eine Frequenz von 3 / min im Magen --> Magenerregung",
           "hy_terms_detected": [
             "aktionspotential",
-            "depolarisation",
-            "epo"
+            "epo",
+            "depolarisation"
           ]
         },
         {
@@ -4245,9 +4245,9 @@
           "back_snippet": "Positive Stimulation über das hypothalamische Liberin TRH (Thyreotropin releasing hormone = Thyreoliberin ) Adenohypophyse setzt THS (Thyroidea stimulierendes Hormung = Thyreotropin ) Regt in der Schilddrüse die Bildung von Thyroxin= T4 und Trijodothyronin= T3",
           "hy_terms_detected": [
             "schilddrüse",
-            "t3",
             "tsh",
-            "t4"
+            "t4",
+            "t3"
           ]
         },
         {
@@ -4271,12 +4271,12 @@
           "front_snippet": "Welche Prozesse laufen bei der Schilddrüsenhormonbildung parallel ab?",
           "back_snippet": "Aufnahme von Iodid, wird durch Thyreoperoxidase zu Iod oxidiert und in TG eingebaut Synthese von Thyroglobulinketten (\"aufgefädelte Tyrosine\", sehr grosses Molekül) aus Tyrosin Exozytose von TG in das Kolloidlumen Oxidation und Iodierung von Tyrosinresten des ",
           "hy_terms_detected": [
-            "peroxidase",
+            "thyreoglobulin",
             "schilddrüse",
-            "t3",
-            "inr",
+            "peroxidase",
             "t4",
-            "thyreoglobulin"
+            "t3",
+            "inr"
           ]
         },
         {
@@ -4469,8 +4469,8 @@
           "hy_terms_detected": [
             "azidose",
             "insulin",
-            "inr",
-            "phosphat"
+            "phosphat",
+            "inr"
           ]
         },
         {
@@ -4494,8 +4494,8 @@
           "front_snippet": "Was sind die nicht klassischen Wirkungen von Vit. D?",
           "back_snippet": "- Immunsystem! --> Calcitriol scheint die Pathogenaufnahme und -abtötung von Makrophagen zu verbessern - Hemmt Reninfreisetzung - Stimuliert Bildung von bakteriziden Substanzen",
           "hy_terms_detected": [
-            "calcitriol",
-            "renin"
+            "renin",
+            "calcitriol"
           ]
         },
         {
@@ -4876,9 +4876,9 @@
           "front_snippet": "Wie wirkt Kortisol?",
           "back_snippet": "Steroidhormon --> nuklärer Rezeptor Wirkung auf alle Organe als Stresshormon --> stimmuliert Sympathikus Setzt Energiesubstrate frei: Lipolyse, GNG, hemmt Glukoseaufnahme in Fett-, Leber und Muskelzellen, Hemmung der Glykolyse, Insulinresistenz Proteolyse Thro",
           "hy_terms_detected": [
-            "insulin",
-            "tsh",
             "glykolyse",
+            "tsh",
+            "insulin",
             "inr"
           ]
         },
@@ -4925,11 +4925,11 @@
           "front_snippet": "Wie funktioniert die Aldosteronfreisetzung über Angiotensin II?",
           "back_snippet": "Freisetzung von Renin (durch bspw. verminderte Cl-Konz., tiefer Blutdruck oder sympathische Stimulation) in der Niere Renin spaltet dem aus der Leber stammenden Angiotensinogen das Angiotensin I ab, wird durch proteolytische Reaktion durch ACE zu Angiotensin I",
           "hy_terms_detected": [
-            "aldosteron",
-            "angiotensin",
             "renin",
+            "angiotensin",
+            "epo",
             "depolarisation",
-            "epo"
+            "aldosteron"
           ]
         }
       ]
@@ -5008,8 +5008,8 @@
           "hy_terms_detected": [
             "2,3-bpg",
             "hämoglobin",
-            "po2",
-            "bohr-effekt"
+            "bohr-effekt",
+            "po2"
           ]
         },
         {
@@ -5771,12 +5771,12 @@
           "front_snippet": "Was sind die Hauptendokrinen Organe? (Grob)",
           "back_snippet": "Drüsen, die Hormone direkt in das Blutkreislaufsystem abgeben, um zu einem entfernten Zielorgan transportiert zu werden Im Kopf (ZNS-Achse): • Hypothalamus – oberste Schaltzentrale (Releasing-/Inhibiting-Hormone, ADH, Oxytocin). • Hypophyse (Hirnanhangsdrüse) ",
           "hy_terms_detected": [
+            "adrenalin",
             "acth",
-            "aldosteron",
-            "glukagon",
-            "calcitonin",
+            "cortisol",
+            "noradrenalin",
             "schilddrüse",
-            "adrenalin"
+            "parathormon"
           ]
         },
         {
@@ -6029,8 +6029,8 @@
           "front_snippet": "Rolle der Leber im Cholesterinstoffwechsel Zusammenhang: erhöhte hepatische Cholesterin konzentration, Cholesterinhaushalt und Gallensäuresynthese und - Export ?",
           "back_snippet": "HEMMUNG von SREBP-2 ⇒ ↓ HMG-CoA-Red und ↓ LDL-Rezeptor ⟹ HEMMUNG von Synthese und Aufnahme von Cholesterin aber auch: da viel Cholesterin → Oxysterine ↑ → LXR/RXR → ↑ Synthese und Export von Gallensäuren Info am Rande: LXR erhöht auch die Transkription von SRE",
           "hy_terms_detected": [
-            "insulin",
-            "glykolyse"
+            "glykolyse",
+            "insulin"
           ]
         },
         {
@@ -6226,9 +6226,9 @@
           "back_snippet": "",
           "hy_terms_detected": [
             "adrenalin",
-            "insulin",
             "noradrenalin",
-            "katecholamin"
+            "katecholamin",
+            "insulin"
           ]
         },
         {
@@ -6253,9 +6253,9 @@
           "back_snippet": "",
           "hy_terms_detected": [
             "adrenalin",
-            "insulin",
             "noradrenalin",
-            "katecholamin"
+            "katecholamin",
+            "insulin"
           ]
         },
         {
@@ -6280,9 +6280,9 @@
           "back_snippet": "",
           "hy_terms_detected": [
             "adrenalin",
-            "insulin",
             "noradrenalin",
-            "katecholamin"
+            "katecholamin",
+            "insulin"
           ]
         },
         {
@@ -6306,10 +6306,10 @@
           "front_snippet": "Regulation der Insulin-Sekretion beim Menschen Wie wirkt Sympathikus (über Katecholamine) auf Insulinsekretion? Beschreibe Mechanismus",
           "back_snippet": "➢ α2 → cAMP ↓ → Kalium Kanal wird nicht durch PKA/EPAC2 phosphoryliert und geschlossen ⇒ keine Depolarisation, kein Ca 2+ Einstrom, keine Insulinausschüttung ➢ β2 → cAMP ↑ → PKA und EPAC2 ↑ → K+ Kanal wird phosphoryliert & schliesst ⇒ Depolarisation ⇒ Ca 2+ Ei",
           "hy_terms_detected": [
-            "insulin",
             "katecholamin",
-            "depolarisation",
-            "epo"
+            "insulin",
+            "epo",
+            "depolarisation"
           ]
         }
       ]
@@ -6465,9 +6465,9 @@
           "front_snippet": "Nebenniere Zona Glomerulosa: Eigenschaften evt. auslassen, kommt bei jele schon vor. hier mehr als repetition",
           "back_snippet": "• 10-15% der Rinde • Zellen kugelförmig angeordnet (glomus: ball) • Enthalten Lipoidgranula • Haben keine 17a-hydroxylase, deshalb können Cortisol nicht bilden • Produzieren Aldosteron von Corticosteron • Aldosteron wird stimuliert von Angiotensin II (z.B. tie",
           "hy_terms_detected": [
-            "aldosteron",
+            "cortisol",
             "angiotensin",
-            "cortisol"
+            "aldosteron"
           ]
         },
         {
@@ -6513,8 +6513,8 @@
           "front_snippet": "Welches Hormon produzieren die jeweiligen histologischen Zonen der Nebennieren rinde ?",
           "back_snippet": "➢ Zona glomerulosa → Aldosteron ➢ Zona fasciculata → Cortisol (+ Androgen) ➢ Zona reticularis → Androgen",
           "hy_terms_detected": [
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         }
       ]
@@ -6806,8 +6806,8 @@
           "front_snippet": "Vitamin K: Mangelerscheinungen",
           "back_snippet": "Frühe Symptome : Blutungen , besonders bei Neugeborenen. Späte Symptome: Störungen der Blutgerinnung und des Calciumstoffwechsels . Nicht vollständig carboxyliertes Osteocalcin kann die Einlagerung von Hydroxylapatit in den Knochen nicht fördern → Knochenbrüch",
           "hy_terms_detected": [
-            "blutgerinnung",
-            "calcium"
+            "calcium",
+            "blutgerinnung"
           ]
         },
         {
@@ -7013,8 +7013,8 @@
           "front_snippet": "Haben Cortisol- und Aldosteron-Synthese dieselben Enzyme?",
           "back_snippet": "einige ja, aber nicht alle Cortisol-Synthese teilt fast alle Enzyme mit Aldosteron-Synthese. Das letzte Enzym der Cortisol-Synthese hat in der z.fasciculata aber nur 1 Aktivität (z. glomerulosa 3 Aktivitäten) → Cortisol-spezifisch Aldosteron hat einige zusätzl",
           "hy_terms_detected": [
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         },
         {
@@ -7219,8 +7219,8 @@
           "front_snippet": "Synthese und Sekretion der Katecholamine Was stimuliert die Synthese von: Dopamin und Noradrenalin? Was von Adrenalin?",
           "back_snippet": "Dopamin und Noradrenalin → stimuliert hauptsächlich durch Acetylcholin vom Sympathikus (Unterstützt durch ACTH → Cortisol) Adrenalin → stimuliert hauptsächlich durch Cortisol (← ACTH) (unterstützt durch ACh (sympat)",
           "hy_terms_detected": [
-            "acth",
             "adrenalin",
+            "acth",
             "cortisol",
             "noradrenalin",
             "katecholamin"
@@ -7247,8 +7247,8 @@
           "front_snippet": "Synthese und Sekretion der Katecholamine Die Synthese von Adrenalin aus Noradrenalin wird hauptsächlich von Cortisol (← ACTH) (und unterstützend von ACh (sympath).) angeregt.",
           "back_snippet": "",
           "hy_terms_detected": [
-            "acth",
             "adrenalin",
+            "acth",
             "cortisol",
             "noradrenalin",
             "katecholamin"
@@ -7286,11 +7286,11 @@
           "front_snippet": "Aldosteronfreisetzung wird durch was stimuliert? (3)",
           "back_snippet": "➢ Anstieg extrazelluläres K+ → reduziert chemischen Gradienten für K+-Efflux ⇒ Depolarisation und Ca Einstrom ➢ Anstieg von Angiotensin II → hemmt K+-Efflux ⇒ Depolarisation und Ca Einstrom ➢ Azidose",
           "hy_terms_detected": [
-            "aldosteron",
-            "angiotensin",
             "azidose",
+            "angiotensin",
+            "epo",
             "depolarisation",
-            "epo"
+            "aldosteron"
           ]
         },
         {
@@ -7314,8 +7314,8 @@
           "front_snippet": "Wieso bekommt man einen Bluthockdruck wenn man Lakritze isst?",
           "back_snippet": "Weil Lakrize 11βHSD 2 hemmt → Cortisol kann nicht zu in aktivem Cortiso n gemacht werden. Folge: → Mineralokortikoidrezeptor (MR) kann Cortisol nciht mehr selber \"abbauen/deaktivieren\" und wird deshalb auch durch Cortisol aktiviert. ⇒ MR bindet dann also an Co",
           "hy_terms_detected": [
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         },
         {
@@ -8207,8 +8207,8 @@
           "front_snippet": "Sauerstoffbindungskurve für Hämoglobin: - Was für eine Form hat die O2-Bindungskurve? - Warum nimmt sie diese Form an? - Wie bezeichnet man diese Form des Bindungsverhaltens?",
           "back_snippet": "- Die Sauerstoffbindungskurve für Hämoglobin ähnelt einem \"S\", die aufgrund ihrer S-Form als sigmoid bezeichnet wird (Abb. 4). - Dies bedeutet, dass die Bindung von Sauerstoff an einer Hämgruppe im Hb-Tetramer die Wahrscheinlichkeit erhöht, dass Sauerstoff auc",
           "hy_terms_detected": [
-            "sauerstoffbindung",
-            "hämoglobin"
+            "hämoglobin",
+            "sauerstoffbindung"
           ]
         },
         {
@@ -8232,8 +8232,8 @@
           "front_snippet": "Wer ist für den Bohr-Effekt verantwortlich? Beschreibe, wie dieser Effekt die Sauerstoffbindung reguliert:",
           "back_snippet": "- Für den Bohr-Effekt sind die alpha-Aminogruppen am aminoterminalen Ende der alpha-Ketten und die Seitenketten der Histidine verantwortlich. - Diese Gruppen besitzen pKS-Werte, die nahe bei pH 7 liegen. - So ist zum Beispiel bei tiefem pH-Wert die Imidazolgru",
           "hy_terms_detected": [
-            "sauerstoffbindung",
-            "bohr-effekt"
+            "bohr-effekt",
+            "sauerstoffbindung"
           ]
         },
         {
@@ -8865,8 +8865,8 @@
           "front_snippet": "MHC-Moleküle Klasse 1 und 2 Erkennung und Exprimierung",
           "back_snippet": "1. Präsentierte Peptide werden von Cytotoxischen T-Zellen erkannt; von allen Zellen des Körpers ausser roten BK exprimiert 2. Präsentierte Peptide werden von T-Helfer-Zellen erkannt; nur von Makrophagen , dendritischen Zellen, B-Zellen und Epithelzellen des Th",
           "hy_terms_detected": [
-            "thymus",
-            "t-zell"
+            "t-zell",
+            "thymus"
           ]
         },
         {
@@ -9478,10 +9478,10 @@
           "front_snippet": "Welche chemische Modifikation unterscheidet Adrenalin von Noradrenalin?",
           "back_snippet": "Adrenalin besitzt eine zusätzliche N-Methylgruppe . PNMT (Phenylethanolamin-N-Methyltransferase) überträgt die Methylgruppe auf Noradrenalin. -> wichtig weil: nur in NNM, wird durch Cortisol hochreguliert",
           "hy_terms_detected": [
-            "pnmt",
             "adrenalin",
             "cortisol",
-            "noradrenalin"
+            "noradrenalin",
+            "pnmt"
           ]
         },
         {
@@ -9529,10 +9529,10 @@
           "front_snippet": "Welche Bedeutung hat die PNMT-Reaktion für die Zusammensetzung der ausgeschütteten Katecholamine?",
           "back_snippet": "Sie methyliert Noradrenalin zu Adrenalin . Damit bestimmt die Umwandlung, welcher Anteil als Adrenalin vorliegt. PNMT = Phenylethanolamin-N-Methyltransferase",
           "hy_terms_detected": [
-            "pnmt",
             "adrenalin",
             "noradrenalin",
-            "katecholamin"
+            "katecholamin",
+            "pnmt"
           ]
         }
       ]
@@ -9591,8 +9591,8 @@
           "front_snippet": "Wie regulieren Katecholamine die Insulinsekretion über α₂- und β₂-Rezeptoren?",
           "back_snippet": "α₂ (Gi) hemmt cAMP und damit Sekretion; β₂ (Gs) steigert cAMP und Sekretion. In der Stressantwort dominiert meist α₂-Hemmung → Glucose bleibt verfügbar. -> in B-Zellen PKA schiessen K/ATP-kanal -> in Bg PKA öffnen K/ATP (Vasodilat)",
           "hy_terms_detected": [
-            "insulin",
-            "katecholamin"
+            "katecholamin",
+            "insulin"
           ]
         },
         {
@@ -9652,8 +9652,8 @@
           "front_snippet": "Welche Stoffwechselwege fördert und hemmt Insulin in der Leber?",
           "back_snippet": "↑ Glykolyse, Glykogensynthese, Fettsäuresynthese, Proteinsynthese. ↓ Gluconeogenese, Glykogenolyse. Prinzip: Nährstoffe verwerten und speichern.",
           "hy_terms_detected": [
-            "insulin",
-            "glykolyse"
+            "glykolyse",
+            "insulin"
           ]
         },
         {
@@ -9678,8 +9678,8 @@
           "back_snippet": "Leber: GLUT2 ist nicht direkt insulinabhängig; Insulin fördert Glucoseverwertung u. a. durch Glucokinaseexpression . Muskel/Fett: Insulin erhöht GLUT4 an der Zelloberfläche. GLUT4 = insulinregulierbarer Glucosetransporter",
           "hy_terms_detected": [
             "insulin",
-            "inr",
-            "t4"
+            "t4",
+            "inr"
           ]
         },
         {
@@ -9703,12 +9703,12 @@
           "front_snippet": "Wie schaltet Fructose-2,6-bisphosphat die Leber zwischen Glykolyse und Gluconeogenese um?",
           "back_snippet": "Insulin: PFK-2/FBPase-2 (Leberisoform) dephosphoryliert → PFK-2 aktiv → F-2,6-BP ↑ → PFK-1 stimuliert, FBPase-1 gehemmt → Glykolyse ↑. Glucagon: PKA phosphoryliert das bifunktionelle Enzym → FBPase-2 aktiv → F-2,6-BP ↓ → Gluconeogenese ↑. PKA = cAMP-abhängige ",
           "hy_terms_detected": [
-            "pfk-2",
-            "insulin",
-            "glykolyse",
             "pfk-1",
-            "phosphat",
-            "fructose-2,6-bisphosphat"
+            "glykolyse",
+            "insulin",
+            "pfk-2",
+            "fructose-2,6-bisphosphat",
+            "phosphat"
           ]
         },
         {
@@ -9812,9 +9812,9 @@
           "back_snippet": "GLUT4 an Membran ↓, LPL-Induktion ↓, HSL-Aktivierung ↑, GPAT-Aktivität ↓. GLUT4 = insulinregulierbarer Glucosetransporter · GPAT = Glycerol-3-phosphat-Acyltransferase; beteiligt an TAG-Synthese",
           "hy_terms_detected": [
             "insulin",
-            "inr",
+            "t4",
             "phosphat",
-            "t4"
+            "inr"
           ]
         },
         {
@@ -10152,8 +10152,8 @@
           "front_snippet": "Welche drei Zonen der Nebennierenrinde produzieren welche Hauptgruppen von Hormonen?",
           "back_snippet": "Von aussen nach innen: Zona glomerulosa → Mineralocorticoide (Aldosteron); Zona fasciculata → Glucocorticoide (Cortisol); Zona reticularis → Androgene (DHEA, Androstendion).",
           "hy_terms_detected": [
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         },
         {
@@ -10201,8 +10201,8 @@
           "front_snippet": "Warum stellen Zona glomerulosa und Zona fasciculata trotz gleicher Cholesterin-Vorstufe unterschiedliche Hormone her?",
           "back_snippet": "Sie exprimieren verschiedene Enzyme . Glomerulosa: kein CYP17A1, dafür CYP11B2 → Aldosteron . Fasciculata: CYP17A1 und CYP11B1, kein CYP11B2 → Cortisol .",
           "hy_terms_detected": [
-            "aldosteron",
-            "cortisol"
+            "cortisol",
+            "aldosteron"
           ]
         },
         {

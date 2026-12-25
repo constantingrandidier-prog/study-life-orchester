@@ -15,7 +15,13 @@ from app.db.repository import (
     save_exam,
     save_pacing_config,
 )
-from app.services.semester_config import SEMESTER_START_DATE, DEFAULT_DAILY_REP_BUDGET
+from app.services.semester_config import (
+    SEMESTER_START_DATE,
+    DEFAULT_DAILY_REP_BUDGET,
+    get_active_semester_profile,
+    expand_vacation_dates,
+    get_vacation_phase_status,
+)
 
 
 
@@ -78,10 +84,19 @@ def calculate_exam_pacing(
 
     calendar_days_to_exam = max(0, (exam_target_date - curr_date).days)
 
-    # 2. Fetch user pacing configuration
+    # 2. Fetch user pacing configuration + semester profile vacations (e.g. Budapest 29.12.–03.01.)
     cfg = get_pacing_config(user_id=user_id)
+    sem_prof = get_active_semester_profile(user_id=user_id)
+    vacation_map = expand_vacation_dates(profile=sem_prof)
+    vacation_status = get_vacation_phase_status(ref_date=curr_date, profile=sem_prof)
+    try:
+        sem_start_dt = datetime.strptime(sem_prof.get("semester_start_date") or "2026-09-14", "%Y-%m-%d").date()
+    except Exception:
+        sem_start_dt = SEMESTER_START_DATE
+
     free_weekdays = set(cfg.get("free_weekdays", [6]))  # 6 = Sunday
     joker_dates = set(cfg.get("joker_dates", []))
+    all_free_dates = joker_dates | set(vacation_map.keys())
     revision_buffer_days = int(cfg.get("revision_buffer_days", 14))
     total_curriculum_cards = int(cfg.get("total_curriculum_cards", 8729))
 
@@ -92,8 +107,8 @@ def calculate_exam_pacing(
     scan_day = curr_date
     while scan_day < revision_start_date:
         is_free_weekday = scan_day.weekday() in free_weekdays
-        is_joker = scan_day.isoformat() in joker_dates
-        if not is_free_weekday and not is_joker:
+        is_free_date = scan_day.isoformat() in all_free_dates
+        if not is_free_weekday and not is_free_date:
             learning_days_remaining += 1
         scan_day += timedelta(days=1)
 
@@ -101,15 +116,19 @@ def calculate_exam_pacing(
     if learning_days_remaining == 0 and calendar_days_to_exam > 0:
         learning_days_remaining = max(1, calendar_days_to_exam)
 
-    # 4. Check if today is a rest day
+    # 4. Check if today is a rest day or vacation day
     curr_date_str = curr_date.isoformat()
+    is_vacation_day = curr_date_str in vacation_map
     is_joker_day = curr_date_str in joker_dates
     is_weekday_free = curr_date.weekday() in free_weekdays
     is_revision_phase = curr_date >= revision_start_date and curr_date <= exam_target_date
+    is_pre_trip_freeze = (vacation_status.get("mode") == "pre_trip")
 
-    is_rest_day = is_joker_day or is_weekday_free
+    is_rest_day = is_vacation_day or is_joker_day or is_weekday_free
     rest_day_reason: Optional[str] = None
-    if is_joker_day:
+    if is_vacation_day:
+        rest_day_reason = f"✈️ Abwesenheit / Urlaub: {vacation_map[curr_date_str]} (0 Karten geplant)"
+    elif is_joker_day:
         rest_day_reason = "Joker-Tag aktiv (Spontane Pause)"
     elif is_weekday_free:
         day_name = WEEKDAY_NAMES_DE[curr_date.weekday()]
@@ -120,9 +139,9 @@ def calculate_exam_pacing(
     # 5. Semester Timeline & Cumulative Backlog Metrics
     # Total active learning days across the whole semester (before revision buffer)
     total_semester_learning_days = 0
-    s_day = SEMESTER_START_DATE
+    s_day = sem_start_dt
     while s_day < revision_start_date:
-        if s_day.weekday() not in free_weekdays and s_day.isoformat() not in joker_dates:
+        if s_day.weekday() not in free_weekdays and s_day.isoformat() not in all_free_dates:
             total_semester_learning_days += 1
         s_day += timedelta(days=1)
     total_semester_learning_days = max(1, total_semester_learning_days)
@@ -130,9 +149,9 @@ def calculate_exam_pacing(
 
     # Active learning days strictly elapsed before curr_date
     elapsed_learning_days = 0
-    e_day = SEMESTER_START_DATE
+    e_day = sem_start_dt
     while e_day < curr_date:
-        if e_day.weekday() not in free_weekdays and e_day.isoformat() not in joker_dates:
+        if e_day.weekday() not in free_weekdays and e_day.isoformat() not in all_free_dates:
             elapsed_learning_days += 1
         e_day += timedelta(days=1)
 
@@ -191,8 +210,8 @@ def calculate_exam_pacing(
     # Remaining cards to complete across remaining learning days
     remaining_curriculum_cards_for_quota = max(0, total_curriculum_cards - cards_completed_prior)
 
-    # Calculate daily target
-    if is_rest_day or is_revision_phase:
+    # Calculate daily target (0 new cards recommended on Pre-Trip Shield days 48h before a trip!)
+    if is_rest_day or is_revision_phase or is_pre_trip_freeze:
         daily_target_cards = 0
     else:
         daily_target_cards = math.ceil(remaining_curriculum_cards_for_quota / max(1, learning_days_remaining))
@@ -337,10 +356,17 @@ def calculate_exam_pacing(
     except Exception:
         pass
 
+    if is_vacation_day:
+        triage_rep_target = 0
+        due_reviews = 0
     total_daily_cards_needed = daily_target_cards + triage_rep_target
 
     # Dynamic Tailored Advice reflecting actual backlog or surplus
-    if is_rest_day:
+    if is_vacation_day:
+        advice = vacation_status.get("advice") or f"✈️ {rest_day_reason}. Geniesse deine freie Zeit!"
+    elif is_pre_trip_freeze:
+        advice = vacation_status.get("advice") or "🛡️ Pre-Trip-Schutz: Heute 0 neue Karten – nur junge Wiederholungen stabilisieren!"
+    elif is_rest_day:
         advice = f"Genieße deine Pause! {rest_day_reason}. Deine tägliche Pacing-Kurve hat diesen Ruhetag bereits eingerechnet."
     elif cards_completed_today >= daily_target_cards and daily_target_cards > 0:
         advice = f"🎉 Exzellent! Du hast {cards_completed_today} neue Karten in Anki gemeistert (Tagesziel von {daily_target_cards} zu {round(cards_completed_today/daily_target_cards*100)}% erfüllt). Voll auf Kurs!"
@@ -363,6 +389,9 @@ def calculate_exam_pacing(
     return {
         "target_date": curr_date_str,
         "is_rest_day": is_rest_day,
+        "is_vacation_day": is_vacation_day,
+        "is_pre_trip_freeze": is_pre_trip_freeze,
+        "vacation_status": vacation_status,
         "rest_day_reason": rest_day_reason,
         "next_exam": next_exam,
         "all_exams": formatted_exams,

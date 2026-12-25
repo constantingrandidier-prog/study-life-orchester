@@ -5,6 +5,7 @@ from datetime import datetime, date, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from app.services.anki_desktop_sync import find_local_anki_collection, clean_deck_name
+from app.services.semester_config import get_active_semester_profile, expand_vacation_dates
 from app.db.repository import get_db_connection
 
 WORKLOAD_FORECAST_SNAPSHOT_PATH = Path(__file__).resolve().parent.parent / "data" / "cached_workload_forecast.json"
@@ -12,42 +13,62 @@ WORKLOAD_FORECAST_SNAPSHOT_PATH = Path(__file__).resolve().parent.parent / "data
 def _apply_forecast_budget_rollover(result: Dict[str, Any], daily_budget: Optional[int] = 350):
     days_list = result.get("days", [])
     if not days_list:
-        return
+        return result
+    vac_map = expand_vacation_dates(get_active_semester_profile())
     budget = int(daily_budget) if (daily_budget is not None and int(daily_budget) > 0) else 350
     carryover = 0
     cleared_day_idx = None
     cleared_date_str = None
+    vac_names_in_window: List[str] = []
 
     for idx, d in enumerate(days_list):
+        d_iso = str(d.get("date") or "")
+        vac_name = vac_map.get(d_iso)
+        d["is_vacation"] = bool(vac_name)
+        d["vacation_name"] = vac_name
+        if vac_name and vac_name not in vac_names_in_window:
+            vac_names_in_window.append(vac_name)
+
         native = d.get("native_due", d.get("total_due", 0))
         d["native_due"] = native
         pool = native + carryover
-        planned = min(pool, budget)
+        eff_day_budget = 0 if vac_name else budget
+        planned = min(pool, eff_day_budget)
         d["carryover_in"] = carryover
         d["planned_due"] = planned
         carryover = max(0, pool - planned)
         d["carryover_out"] = carryover
-        if idx > 0 and carryover == 0 and cleared_day_idx is None:
+        if idx > 0 and (not vac_name) and carryover == 0 and cleared_day_idx is None:
             cleared_day_idx = idx
             cleared_date_str = d.get("formatted_date")
 
     result["daily_budget"] = budget
+    result["vacation_names_in_window"] = vac_names_in_window
     result["backlog_cleared_in_days"] = cleared_day_idx
     result["backlog_cleared_date"] = cleared_date_str
     today_native = days_list[0].get("native_due", 0)
-    if today_native > budget:
+    today_vac = days_list[0].get("vacation_name")
+    vac_note = f" (inkl. ✈️ {', '.join(vac_names_in_window)} mit 0 Karten/Tag eingerechnet)" if vac_names_in_window else ""
+    if today_vac:
+        result["smoothing_advice"] = (
+            f"✈️ Urlaubs-Modus ({today_vac}): Heute 0 Karten geplant! Fällige Karten verschieben sich automatisch bis nach deiner Rückkehr."
+        )
+    elif today_native > budget:
         pct = round((budget / max(1, today_native)) * 100.0, 1)
         deferred = today_native - budget
         if cleared_date_str:
             result["smoothing_advice"] = (
-                f"⚖️ Automatische Verteilung ({budget} Karten/Tag): Heute machst du {budget} von {today_native} Karten ({pct}%). "
+                f"⚖️ Automatische Verteilung ({budget} Karten/Tag{vac_note}): Heute machst du {budget} von {today_native} Karten ({pct}%). "
                 f"Die restlichen {deferred} Karten verschieben sich automatisch – am {cleared_date_str} ist der gesamte Stau auf 0 abgebaut!"
             )
         else:
             result["smoothing_advice"] = (
-                f"⚖️ Automatische Verteilung ({budget} Karten/Tag): Heute machst du {budget} von {today_native} Karten ({pct}%). "
+                f"⚖️ Automatische Verteilung ({budget} Karten/Tag{vac_note}): Heute machst du {budget} von {today_native} Karten ({pct}%). "
                 f"Die restlichen {deferred} Karten werden gleichmäßig auf die Folgetage verschoben."
             )
+    elif vac_names_in_window:
+        result["smoothing_advice"] = f"✈️ {', '.join(vac_names_in_window)} ist als lernfreie Pause im 14-Tage-Radar berücksichtigt."
+    return result
 
 
 def get_workload_forecast(col_path=None, days_ahead: int = 14, daily_budget: Optional[int] = 350) -> Dict[str, Any]:
@@ -65,10 +86,12 @@ def get_workload_forecast(col_path=None, days_ahead: int = 14, daily_budget: Opt
         if cached:
             cached_dates = {d.get("date") for d in cached.get("days", []) if isinstance(d, dict)}
             if today.isoformat() in cached_dates or (today + timedelta(days=1)).isoformat() in cached_dates:
-                if daily_budget is not None and "native_due" in (cached.get("days", [{}])[0] if cached.get("days") else {}):
-                    _apply_forecast_budget_rollover(cached, daily_budget)
+                if "native_due" in (cached.get("days", [{}])[0] if cached.get("days") else {}):
+                    _apply_forecast_budget_rollover(cached, daily_budget if daily_budget is not None else 350)
                 return cached
             if not target_path or not target_path.exists():
+                if "native_due" in (cached.get("days", [{}])[0] if cached.get("days") else {}):
+                    _apply_forecast_budget_rollover(cached, daily_budget if daily_budget is not None else 350)
                 return cached
         if not target_path or not target_path.exists():
             return {

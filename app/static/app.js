@@ -312,6 +312,7 @@ function init() {
   checkLocalAnkiStatus();
   loadSavedProfile();
   loadPersistedAnkiDeck();
+  if (typeof loadSemesterProfileUI === 'function') loadSemesterProfileUI(false);
 
   // Multi-Page initial routing
   let initialPage = 'page-today';
@@ -427,6 +428,9 @@ function setupTabs() {
       }
       if (tabId === 'tab-efficiency' || tabId === 'tab-efficiency-page') {
         loadEfficiencyAnalytics();
+      }
+      if (tabId === 'tab-semester-page') {
+        if (typeof loadSemesterProfileUI === 'function') loadSemesterProfileUI(false);
       }
     });
   });
@@ -4286,8 +4290,14 @@ let currentTriageFocusMode = (function () {
 let currentTriageRThreshold = (function () {
   try {
     const v = parseFloat(localStorage.getItem('sl_triage_r_threshold'));
-    return [0.78, 0.80, 0.82].includes(v) ? v : 0.80;
+    return [0.78, 0.80, 0.82, 0.85].includes(v) ? v : 0.80;
   } catch (e) { return 0.80; }
+})();
+let currentTriageExamFocus = (function () {
+  try {
+    const v = (localStorage.getItem('sl_triage_exam_focus') || 'all').toLowerCase();
+    return ['all', 'mp1', 'mp2'].includes(v) ? v : 'all';
+  } catch (e) { return 'all'; }
 })();
 
 function syncTriageControlButtons() {
@@ -4307,6 +4317,13 @@ function syncTriageControlButtons() {
     b.classList.toggle('active', isAct);
     b.style.background = isAct ? '#1f6feb' : 'transparent';
     b.style.color = isAct ? '#fff' : '#8b949e';
+  });
+  document.querySelectorAll('.btn-triage-exam').forEach(b => {
+    const isAct = (b.getAttribute('data-exam') || 'all') === currentTriageExamFocus;
+    b.classList.toggle('active', isAct);
+    b.style.background = isAct ? '#8957e5' : 'transparent';
+    b.style.color = isAct ? '#fff' : '#8b949e';
+    b.style.fontWeight = isAct ? '700' : '500';
   });
   document.querySelectorAll('.btn-triage-cap').forEach(b => {
     const capAttr = b.getAttribute('data-cap');
@@ -4345,6 +4362,14 @@ async function setTriageRThreshold(rVal, btnElement) {
   await loadBacklogTriage(currentTriageBudget);
   if (typeof loadExamPacing === 'function') loadExamPacing();
   if (typeof loadScienceRhythm === 'function') loadScienceRhythm();
+}
+
+async function setTriageExamFocus(examFocus, btnElement) {
+  const clean = String(examFocus || 'all').toLowerCase();
+  currentTriageExamFocus = ['all', 'mp1', 'mp2'].includes(clean) ? clean : 'all';
+  try { localStorage.setItem('sl_triage_exam_focus', currentTriageExamFocus); } catch (e) {}
+  syncTriageControlButtons();
+  await loadBacklogTriage(currentTriageBudget);
 }
 
 async function toggleBacklogTriageModal() {
@@ -4567,15 +4592,19 @@ async function loadBacklogTriage(maxCapacity = 350) {
   const ipadTipEl = document.getElementById('pageTriageIpadTip');
 
   try {
-    const url = `/api/v1/schedule/anki/backlog-triage?max_capacity=${effectiveCap}&focus_mode=${encodeURIComponent(currentTriageFocusMode)}&r_threshold=${currentTriageRThreshold}&_t=${Date.now()}`;
+    const url = `/api/v1/schedule/anki/backlog-triage?max_capacity=${effectiveCap}&focus_mode=${encodeURIComponent(currentTriageFocusMode)}&r_threshold=${currentTriageRThreshold}&exam_focus=${encodeURIComponent(currentTriageExamFocus)}&_t=${Date.now()}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     // B8: Drop stale responses when user rapidly switches budgets/thresholds
     if (mySeq !== triageRequestSeq) return;
+    const dynIgnored = (data.semester_profile && Array.isArray(data.semester_profile.ignored_keywords) && data.semester_profile.ignored_keywords.length > 0)
+      ? data.semester_profile.ignored_keywords.map(k => String(k || '').trim().toLowerCase()).filter(Boolean)
+      : ['wenger', 'sommer'];
     const isIgnoredProf = (p) => {
       const doz = String((p && p.dozent) || '').trim().toLowerCase();
-      return doz === 'wenger' || doz === 'sommer' || doz.includes('wenger') || doz.includes('sommer');
+      if (!doz) return false;
+      return dynIgnored.some(kw => doz === kw || doz.includes(kw));
     };
     if (Array.isArray(data.topics)) data.topics = data.topics.filter(t => !isIgnoredProf(t));
     if (Array.isArray(data.focus_plan_open)) data.focus_plan_open = data.focus_plan_open.filter(t => !isIgnoredProf(t));
@@ -4598,6 +4627,8 @@ async function loadBacklogTriage(maxCapacity = 350) {
       }).filter(tb => tb.professors.length > 0);
     }
     latestTriageData = data;
+    renderTriageAutopilotBanner(data);
+    renderTriageCompanionFilters(data);
     renderDailyProfBriefing(data);
     if (typeof updateMissionKpiStrip === 'function') updateMissionKpiStrip();
     if (typeof updateAnkiDueBadges === 'function') updateAnkiDueBadges();
@@ -4715,22 +4746,24 @@ async function loadBacklogTriage(maxCapacity = 350) {
       const fsrsNote = isSmart
         ? ' • <span style="color:#79c0ff;">Smart-Filter (<code>prop:r</code>) nutzt FSRS</span>'
         : '';
-      ipadTipEl.innerHTML = `📱 <strong>Filterstapel-Einstellung (Handy, iPad &amp; Desktop):</strong> Limit auf <strong>${capLbl}</strong> stellen (${selectedSubdeckCount} Subdecks) • Sortierung: <strong>Aufsteigende Intervalle</strong> (A1 &amp; A2 zuerst) • Bestehenden Stapel per <strong>Optionen → Neu aufbauen</strong> aktualisieren${fsrsNote}.`;
+      ipadTipEl.innerHTML = `📱 <strong>Filterstapel-Einstellung (Handy, iPad &amp; Desktop):</strong> Limit auf <strong>${capLbl}</strong> stellen (${selectedSubdeckCount} Subdecks) • Sortierung: <strong>Aufsteigende Abrufwahrscheinlichkeit (FSRS)</strong> • Bestehenden Stapel per <strong>Optionen → Neu aufbauen</strong> aktualisieren${fsrsNote}.`;
     }
     if (pageCoveragePill) {
       const a1Tag = a1Overflow > 0 ? ` • 🔥 +${a1Overflow} A1 Vortag` : '';
+      const efTag = currentTriageExamFocus !== 'all' ? ` • ${currentTriageExamFocus.toUpperCase()}` : '';
       if (isSmart && solidSkipped > 0) {
-        pageCoveragePill.textContent = `${effectiveTarget} / ${totalPoolWorkload} nötigen Karten${a1Tag} (${solidSkipped} gefestigte entlastet)`;
+        pageCoveragePill.textContent = `${effectiveTarget} / ${totalPoolWorkload} nötigen Karten${a1Tag}${efTag} (${solidSkipped} gefestigte entlastet)`;
       } else if (totalPoolWorkload > effectiveCap && effectiveCap < 9000) {
-        pageCoveragePill.textContent = `${effectiveTarget} / ${totalPoolWorkload} Karten${a1Tag} (${coveragePct}% heute • ${deferredCount} verschoben)`;
+        pageCoveragePill.textContent = `${effectiveTarget} / ${totalPoolWorkload} Karten${a1Tag}${efTag} (${coveragePct}% heute • ${deferredCount} verschoben)`;
       } else {
-        pageCoveragePill.textContent = `${effectiveTarget} Karten heute${a1Tag} (100% Abdeckung)`;
+        pageCoveragePill.textContent = `${effectiveTarget} Karten heute${a1Tag}${efTag} (100% Abdeckung)`;
       }
     }
     if (pageBudgetText) {
+      const efLabel = currentTriageExamFocus !== 'all' ? ` [${currentTriageExamFocus.toUpperCase()}-Fokus]` : '';
       pageBudgetText.innerHTML = isSmart
-        ? `<strong>Triage 3.0 (Recall &lt; ${rPct}% / ≤5d Jung-Schutz):</strong> Exakte Subdeck-Auswahl (<strong>${selectedSubdeckCount} Vorlesungen</strong>) – <strong>A1 Vortag</strong> &amp; <strong>A2 ≤5d</strong> immer zuerst.`
-        : `<strong>Voll-Modus:</strong> Exakte Subdeck-Auswahl (<strong>${selectedSubdeckCount} Vorlesungen</strong>) über alle fälligen Karten.`;
+        ? `<strong>Triage 4.0 Bombenfest (Recall &lt; ${rPct}% / ≤5d Jung-Schutz)${efLabel}:</strong> Exakte Subdeck-Auswahl (<strong>${selectedSubdeckCount} Vorlesungen</strong>) – <strong>A1 Vortag</strong>, <strong>A2 ≤5d</strong> &amp; <strong>Zone-B Garantie</strong>.`
+        : `<strong>Voll-Modus${efLabel}:</strong> Exakte Subdeck-Auswahl (<strong>${selectedSubdeckCount} Vorlesungen</strong>) über alle fälligen Karten.`;
     }
 
     // Render TOP PRIORITY FOCUS BOX (#pageTriageTopChecklistContainer)
@@ -4990,7 +5023,8 @@ async function loadBacklogTriage(maxCapacity = 350) {
     // Render Hierarchical Themenblöcke & Dozenten
     const themenbloecke = data.themenbloecke || [];
     if (themenbloecke.length === 0) {
-      const emptyHtml = '<div style="color: var(--text-muted); padding: 0.75rem; text-align: center;">Keine aktiven 2. SJ Dozenten-Decks gefunden.</div>';
+      const activeRootName = (data.semester_profile && data.semester_profile.root_deck_prefix) || '2. SJ - 1';
+      const emptyHtml = `<div style="color: var(--text-muted); padding: 0.75rem; text-align: center;">Keine aktiven Decks unter „${escapeHtml(activeRootName)}“ gefunden. Du kannst das Hauptdeck unter <strong>Setup → Semester &amp; Urlaub</strong> anpassen.</div>`;
       if (pageContainer) pageContainer.innerHTML = emptyHtml;
       if (modalListEl) modalListEl.innerHTML = emptyHtml;
       return;
@@ -5154,7 +5188,157 @@ function getActiveTriageQueryAndMeta() {
   return { data, query, chunks, limit, subdeckCount };
 }
 
-async function openTriageDeckHelperModal(customQuery = null, customTitle = null) {
+function renderTriageAutopilotBanner(data) {
+  const el = document.getElementById('pageTriageAutopilotBanner');
+  if (!el) return;
+  const ap = data && data.autopilot;
+  const prof = (data && data.semester_profile) || {};
+  if (!ap) {
+    el.style.display = 'none';
+    return;
+  }
+
+  const vac = ap.vacation || {};
+  const rootName = prof.root_deck_prefix || '2. SJ - 1';
+  const deckCap = prof.deck_cap_per_day != null ? prof.deck_cap_per_day : 45;
+  const zoneBPct = prof.zone_b_min_share_pct != null ? prof.zone_b_min_share_pct : 35;
+  const recR = ap.recommended_r_threshold || 0.85;
+  const recRPct = Math.round(recR * 100);
+  const showRecRBtn = currentTriageFocusMode === 'smart' && Math.abs(currentTriageRThreshold - recR) > 0.005;
+
+  let vacChipHtml = '';
+  if (vac && vac.mode && vac.mode !== 'none' && vac.headline) {
+    const isUrgentVac = vac.mode === 'pre_trip' || vac.mode === 'in_trip';
+    const vBg = isUrgentVac ? 'rgba(210, 153, 34, 0.16)' : 'rgba(163, 113, 247, 0.16)';
+    const vBorder = isUrgentVac ? 'rgba(210, 153, 34, 0.45)' : 'rgba(163, 113, 247, 0.45)';
+    const vCol = isUrgentVac ? '#e3b341' : '#d2a8ff';
+    vacChipHtml = `
+      <span style="font-size: 10.5px; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 12px; background: ${vBg}; border: 1px solid ${vBorder}; color: ${vCol};" title="${escapeHtml(vac.advice || '')}">
+        ${escapeHtml(vac.headline)}
+      </span>
+    `;
+  }
+
+  el.style.display = 'flex';
+  el.innerHTML = `
+    <div style="flex: 1 1 240px; min-width: 0;">
+      <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.25rem;">
+        <span style="font-size: 11px; font-weight: 800; padding: 0.16rem 0.55rem; border-radius: 12px; background: rgba(248, 81, 73, 0.16); border: 1px solid rgba(248, 81, 73, 0.42); color: #ffa198;">
+          ${escapeHtml(ap.phase_badge || 'Autopilot aktiv')}
+        </span>
+        ${vacChipHtml}
+        <span style="font-size: 10.5px; padding: 0.14rem 0.5rem; border-radius: 10px; background: rgba(56, 139, 253, 0.14); border: 1px solid rgba(56, 139, 253, 0.32); color: #79c0ff; font-weight: 600;">
+          📂 ${escapeHtml(rootName)} • 🎯 Zone-B ≥${zoneBPct}% • 🛡️ Cap ${deckCap}
+        </span>
+      </div>
+      <div style="font-size: 11px; color: #c9d1d9; line-height: 1.4;">
+        ${escapeHtml(ap.summary || '')}
+      </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+      ${showRecRBtn ? `
+        <button type="button" onclick="setTriageRThreshold(${recR})" class="btn-secondary" style="font-size: 10.5px; padding: 0.28rem 0.6rem; border-radius: 6px; background: rgba(46, 160, 67, 0.18); border: 1px solid rgba(63, 185, 80, 0.45); color: #7ee787; font-weight: 700; cursor: pointer;">
+          ⚡ Empfohlen: &lt;${recRPct}% aktivieren
+        </button>
+      ` : ''}
+      <button type="button" onclick="openSemesterSetupTab()" class="btn-secondary" style="font-size: 10.5px; padding: 0.28rem 0.6rem; border-radius: 6px; background: rgba(163, 113, 247, 0.15); border: 1px solid rgba(163, 113, 247, 0.42); color: #d2a8ff; font-weight: 600; cursor: pointer;">
+        ⚙️ Semester &amp; Urlaub
+      </button>
+    </div>
+  `;
+}
+
+function renderTriageCompanionFilters(data) {
+  const el = document.getElementById('pageTriageCompanionFilters');
+  if (!el) return;
+  const cf = data && data.companion_filters;
+  if (!cf || typeof cf !== 'object') {
+    el.style.display = 'none';
+    return;
+  }
+
+  const orderedKeys = ['pre_trip_shield', 'evening_anchor', 'leech_clinic', 'acute_rescue'].filter(k => cf[k]);
+  if (orderedKeys.length === 0) {
+    el.style.display = 'none';
+    return;
+  }
+
+  el.style.display = 'flex';
+  el.innerHTML = `
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+      <span style="font-size: 10.5px; font-weight: 800; color: #d2a8ff; letter-spacing: 0.2px;">
+        ⚡ BOMBENFEST ZUSATZ-FILTER (1-TAP KOPIEREN FÜR ANKIMOBILE &amp; DESKTOP):
+      </span>
+      <span style="font-size: 10px; color: #8b949e;">Schliesst Tag-1-Loch &amp; knackt Leeches</span>
+    </div>
+    <div class="triage-companion-grid">
+      ${orderedKeys.map(key => {
+        const f = cf[key];
+        const cntTxt = f.card_count != null ? `${f.card_count} Karten` : `Limit ${f.recommended_limit || 150}`;
+        const reschedBadge = f.reschedule
+          ? '<span style="color:#3fb950;">Neu planen: AN</span>'
+          : '<span style="color:#e3b341;">Neu planen: AUS</span>';
+        return `
+          <div style="display: flex; align-items: stretch; gap: 0.25rem; min-width: 0;">
+            <button type="button" class="triage-companion-btn" style="flex: 1;" onclick="copyCompanionTriageFilter('${key}', this)" title="${escapeHtml(f.instruction || '')}">
+              <div style="min-width: 0; overflow: hidden;">
+                <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(f.label)}</div>
+                <div style="font-size: 9.5px; color: #8b949e; font-weight: 500; margin-top: 1px;">${escapeHtml(cntTxt)} • ${reschedBadge}</div>
+              </div>
+              <span style="font-size: 10.5px; color: #79c0ff; flex-shrink: 0;">📋</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="openCompanionFilterInModal('${key}')" title="Anleitung &amp; Filter öffnen" style="padding: 0 0.45rem; font-size: 11px; border-radius: 6px; flex-shrink: 0;">
+              📱
+            </button>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+async function copyCompanionTriageFilter(filterKey, btn) {
+  const cf = latestTriageData && latestTriageData.companion_filters;
+  const item = cf && cf[filterKey];
+  if (!item || !item.query) return;
+  const ok = await copyTextToClipboardReliable(item.query);
+  if (ok) {
+    if (btn) {
+      const origBorder = btn.style.borderColor;
+      btn.style.borderColor = '#3fb950';
+      setTimeout(() => { btn.style.borderColor = origBorder; }, 2000);
+    }
+    const reschedHint = item.reschedule ? 'Neu planen: AN' : 'WICHTIG: Karten neu planen = AUS!';
+    if (typeof showToast === 'function') {
+      showToast(`✓ ${item.label} kopiert! (Limit ${item.recommended_limit || 100} • ${reschedHint})`);
+    }
+  } else {
+    await openCompanionFilterInModal(filterKey);
+    selectAllTriageModalQuery();
+  }
+}
+
+async function openCompanionFilterInModal(filterKey) {
+  if (!latestTriageData && typeof loadBacklogTriage === 'function') {
+    await loadBacklogTriage(currentTriageBudget || 350);
+  }
+  const cf = latestTriageData && latestTriageData.companion_filters;
+  if (!filterKey || filterKey === 'main' || !cf || !cf[filterKey]) {
+    return openTriageDeckHelperModal(null, null, { activeFilterKey: 'main' });
+  }
+  const item = cf[filterKey];
+  return openTriageDeckHelperModal(item.query, item.label, {
+    activeFilterKey: filterKey,
+    limit: item.recommended_limit || 100,
+    sortOrder: item.sort_order || 'Aufsteigende Abrufwahrscheinlichkeit (FSRS)',
+    reschedule: Boolean(item.reschedule),
+    midLabel: 'Treffer',
+    midVal: item.card_count != null ? String(item.card_count) : '--',
+    instruction: item.instruction || '',
+  });
+}
+
+async function openTriageDeckHelperModal(customQuery = null, customTitle = null, customMeta = null) {
   const modal = document.getElementById('triageDeckHelperModal');
   if (!modal) return;
 
@@ -5164,14 +5348,27 @@ async function openTriageDeckHelperModal(customQuery = null, customTitle = null)
 
   const meta = getActiveTriageQueryAndMeta();
   const queryText = customQuery || meta.query;
-  const isCustomSingle = Boolean(customQuery);
+  const isCustomSingle = Boolean(customQuery) && !customMeta;
+  const activeKey = (customMeta && customMeta.activeFilterKey) ? customMeta.activeFilterKey : (isCustomSingle ? 'custom' : 'main');
+
+  const effLimit = (customMeta && customMeta.limit != null) ? customMeta.limit : (meta.limit || 350);
+  const effSort = (customMeta && customMeta.sortOrder) ? customMeta.sortOrder : 'Aufst. Recall (FSRS)';
+  const effSortFull = (customMeta && customMeta.sortOrder) ? customMeta.sortOrder : 'Aufsteigende Abrufwahrscheinlichkeit (FSRS)';
+  const effResched = (customMeta && typeof customMeta.reschedule === 'boolean') ? customMeta.reschedule : true;
+  const effMidLbl = (customMeta && customMeta.midLabel) ? customMeta.midLabel : 'Subdecks';
+  const effMidVal = (customMeta && customMeta.midVal != null) ? customMeta.midVal : (meta.subdeckCount != null ? String(meta.subdeckCount) : '--');
 
   const titleEl = document.getElementById('triageHelperModalTitle');
   const subEl = document.getElementById('triageHelperModalSub');
   const limitValEl = document.getElementById('triageHelperLimitVal');
+  const midLblEl = document.getElementById('triageHelperMidLabel');
   const subdeckValEl = document.getElementById('triageHelperSubdeckVal');
+  const sortValEl = document.getElementById('triageHelperSortVal');
   const limitStepEl = document.getElementById('triageHelperLimitStep');
+  const sortStepEl = document.getElementById('triageHelperSortStep');
+  const reschedStepEl = document.getElementById('triageHelperReschedStep');
   const settingsGridEl = document.getElementById('triageHelperSettingsGrid');
+  const companionBoxEl = document.getElementById('triageHelperCompanionBox');
   const textareaEl = document.getElementById('triageHelperQueryTextarea');
   const charCountEl = document.getElementById('triageHelperCharCount');
   const chunksWrapEl = document.getElementById('triageHelperModalChunks');
@@ -5179,23 +5376,61 @@ async function openTriageDeckHelperModal(customQuery = null, customTitle = null)
 
   if (titleEl) titleEl.textContent = customTitle || '📱 Triage-Deck in Anki erstellen';
   if (subEl) {
-    subEl.textContent = isCustomSingle
-      ? 'Direkt-Filter zum Kopieren für AnkiMobile (iPhone/iPad) & Desktop'
-      : '1-Klick Kopieren für iPhone / iPad (AnkiMobile) & Desktop';
+    subEl.textContent = (customMeta && customMeta.instruction)
+      ? customMeta.instruction
+      : (isCustomSingle
+          ? 'Direkt-Filter zum Kopieren für AnkiMobile (iPhone/iPad) & Desktop'
+          : '1-Klick Kopieren für iPhone / iPad (AnkiMobile) & Desktop');
   }
   if (settingsGridEl) settingsGridEl.style.display = isCustomSingle ? 'none' : 'grid';
-  if (limitValEl) limitValEl.textContent = String(meta.limit || 350);
-  if (limitStepEl) limitStepEl.textContent = String(meta.limit || 350);
-  if (subdeckValEl) subdeckValEl.textContent = meta.subdeckCount != null ? String(meta.subdeckCount) : '--';
+  if (limitValEl) limitValEl.textContent = String(effLimit);
+  if (limitStepEl) limitStepEl.textContent = String(effLimit);
+  if (midLblEl) midLblEl.textContent = effMidLbl;
+  if (subdeckValEl) subdeckValEl.textContent = String(effMidVal);
+  if (sortValEl) sortValEl.textContent = effSort.length > 22 ? 'Aufst. Recall (FSRS)' : effSort;
+  if (sortStepEl) sortStepEl.textContent = effSortFull;
+  if (reschedStepEl) {
+    reschedStepEl.textContent = effResched ? 'AN' : 'AUS (Wichtig: kein Umplanen!)';
+    reschedStepEl.style.color = effResched ? '#3fb950' : '#e3b341';
+  }
   if (textareaEl) textareaEl.value = queryText;
   if (charCountEl) charCountEl.textContent = `${queryText.length} Zeichen • Tippe in das Feld oder auf den grünen Button zum Kopieren.`;
   if (copyBtnEl) {
-    copyBtnEl.innerHTML = isCustomSingle ? '📋 Filter jetzt kopieren' : '📋 Triage-Filter jetzt kopieren';
+    copyBtnEl.innerHTML = (isCustomSingle || activeKey !== 'main') ? '📋 Filter jetzt kopieren' : '📋 Triage-Filter jetzt kopieren';
     copyBtnEl.style.background = '#238636';
   }
 
+  // Render quick switcher for Haupt-Triage + Companion Filters right inside the iPhone/Desktop modal
+  const cf = latestTriageData && latestTriageData.companion_filters;
+  if (companionBoxEl && cf && !isCustomSingle) {
+    const pillItems = [
+      { key: 'main', label: `📋 Haupt-Triage (${meta.limit || 350})` },
+      ...(cf.pre_trip_shield ? [{ key: 'pre_trip_shield', label: cf.pre_trip_shield.label }] : []),
+      ...(cf.evening_anchor ? [{ key: 'evening_anchor', label: `🌙 Abend-Anker (${cf.evening_anchor.card_count || 0})` }] : []),
+      ...(cf.leech_clinic ? [{ key: 'leech_clinic', label: `🩺 Leeches (${cf.leech_clinic.card_count || 0})` }] : []),
+      ...(cf.acute_rescue ? [{ key: 'acute_rescue', label: `🚨 R<70% (${cf.acute_rescue.card_count || 0})` }] : []),
+    ];
+    companionBoxEl.style.display = 'flex';
+    companionBoxEl.innerHTML = `
+      <div style="font-size: 10px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Filter-Modus wählen (1-Tap Wechsel am Handy):</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+        ${pillItems.map(p => {
+          const isAct = p.key === activeKey;
+          return `
+            <button type="button" onclick="openCompanionFilterInModal('${p.key}')" style="font-size: 11px; font-weight: ${isAct ? '700' : '600'}; padding: 0.28rem 0.55rem; border-radius: 6px; border: 1px solid ${isAct ? '#58a6ff' : 'rgba(255,255,255,0.14)'}; background: ${isAct ? '#1f6feb' : 'rgba(22,27,34,0.9)'}; color: ${isAct ? '#fff' : '#c9d1d9'}; cursor: pointer;">
+              ${escapeHtml(p.label)}
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else if (companionBoxEl) {
+    companionBoxEl.style.display = 'none';
+    companionBoxEl.innerHTML = '';
+  }
+
   if (chunksWrapEl) {
-    if (!isCustomSingle && meta.chunks.length > 1) {
+    if (activeKey === 'main' && meta.chunks.length > 1) {
       chunksWrapEl.style.display = 'flex';
       chunksWrapEl.innerHTML = `
         <div style="font-size: 11px; font-weight: 700; color: #e3b341;">
@@ -5393,6 +5628,9 @@ window.closeTriageDeckHelperModal = closeTriageDeckHelperModal;
 window.copyTriageModalQuery = copyTriageModalQuery;
 window.selectAllTriageModalQuery = selectAllTriageModalQuery;
 window.copyTextToClipboardReliable = copyTextToClipboardReliable;
+window.setTriageExamFocus = setTriageExamFocus;
+window.copyCompanionTriageFilter = copyCompanionTriageFilter;
+window.openCompanionFilterInModal = openCompanionFilterInModal;
 
 // ============================================================================
 // PHASE 5: 14-TAGE RETENTIONS-RADAR & WORKLOAD-VORSCHAU
@@ -5424,11 +5662,24 @@ function renderWorkloadForecast(data) {
 
   const budget = (currentTriageBudget && currentTriageBudget > 0 && currentTriageBudget < 9000) ? currentTriageBudget : null;
 
-  // Dynamically simulate carryover rollover across the 14 days for the active budget
+  // Dynamically simulate carryover rollover across the 14 days for the active budget (respecting vacation 0-card days!)
   let carryover = 0;
   let clearedDateStr = null;
+  const vacNamesSet = new Set();
   const simulatedDays = data.days.map((day, idx) => {
     const native = day.native_due != null ? day.native_due : (day.total_due || 0);
+    const isVac = Boolean(day.is_vacation);
+    if (isVac && day.vacation_name) vacNamesSet.add(day.vacation_name);
+    if (isVac) {
+      const cIn = carryover;
+      carryover = native + carryover;
+      return Object.assign({}, day, {
+        display_due: 0,
+        native_due: native,
+        carryover_in: cIn,
+        carryover_out: carryover
+      });
+    }
     if (!budget) {
       return Object.assign({}, day, {
         display_due: native,
@@ -5459,12 +5710,16 @@ function renderWorkloadForecast(data) {
 
   let adviceText = data.smoothing_advice || 'Workload stabil.';
   const todayNative = simulatedDays.length > 0 ? simulatedDays[0].native_due : 0;
-  if (budget && todayNative > budget) {
+  const todayIsVac = simulatedDays.length > 0 && Boolean(simulatedDays[0].is_vacation);
+  const vacSuffix = vacNamesSet.size > 0
+    ? ` (✈️ ${Array.from(vacNamesSet).join(', ')} als 0-Karten-Pause eingerechnet)`
+    : '';
+  if (!todayIsVac && budget && todayNative > budget) {
     const pct = Math.round((budget / Math.max(1, todayNative)) * 1000) / 10;
     const def = todayNative - budget;
     adviceText = clearedDateStr
-      ? `⚖️ Automatische Verteilung (${budget} Karten/Tag): Heute machst du ${budget} von ${todayNative} Karten (${pct}%). Die restlichen ${def} Karten verschieben sich automatisch – am ${clearedDateStr} ist der Rückstau komplett auf 0 abgebaut!`
-      : `⚖️ Automatische Verteilung (${budget} Karten/Tag): Heute machst du ${budget} von ${todayNative} Karten (${pct}%). Die restlichen ${def} Karten werden gleichmäßig auf die Folgetage verschoben.`;
+      ? `⚖️ Automatische Verteilung (${budget} Karten/Tag): Heute machst du ${budget} von ${todayNative} Karten (${pct}%). Die restlichen ${def} Karten verschieben sich automatisch – am ${clearedDateStr} ist der Rückstau komplett auf 0 abgebaut!${vacSuffix}`
+      : `⚖️ Automatische Verteilung (${budget} Karten/Tag): Heute machst du ${budget} von ${todayNative} Karten (${pct}%). Die restlichen ${def} Karten werden gleichmäßig auf die Lerntage verteilt${vacSuffix}.`;
   }
 
   ['forecastTotalVal', 'pageForecastTotalVal'].forEach(id => {
@@ -5493,24 +5748,33 @@ function renderWorkloadForecast(data) {
 
   let html = '';
   simulatedDays.forEach((day, idx) => {
+    const isVac = Boolean(day.is_vacation);
     const cnt = day.display_due;
-    const pct = Math.max(6, Math.round((cnt / maxVal) * trackHeight));
+    const pct = isVac ? 14 : Math.max(6, Math.round((cnt / maxVal) * trackHeight));
     const isToday = (idx === 0);
     const isTomorrow = (idx === 1);
     const dayLabel = isToday ? 'Heute' : (isTomorrow ? 'Morgen' : day.day_name);
     const hasCarry = day.carryover_in > 0;
-    const barColor = hasCarry ? '#58a6ff' : (cnt >= 350 ? '#d29922' : day.level_color);
-    const tooltipText = budget && (day.carryover_in > 0 || day.carryover_out > 0)
-      ? `${day.formatted_date}: ${cnt} geplant (${day.native_due} neu fällig + ${day.carryover_in} Übertrag vom Vortag)`
-      : `${day.formatted_date}: ${cnt} Wiederholungen`;
+    const barColor = isVac
+      ? 'rgba(163, 113, 247, 0.28)'
+      : (hasCarry ? '#58a6ff' : (cnt >= 350 ? '#d29922' : day.level_color));
+    const barBorder = isVac
+      ? '1px dashed #d2a8ff'
+      : (isToday ? '1px dashed #fff' : 'none');
+    const tooltipText = isVac
+      ? `${day.formatted_date}: ✈️ ${day.vacation_name || 'Urlaub'} (0 Karten geplant – ${day.native_due} fällige verschieben sich automatisch auf nach der Reise)`
+      : (budget && (day.carryover_in > 0 || day.carryover_out > 0)
+          ? `${day.formatted_date}: ${cnt} geplant (${day.native_due} neu fällig + ${day.carryover_in} Übertrag vom Vortag)`
+          : `${day.formatted_date}: ${cnt} Wiederholungen`);
+    const topLabel = isVac ? '✈️' : (cnt > 0 ? String(cnt) : '');
 
     html += `
-      <div class="forecast-bar-col" onclick="selectForecastDay(${idx})" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; position: relative; height: 100%;" title="${tooltipText}">
-        <span style="font-size: 9.5px; font-weight: 600; color: ${cnt > 0 ? '#e6edf3' : 'var(--text-muted)'}; margin-bottom: 2px;">
-          ${cnt > 0 ? cnt : ''}
+      <div class="forecast-bar-col" onclick="selectForecastDay(${idx})" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; position: relative; height: 100%;" title="${escapeHtml(tooltipText)}">
+        <span style="font-size: 9.5px; font-weight: 600; color: ${isVac ? '#d2a8ff' : (cnt > 0 ? '#e6edf3' : 'var(--text-muted)')}; margin-bottom: 2px;">
+          ${topLabel}
         </span>
-        <div style="width: 100%; max-width: 22px; height: ${pct}px; background: ${barColor}; border-radius: 3px 3px 1px 1px; transition: height 0.3s ease, opacity 0.2s; opacity: ${isToday ? '0.85' : '1'}; border: ${isToday ? '1px dashed #fff' : 'none'};"></div>
-        <span style="font-size: 9px; color: ${isToday ? '#58a6ff' : 'var(--text-muted)'}; margin-top: 3px; font-weight: ${isToday ? '700' : '400'};">
+        <div style="width: 100%; max-width: 22px; height: ${pct}px; background: ${barColor}; border-radius: 3px 3px 1px 1px; transition: height 0.3s ease, opacity 0.2s; opacity: ${isToday ? '0.85' : '1'}; border: ${barBorder};"></div>
+        <span style="font-size: 9px; color: ${isVac ? '#d2a8ff' : (isToday ? '#58a6ff' : 'var(--text-muted)')}; margin-top: 3px; font-weight: ${isToday || isVac ? '700' : '400'};">
           ${dayLabel}
         </span>
       </div>
@@ -5534,6 +5798,20 @@ function selectForecastDay(dayIdx) {
   ].filter(Boolean);
 
   if (drawers.length === 0) return;
+
+  if (day.is_vacation) {
+    const natCnt = day.native_due != null ? day.native_due : (day.total_due || 0);
+    drawers.forEach(d => {
+      d.style.display = 'block';
+      d.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+          <span style="color: #d2a8ff; font-weight: 700;">✈️ ${escapeHtml(day.vacation_name || 'Urlaub')} (${day.formatted_date}): 0 Karten geplant (${natCnt} fällige verschieben sich automatisch auf nach der Reise)</span>
+          <button type="button" onclick="closeForecastDrawers()" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer;">✕</button>
+        </div>
+      `;
+    });
+    return;
+  }
 
   if (day.total_due === 0) {
     drawers.forEach(d => {
@@ -5576,6 +5854,307 @@ function closeForecastDrawers() {
   });
 }
 window.closeForecastDrawers = closeForecastDrawers;
+
+// ============================================================================
+// UNIVERSAL MULTI-SEMESTER PROFILE & VACATION (BUDAPEST) AUTOPILOT CONTROLLER
+// ============================================================================
+
+let currentSemesterProfileState = {
+  profile: null,
+  autopilot: null,
+  discoveredRoots: [],
+  draftVacations: [],
+};
+
+function openSemesterSetupTab() {
+  if (typeof switchAppPage === 'function') {
+    switchAppPage('page-setup');
+  }
+  const btn = document.getElementById('btnPageTabSemester');
+  if (btn) {
+    btn.click();
+  }
+  if (typeof loadSemesterProfileUI === 'function') {
+    loadSemesterProfileUI(false);
+  }
+}
+
+async function loadSemesterProfileUI(showFeedback = false) {
+  try {
+    const res = await fetch(`/api/v1/schedule/semester-profile?_t=${Date.now()}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.profile) return;
+
+    const prof = data.profile;
+    currentSemesterProfileState.profile = prof;
+    currentSemesterProfileState.autopilot = data.autopilot || null;
+    currentSemesterProfileState.discoveredRoots = Array.isArray(data.discovered_anki_roots) ? data.discovered_anki_roots : [];
+    currentSemesterProfileState.draftVacations = Array.isArray(prof.vacation_blocks)
+      ? prof.vacation_blocks.map(b => Object.assign({}, b))
+      : [];
+
+    const setVal = (id, v) => {
+      const el = document.getElementById(id);
+      if (el) el.value = v != null ? v : '';
+    };
+    setVal('semProfileLabel', prof.semester_label || '');
+    setVal('semProfileRootDeck', prof.root_deck_prefix || '2. SJ - 1');
+    setVal('semProfileStartDate', prof.semester_start_date || '2026-09-14');
+    setVal('semProfilePrimExamName', prof.primary_exam_name || 'Modulprüfung 1');
+    setVal('semProfilePrimExamDate', prof.primary_exam_date || '2027-01-19');
+    setVal('semProfileSecExamName', prof.secondary_exam_name || '');
+    setVal('semProfileSecExamDate', prof.secondary_exam_date || '');
+    setVal('semProfileIgnoredKeywords', Array.isArray(prof.ignored_keywords) ? prof.ignored_keywords.join(', ') : '');
+    setVal('semProfileZoneBShare', prof.zone_b_min_share_pct != null ? prof.zone_b_min_share_pct : 35);
+    setVal('semProfileDeckCap', prof.deck_cap_per_day != null ? prof.deck_cap_per_day : 45);
+
+    renderDiscoveredAnkiRoots();
+    renderSemesterVacationList();
+    renderSetupSemesterAutopilotCard();
+
+    if (showFeedback && typeof showToast === 'function') {
+      showToast('Semester-Profil geladen.');
+    }
+  } catch (err) {
+    console.warn('loadSemesterProfileUI warning:', err);
+  }
+}
+
+function renderSetupSemesterAutopilotCard() {
+  const box = document.getElementById('setupSemesterAutopilotCard');
+  if (!box) return;
+  const ap = currentSemesterProfileState.autopilot;
+  const prof = currentSemesterProfileState.profile;
+  if (!ap || !prof) return;
+  const vac = ap.vacation || {};
+  const vacLine = (vac && vac.headline)
+    ? `<div style="margin-top: 0.35rem; padding: 0.35rem 0.55rem; border-radius: 6px; background: rgba(163, 113, 247, 0.14); border: 1px solid rgba(163, 113, 247, 0.35); color: #e6edf3;"><strong>${escapeHtml(vac.headline)}</strong><div style="font-size: 11px; color: #c9d1d9; margin-top: 2px;">${escapeHtml(vac.advice || '')}</div></div>`
+    : '';
+  box.innerHTML = `
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+      <strong style="color: #79c0ff; font-size: 12.5px;">${escapeHtml(ap.phase_badge || 'Autopilot aktiv')}</strong>
+      <span style="font-size: 11px; color: #8b949e;">Aktives Deck: <strong style="color: #e6edf3;">${escapeHtml(prof.root_deck_prefix || '')}</strong></span>
+    </div>
+    <div style="font-size: 11.5px; color: #c9d1d9; margin-top: 0.25rem; line-height: 1.4;">${escapeHtml(ap.summary || '')}</div>
+    ${vacLine}
+  `;
+}
+
+function renderDiscoveredAnkiRoots() {
+  const container = document.getElementById('semDiscoveredRootsList');
+  if (!container) return;
+  const roots = currentSemesterProfileState.discoveredRoots || [];
+  const activeInput = document.getElementById('semProfileRootDeck');
+  const activePrefix = (activeInput && activeInput.value ? activeInput.value : (currentSemesterProfileState.profile?.root_deck_prefix || '')).trim();
+
+  if (roots.length === 0) {
+    container.innerHTML = '<span style="font-size: 11px; color: var(--text-dim);">Lokales Anki aktuell nicht verbunden (Manuelle Eingabe oben jederzeit möglich).</span>';
+    return;
+  }
+
+  container.innerHTML = roots.slice(0, 12).map(r => {
+    const pfx = String(r.deck_prefix || r.prefix || '');
+    const cnt = r.card_count != null ? r.card_count : (r.cards || 0);
+    const isAct = pfx === activePrefix;
+    return `
+      <button type="button" class="discovered-root-chip ${isAct ? 'active' : ''}" onclick="selectDiscoveredAnkiRoot('${escapeHtml(pfx)}')" title="${escapeHtml(pfx)} (${cnt} Karten)">
+        📂 ${escapeHtml(pfx)} (${cnt})
+      </button>
+    `;
+  }).join('');
+}
+
+function selectDiscoveredAnkiRoot(prefix) {
+  const input = document.getElementById('semProfileRootDeck');
+  if (input) {
+    input.value = prefix;
+  }
+  renderDiscoveredAnkiRoots();
+}
+
+function renderSemesterVacationList() {
+  const container = document.getElementById('semesterVacationBlocksList');
+  if (!container) return;
+  const blocks = currentSemesterProfileState.draftVacations || [];
+  if (blocks.length === 0) {
+    container.innerHTML = '<div style="font-size: 11.5px; color: var(--text-dim); padding: 0.35rem 0;">Keine Urlaube / lernfreien Zeiträume eingetragen.</div>';
+    return;
+  }
+
+  container.innerHTML = blocks.map((blk, idx) => {
+    const s = blk.start_date || '';
+    const e = blk.end_date || '';
+    let daysCount = 1;
+    try {
+      const sd = new Date(s + 'T12:00:00');
+      const ed = new Date(e + 'T12:00:00');
+      daysCount = Math.max(1, Math.round((ed - sd) / 86400000) + 1);
+    } catch (err) {}
+    const fmt = (iso) => {
+      const p = String(iso || '').split('-');
+      return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+    };
+    return `
+      <div class="vacation-block-row">
+        <div style="min-width: 0;">
+          <strong style="color: #f0f6fc;">✈️ ${escapeHtml(blk.name || 'Reise')}</strong>
+          <span style="color: #d2a8ff; margin-left: 6px; font-weight: 600;">${fmt(s)} – ${fmt(e)}</span>
+          <span style="color: #8b949e; font-size: 11px; margin-left: 4px;">(${daysCount} ${daysCount === 1 ? 'Tag' : 'Tage'} • 0 Karten)</span>
+        </div>
+        <button type="button" onclick="removeSemesterVacationBlock(${idx})" class="btn-secondary" style="font-size: 10.5px; padding: 0.2rem 0.5rem; color: #ff7b72; border-color: rgba(248, 81, 73, 0.35);">
+          ✕ Entfernen
+        </button>
+      </div>
+    `;
+  }).join('');
+}
+
+function addSemesterVacationBlock() {
+  const nameEl = document.getElementById('vacNewName');
+  const startEl = document.getElementById('vacNewStart');
+  const endEl = document.getElementById('vacNewEnd');
+  const name = ((nameEl && nameEl.value) || '').trim() || 'Urlaub';
+  const start = ((startEl && startEl.value) || '').trim();
+  const end = ((endEl && endEl.value) || '').trim();
+
+  if (!start || !end) {
+    if (typeof showToast === 'function') showToast('Bitte Von- und Bis-Datum auswählen.');
+    return;
+  }
+  if (end < start) {
+    if (typeof showToast === 'function') showToast('Das Bis-Datum darf nicht vor dem Von-Datum liegen.');
+    return;
+  }
+
+  currentSemesterProfileState.draftVacations.push({
+    name,
+    start_date: start,
+    end_date: end,
+  });
+  currentSemesterProfileState.draftVacations.sort((a, b) => String(a.start_date).localeCompare(String(b.start_date)));
+  if (nameEl) nameEl.value = '';
+  renderSemesterVacationList();
+  if (typeof showToast === 'function') {
+    showToast(`✈️ „${name}“ vorgemerkt – jetzt unten auf Speichern tippen!`);
+  }
+}
+
+function removeSemesterVacationBlock(idx) {
+  if (!Array.isArray(currentSemesterProfileState.draftVacations)) return;
+  currentSemesterProfileState.draftVacations.splice(idx, 1);
+  renderSemesterVacationList();
+}
+
+async function saveSemesterProfileFromPage(btnEl) {
+  const getVal = (id) => {
+    const el = document.getElementById(id);
+    return el ? String(el.value || '').trim() : '';
+  };
+
+  // Auto-include any filled-in pending vacation inputs so user never loses typed dates if they hit Save directly!
+  const pendingStart = getVal('vacNewStart');
+  const pendingEnd = getVal('vacNewEnd');
+  const pendingName = getVal('vacNewName');
+  if (pendingStart && pendingEnd && pendingEnd >= pendingStart) {
+    const exists = currentSemesterProfileState.draftVacations.some(
+      b => b.start_date === pendingStart && b.end_date === pendingEnd
+    );
+    if (!exists) {
+      currentSemesterProfileState.draftVacations.push({
+        name: pendingName || 'Urlaub',
+        start_date: pendingStart,
+        end_date: pendingEnd,
+      });
+    }
+    const nEl = document.getElementById('vacNewName');
+    const sEl = document.getElementById('vacNewStart');
+    const eEl = document.getElementById('vacNewEnd');
+    if (nEl) nEl.value = '';
+    if (sEl) sEl.value = '';
+    if (eEl) eEl.value = '';
+  }
+
+  const rawIgnored = getVal('semProfileIgnoredKeywords');
+  const ignoredList = rawIgnored
+    ? rawIgnored.split(',').map(s => s.trim()).filter(Boolean)
+    : [];
+
+  const payload = {
+    semester_label: getVal('semProfileLabel') || 'Aktuelles Semester',
+    root_deck_prefix: getVal('semProfileRootDeck') || '2. SJ - 1',
+    semester_start_date: getVal('semProfileStartDate') || '2026-09-14',
+    primary_exam_name: getVal('semProfilePrimExamName') || 'Modulprüfung 1',
+    primary_exam_date: getVal('semProfilePrimExamDate') || '2027-01-19',
+    secondary_exam_name: getVal('semProfileSecExamName'),
+    secondary_exam_date: getVal('semProfileSecExamDate'),
+    ignored_keywords: ignoredList,
+    zone_b_min_share_pct: parseInt(getVal('semProfileZoneBShare') || '35', 10) || 35,
+    deck_cap_per_day: parseInt(getVal('semProfileDeckCap') || '45', 10) || 45,
+    vacation_blocks: currentSemesterProfileState.draftVacations,
+  };
+
+  const origText = btnEl ? btnEl.innerHTML : '';
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = '⏳ Speichere &amp; berechne neu...';
+  }
+
+  try {
+    const res = await fetch('/api/v1/schedule/semester-profile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data && data.profile) {
+      currentSemesterProfileState.profile = data.profile;
+      currentSemesterProfileState.autopilot = data.autopilot || null;
+      currentSemesterProfileState.discoveredRoots = Array.isArray(data.discovered_anki_roots) ? data.discovered_anki_roots : currentSemesterProfileState.discoveredRoots;
+      currentSemesterProfileState.draftVacations = Array.isArray(data.profile.vacation_blocks)
+        ? data.profile.vacation_blocks.map(b => Object.assign({}, b))
+        : [];
+      renderDiscoveredAnkiRoots();
+      renderSemesterVacationList();
+      renderSetupSemesterAutopilotCard();
+    }
+
+    const statusEl = document.getElementById('semProfileSaveStatus');
+    if (statusEl) {
+      statusEl.style.display = 'inline';
+      statusEl.textContent = '✓ Gespeichert! Radar, Triage & Pacing aktualisiert.';
+      setTimeout(() => { statusEl.style.display = 'none'; }, 4000);
+    }
+    if (typeof showToast === 'function') {
+      showToast('✓ Semester-Profil & Urlaub gespeichert! Triage & 14-Tage-Radar sind aktualisiert.');
+    }
+
+    // Immediately propagate to Triage, 14-Day Forecast, Exam Pacing & Daily Rhythm
+    await Promise.all([
+      typeof loadBacklogTriage === 'function' ? loadBacklogTriage(currentTriageBudget || 350) : Promise.resolve(),
+      typeof loadWorkloadForecast === 'function' ? loadWorkloadForecast(false) : Promise.resolve(),
+      typeof loadExamPacing === 'function' ? loadExamPacing() : Promise.resolve(),
+      typeof loadScienceRhythm === 'function' ? loadScienceRhythm() : Promise.resolve(),
+    ]);
+  } catch (err) {
+    if (typeof showToast === 'function') {
+      showToast('Fehler beim Speichern: ' + (err && err.message ? err.message : String(err)));
+    }
+  } finally {
+    if (btnEl) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = origText;
+    }
+  }
+}
+
+window.openSemesterSetupTab = openSemesterSetupTab;
+window.loadSemesterProfileUI = loadSemesterProfileUI;
+window.selectDiscoveredAnkiRoot = selectDiscoveredAnkiRoot;
+window.addSemesterVacationBlock = addSemesterVacationBlock;
+window.removeSemesterVacationBlock = removeSemesterVacationBlock;
+window.saveSemesterProfileFromPage = saveSemesterProfileFromPage;
 
 // ============================================================================
 // PHASE 6: 08:30 SCIENTIFIC STUDY RHYTHM & MANDATORY PRACTICALS
@@ -7698,6 +8277,9 @@ function switchAppPage(pageId) {
     const pageInput = document.getElementById('pageCalendarUrlInput');
     if (origInput && pageInput && origInput.value) {
       pageInput.value = origInput.value;
+    }
+    if (typeof loadSemesterProfileUI === 'function') {
+      loadSemesterProfileUI(false);
     }
   }
 

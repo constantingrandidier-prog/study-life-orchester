@@ -1,0 +1,2634 @@
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Prüfungsvorbereitung Biochemie mündlich
+In diesem Skript haben wir, basierend auf Protokollfragen vergangener Prüfungen, eine Sammlung
+potenzieller Fragen für die mündliche Biochemieprüfung im 3. Semester zusammengestellt und
+beantwortet. Die Inhalte basieren auf 9 der 10 Praktika: Photometrieren ist hier nicht enthalten.
+Bitte beachte: Für die Richtigkeit und Vollständigkeit der Inhalte wird keine Garantie übernommen. Wir
+empfehlen unsere Ausführungen kritisch zu hinterfragen und mit eigenen Notizen abzugleichen oder zu
+ergänzen.
+Grundlegende Tipps zur Vorbereitung:
+Versuche bereits während des Semesters, die grundlegenden Konzepte der Praktika zu verstehen.
+Dokumentieren die Experimente mit Fotos und schreibe die Notizen so auf, dass du sie auch nach
+1,5 Jahren noch verstehen wirst.
+Bespreche die Praktikumsinhalte idealerweise mit Freund:innen oder übe mündlich das Erklären
+der Sachverhalte zu Hause.
+Die Dozenten werden oft tiefer in die Antworten eintauchen wollen. Überlege bei jeder Antwort,
+welche Folgefragen gestellt werden könnten.
+Übe das Zeichnen der wichtigsten Graphen, Moleküle und Aminosäuren
+dies wird relativ häufig
+abgefragt.
+Mach dir keinen unnötigen Stress. Es geht primär um das grundlegende Verständnis der Praktika,
+nicht um das Auswendiglernen jedes kleinen Details.
+Viel Glück, ihr schaffet das
+Inhaltsverzeichnis:
+Bakteriologie
+..2
+Enzymaktivität
+6
+Enzymkinetik
+17
+PCR-Restriktion
+. 22
+Hämoglobin
+.32
+Proteinreinigung
+.44
+Pufferlösungen
+54
+SDS-PAGE
+.59
+Verdauungsenzyme
+..63
+1
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Bakteriologie
+Was haben wir im Praktikum Bakteriologie gemacht und wieso (Bakterienvervielfältigung)
+Teil1:
+- Wir haben Bakterien in einem flüssigen Nährmedium bei 37° über 2-3h kultiviert, um die Zellzahl mittels
+eines Photometers zu ermitteln
+wir haben immer in 30min Intervallen die optische Dichte von den
+toten und lebendigen Bakterien gemessen.
+- In den Gruppen haben wir unterschiedliche Bakterienstämme von E. coli verwendet.
+- Durch Zufügen von Antibiotika konnten wir die verschiedenen Wachstumskurven beobachten: kein
+Wachstum, normales Wachstum oder reduziertes Wachstum durch resistente Bakterien (durch
+Mutation)
+falls man es zeichnen muss
+Teil 2:
+- Um die OD600 von 8 x 108 Zellen pro ml nachzuvollziehen (dient nur als Grobeinschätzung), haben wir
+eine Verdünnungsreihe hergestellt und diese ausplattiert.
+- Dadurch konnten wir die Zellen zählen und
+zurückrechnen
+, wie die ursprüngliche Zelldichte war.
+Wieso kultiviert man Bakterien überhaupt in der Medizin und Forschung
+- Die Messgrössen braucht man beispielsweise in Proteinforschung, um optimale Bedingungen für die
+Herstellung rekombinanter Proteine herzustellen.
+- Beispiel: Insulin
+Gen für Proinsulin wird in Vektor / Plasmid eingebracht und in E. coli eingefügt,
+welche dann das Protein herstellen.
+- Zudem kann man durch Wachstumskurven die Wirksamkeit von Antibiotika erforschen und
+Inkubationszeiten berechnen.
+Erklären Sie die Kurve, die sie gezeichnet haben inkl. den verschiedenen Phasen (Wachstumskurve).
+auf Millimeterpapier und Skalierung beachten
+exponentielle Kurve
+- y-Achse: Bakterienanzahl mit Logarithmus, um eine Linearisierung der Kurve zu erreichen, dass unsere
+Daten anschaulicher werden
+- x-Achse: Zeit
+1) Lag Phase (Anlauf): sehr flach, denn der Stoffwechsel muss sich anpassen und die Bakterien müssen
+erst beginnen sich zu ernähren und nehmen an Volumen zu
+es kommt zu wenigen Teilungen
+(Generationszeit ist sehr hoch, Teilungsrate sehr tief
+brauchen viel Zeit, um sich 1x zu teilen)
+2) Log Phase (exponentielle Wachstumsphase): die Bakterien teilen sich in regelmässigen Abständen
+und die Zellzahl nimmt exponentiell innerhalb der Generationszeit zu (bei E. coli ca. 20min)
+3) Stationäre Phase (Plateau): Nährstoffe erschöpft und es sammeln sich giftige Stoffwechselprodukte
+an, Platzmangel, Sauerstofflimite
+Anzahl neugebildeter Zellen entspricht in etwa den absterbenden
+Zellen
+die Nettovermehrung ist gleich null
+Gleichgewicht
+4) Absterbephase: Zellstoffwechsel wird behindert, Energiebedarf der ruhenden Zellen kann nicht mehr
+gedeckt werden, da die Nährstoffe limitiert sind
+mehr Zellen sterben als sie sich teilen (System
+kollabiert, Gleichgewicht verschiebt sich)
+es geht immer um das Verhältnis der Teilungs- und Sterberate
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was ist der Unterschied zwischen der theoretischen und der gemessenen Kurve
+- Theoretisch: ist diese welche wir oben erklärt haben
+- Gemessen: beruht auf optischer Dichte und liefert die Zellmasse in
+der Suspension, das heisst alle Zellen werden gemessen
+egal ob
+lebendig oder tot
+deshalb geht die Kurve nicht runter, da auch die
+toten Zellen zur gemessenen Biomasse beitragen
+Berechne die Generationszeit.
+Berechne die Teilungsrate.
+Was ist ein exponentielles Wachstum und was passiert dabei
+- Es bedeutet, dass sich eine Grösse (Zellzahl) in gleichen Zeitintervallen immer um denselben Faktor
+vermehrt (Zuwachs wird immer grösser). Bei Bakterien z.B.: 2x und
+wie oft es sich in einer gewissen
+Zeit verdoppelt.
+Wie bekommt man einen Graphen wie in der Absterbephase bzw. wie misst man dies
+- Um nur die lebenden Zellen zu messen, muss man diese in einer Verdünnungsreihe verdünnen und
+Ausplattieren auf Agar, um diese dann zu zählen.
+Was ist der Unterschied zwischen Lebendzahl und Totalzahl
+- Lebendzahl: nur Bakterien die noch leben
+- Totalzahl: alle Bakterien inkl. den Toten im Nährmedium
+Was ist Streuung und Absorption
+Und was bedeutet die OD600nm
+- Streuung: einfallendes Licht wird an Partikeln umgelenkt
+- Absorption: einfallendes Licht wird von Molekülen aufgenommen
+- Photometer: misst in 1. Linie die Streuung von Bakterien, deshalb spricht auch von optischer Dichte
+Bakterien absorbieren nicht im sichtbaren Bereich, deshalb nimmt man hier nur die Streuung
+- OD600nm typisch für Bakterien: Nährlösung absorbiert bei dieser Wellenlänge weniger (400-700nm
+sichtbarer Bereich), kürzeren Wellenlängen sind zudem energiereiche (mögen Bakterien nicht) und sind
+potentiell mutagen (Dimerisierung von 2 Thyminen möglich)
+8 x 108 Zellen pro ml (also, wenn ich eine OD von 5 messen, könnte ich diese Zahl
+multiplizieren)
+3
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wie heisst der Schirm im Photometer
+- Detektor (durch Streuung kommt weniger Licht an ihn)
+Was für eine alternative Möglichkeit gibt es, um die Bakterienzahl im Photometer zu bestimmen
+- Man könnte Bakterien lysieren, dass ihre ringförmige DNA frei wird, welche stark bei 260nm absorbiert.
+Was gibt es für Bakterienformen
+Zeichnen sie diese.
+Was ist E. coli
+Was ist es für eine Bakterienart und wieso benutzen wir sie gerne im Labor
+- Escherichia coli
+Name kommt von Colon
+Dickdarm
+- Stäbchenförmig, gramnegativ
+- Wachsen sehr schnell: Generationszeit 20min
+- Genetisch leicht manipulierbar
+haben Plasmide, welche man als Vektoren benutzen kann
+- Genom ist vollständig sequenziert
+gut erforscht
+- Sind unter normalen Bedingungen nicht pathogen
+- Günstig und einfach zu erwerben
+Ist E. coli pathogen
+- Befindet sich in der physiologischen Darmflora
+- Können aber pathogen sein: bestimmte Stämme können Infektionen auslösen
+- Teilweise können sie Gene tragen, die für Toxine codieren
+Shiga-like Toxin
+blutiger Durchfall, Enterotoxine
+flüssige Reisediarrhoe
+Wie funktioniert Penicillin in Bezug auf E. coli
+- Hemmt Transpeptidase, welche wichtig ist für die Quervernetzung der
+Peptidoglycanschicht (Murein) in der Bakterienwand
+hemmt somit Mureinsynthese
+-
+-Lactam-Ring von Penicillin ist sehr reaktiv
+Transpeptidase hat ein Serinrest
+welches den Ring angreift
+es entsteht eine kovalente Bindung und das Enzym wird
+blockiert
+- Folge: Zellwand der Bakterien wird durchlässig und Bakterien platzen durch erhöhten Druck
+Lyse
+- Bakterizider Effekt (tötet Bakterien ab)
+Einschub: bakteriostatisch würde nur Wachstum hemmen
+- Antibiotikaresistenz: wenn Bakterien
+-Laktamasen besitzen und den Ring spalten können
+Das halbsynthetische Antibiotika
+Ampicillin
+aus dem Praktikum funktioniert sehr ähnlich
+Wie ist die Zellmembran von Eukaryoten im Vergleich zu Prokaryoten aufgebaut
+- Prokaryoten: nicht viele Organellen (können kein Cholesterin synthetisieren), haben Atmungskette
+alles in ihrer Membran
+somit kein Cholesterin, um Membran noch eine Zellwand für mechanische
+Stabilität
+osmotischen Schutz
+wässrige Umgebung
+- Eukaryot: Energiegewinnung in Mitochondrien
+isotonisches Milieu
+4
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Welche eukaryotische Zelle wird oft im Labor und im Alltag gebraucht
+- Hefe ist ein einzelliger Pilz, der sich asexuell vermehrt und ist ein Eukaryot
+- Wird für Lebensmittelproduktion wie für die Gärung im Brot gebraucht
+- In der Medizin, um gewisse Impfstoffe herzustellen
+Ist eine Teilungsrate von 50min normal
+Und wieso nicht bzw. in welcher Phase wurde diese dann
+gemessen
+- Nein, E. Coli braucht nur 20min
+Erste Möglichkeit: keine optimale Wachstumsbedingungen (zu tiefe Temperaturen,
+Sauerstofflimitierungen etc.)
+- Zweite Möglichkeit: man hat die Generationszeit der Lag-Phase mitgerechnet und so wirkt die Kultur
+langsamer, weil sie sich in der Lag Phase eigentlich kaum teilen bzw. lange brauchen bevor sie sich
+teilen
+Ist die Generationszeit von Eukaryoten länger
+- Ja, deutlich länger
+haben einen viel komplexeren Zellaufbau und die Replikation der grossen DNA
+dauert logischerweise viel länger
+Was ist die häufigste Infektionskrankheit früher in der Schweiz und heute in Entwicklungsländer
+- Tuberkulose: durch Mycobacterium tuberculosis
+Wie kann man ein Bakterienwachstum verlangsamen bzw. was brauchen Bakterien, um zu wachsen
+- Notwendig: Nährstoffe (Kohlenstoff, Stickstoff, Mineralstoffe, Vitamine), Wasser, Glukose, teilweise
+Sauerstoff, optimale Temperatur und pH-Wert
+- Hemmung: Nähr- und Sauerstoffentzug, Temperatursenkung, extreme Hitze, pH-Veränderungen,
+Wasserentzug, Antibiotika
+Woher nehmen Bakterien der Stickstoff und den Kohlenstoff
+Aus dem Nährmedium: Kohlenstoff aus organischen Verbindungen wie Glukose, Aminosäuren etc. und
+Stickstoff ebenfalls aus organischen Stickstoffverbindungen oder Ammonium
+Wieso schütteln wir flüssige Bakterienkulturen im Inkubator
+- Um Belüftung zu ermöglichen und gleichmässige Verteilung von Sauer- und Nährstoffen zu sichern
+- Man verhindert, dass sich Bakterien am Boden festsetzen, was zum Tod führen würde, da dort weniger
+Nährstoffe hingelangen
+- Es darf auch nicht zu stark sein, weil Bakterien könnten auch durch die mechanische Belastung zerstört
+werden
+Aus was besteht ein LB-Nährmedium
+Lysogeny Broth Nährmedium
+- Bestehend aus:
+1. Trypton: liefert Aminosäuren und Vitamine
+2. Hefeextrakt: Nährstoffe, Vitamine, Nukleotide, Spurenelemente
+3. NaCl: osmotischer Ausgleich
+Wie kann man Proteine separieren
+Nennen sie Beispiele.
+1. 2. SDS-PAGE
+Polyacrylamid Gelelektrophorese (Proteine dann jedoch denaturiert)
+Proteinreinigung
+Trennung durch Ladung, Grösse, Bindungen, Hydrophobizität oder Löslichkeit
+5
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Enzymaktivität
+Um was geht es in diesem Praktikum
+Teil 1: Spektren von NADH und NAD+
+- Wir haben die Absorption bei 2 verschiedenen Wellenlängen (260nm und 340nm) von NADH und NAD+
+im Photometer gemessen. Es wurde Licht mit der Intensität I0 absorbiert durch die beiden Moleküle.
+Durch den Photometer haben wir die Restintensität als Absorption erfasst.
+- Anhand von A, c und d haben wir mittels Lambert-Beer-Gesetz dann den Absorptionskoeffizienten der
+beiden berechnet.
+- Der Koeffizient beschreibt, wie stark eine Substanz Licht einer bestimmten Wellenlänge absorbiert
+(hoch
+viel Absorption).
+- Wir haben die Resultate erhalten, dass beide Moleküle bei 260nm absorbieren, bei 340nm jedoch das
+NAD+ nicht.
+Teil 2: Aktivität von Kreatinkinase im Serum
+- Die Kreatinkinase ist ein Enzym, welches folgende Reaktion katalysiert:
+Kreatin + ATP
+Kreatinphosphat + ADP
+- Wir messen durch die Bildung von ADP die Enzymaktivität der Kreatinkinase
+- Durch die optischen Methoden können wir diese beteiligten Substanzen nicht messen, da keiner der
+Substrate wirklich absorbiert
+- Deshalb wird die Reaktion an 2 weitere Reaktionen gekoppelt
+- Die gesuchte Geschwindigkeit der 1. Reaktion ist gleich der gemessenen Geschwindigkeit der 3.
+Reaktion, sofern die 2 weiteren Reaktionen schneller ablaufen, da sie das GG nach rechts ziehen
+müssen
+- Wir haben Kreatin, NADH, ATP, Phosphoenolpyruvat, Laktatdehydrogenase und Pyruvatkinase - sprich
+Enzyme der 2. und 3. Reaktion und nur die Substrate - welche keine Produkte der vorherigen Reaktionen
+sind - hinzugefügt
+- Kurz vor der Messung im Spektrometer haben wir die Kreatinkinase ebenfalls hinzugefügt
+- Wir haben einen Graphen mit der Absorptionsänderung gekommen und die Änderung pro Minute
+notiert
+- Die Absorptionsänderung konnten wir in das Lambert-Beer Gesetz mit gegebenem Koeffizienten und
+Schichtdicke einfügen
+µM/min
+Unit
+- Menge der Kreatinkinase durch berechnete Enzymaktivität dividiert durch die spezifische
+Enzymaktivität (die angegeben wurde) ausgrechnet
+- Anschliessend Konzentration der Kreatinkinase dann mittels Gesamtvolumen der in der Küvette
+befindlichen Substanzen (c
+m/V) ausgerechnet
+- Geschwindigkeit der Reaktion ist proportional zur Enzymgeschwindigkeit
+Teil 3: Bestimmung der GG-Konstante der LDH
+- Wir wollten die GG-Konstante der Gärungsreaktion herausfinden
+- Die GG-Konstante ist der Quotient der Produkte durch Edukte (alle müssen im 1:1 Verhältnis vorhanden
+sein
+alles, was mit dem NADH passiert, passiert somit auch durch stöchiometrische Eigenschaften
+mit den anderen Substanzen)
+- Wir haben die Absorption der Reaktion nach 10 und 15min bei 340nm gemessen, um zu zeigen, dass
+sich diese kaum mehr ändert und sich ein GG eingestellt hat
+- Mittel c1 x v1
+c2 x v2 haben wir die Anfangskonzentrationen aller Komponenten berechnen (aufgrund
+der Verdünnung konnten wir nicht einfach Startkonzentrationen nehmen, ist ja noch Puffer etc. dabei)
+- Dann anhand dessen die GG-Konstante berechnet
+6
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was sind Enzyme
+Proteine, welche als Biokatalysatoren Geschwindigkeit von biochemischen Reaktionen erhöhen. Sie
+senken die Aktivierungsenergie und werden dabei nicht verbraucht. Sie beschleunigen das Einstellen des
+Gleichgewichts, aber beeinflussen die Lage des Gleichgewichts nicht.
+Sind alle Proteine Enzyme
+Nein. Sie können auch Strukturproteine, Rezeptorproteine, Signalproteine, Speicherproteine,
+Transportproteine oder kontraktile Proteine sein.
+Was transportiert Albumin
+Unlösliche oder schlechtlösliche Stoffe wie Fettsäuren, Bilirubin, Hormone, lipophile Medikamente und
+Calcium. Albumin wird in der Leber synthetisiert. Sie sind Ampholyte und können Kationen und Anionen
+reversibel binden.
+Wie unterscheiden sich Enzyme von anderen Proteinen
+Durch die katalytische Aktivität
+dafür braucht mein aktives Zentrum. Der entscheidende Punkt ist, dass
+ein Enzym das Substrat chemisch verändert.
+Was binden Enzyme spezifisch
+Substrat.
+Zeichne den Graphen mit dem Übergangszustand auf. Zeichne eine Kurve für Reaktion mit und ohne
+Katalysator.
+- Übergangszustand
+energetisch höchste Punkt einer chemischen Reaktion (der Punkt, wo sich
+chemische Bindungen lösen und neu bilden)
+- Enzyme stabilisieren diesen Übergangszustand und somit braucht es weniger Aktivierungsenergie, um
+diesen Zustand zu überwinden.
+Was für ein Enzym ist LDH
+Oxidoreduktase bzw. Laktatdehydrogenase sie kataylsiert reversibel Pyruvat + NADH + H+
+Lactat NAD+
+dabei regeneriert LDH NAD+ für die Glykolyse
+Bedeutung: anaerobe Energieumwandlung
+In allen Zellen vorhanden. Bei Zelluntergang tritt dies ins Blut über
+unspezifischer Marker für
+Zellschädigung.
+Was ist der Unterschied zwischen Oxygenase, Carboxylase und Kinase
+- Oxygenase: Enzym, welche ein Sauerstoff in einen anderen Stoff einbaut (z.B. Tyrosinhydroxylase)
+- Carboxylase: Enzym, welche ein CO2 einbaut (z.B. Pyruvatcarboxylase)
+7
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+- Kinase: Phosphatgruppe wird von ATP oder GTP auf ein anderes Molekül übertragen (z.B. Hexokinase)
+Was ist der Unterschied von Kreatin zu Keratin
+- Keratin: Strukturprotein mit vielen Disulfidbrücken (Haare, Haut, Nägel)
+- Kreatin: Stickstoffhaltige Verbindung in den Muskeln, wird aus Arginin, Glycin und Methionin gebildet
+in der Muskelzelle wird es durch die Kreatinkinase ind Kreatinphosphat umgewandelt (dies ist dann
+ein Energiespeicher von ATP)
+Wie wird Kreatin gebildet, woraus und wo
+Erster Schritt in der Niere: Arginin + Glycin durch Arginin-Glycin-Amidinotransferase
+Guanidinoacetat +
+Ornithin
+Zweiter Schritt in der Leber: Guanidinoacetat + S-Adenosylmethionin durch Guanidinoacetat-
+Methyltransferase (GAMT)
+Kreatin + S-Adenosylhomocystein
+Wozu braucht man Kreatinphosphat
+Schneller Energiespeicher für ATP im Muskel
+bei plötzlichem Energiebedarf kann dies dann ein Phosphat
+schnell auf ADP übertragen.
+Nenne und erkläre die Michaelis-Menten-Gleichung und zeichne den Graphen auf.
+beschreibt die Reaktionsgeschwindigkeit eines Enzyms in Abhängigkeit der Substratkonzentration.
+- v
+momentane Reaktionsgeschwindigkeit
+- vmax
+max. Reaktionsgeschwindigkeit (Sättigung aller Enzymmoleküle)
+- S
+Substratkonzentration
+- Km
+Michaelis-Menten-Konstante
+Substratkonzentration bei Halbmaximaler Geschwindigkeit
+kleines Km
+Hohe Affinität
+Was verändert sich nach Michaelis Menten, wenn die Enzymkonzentration um 50% abnimmt
+- Vmax halbiert sich: Vmax nimmt mit der Enzymkonzentration linear zu, solange es viel mehr Substrat als
+Enzym gibt.
+- Km bleibt gleich: hängt nicht von der Enzymmenge ab, sie hängt nur von den Konstanten (k1, k-1, kcat)
+ab. Affinität eines Enzyms kann nicht einfach verändert werden, nur weil mehr Enzym hinzugefügt wird.
+8
+aAK
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Welchen Einfluss haben pH und Temperatur auf Michaelis Menten
+- Temperaturerhöhung: Bewegung der Moleküle nimmt
+mehr Zusammenstösse
+Reaktionsgeschwindigkeit steigt
+Vmax nimmt ebenfall zu
+Affinität bleibt. Bei zu hoher Temperatur
+kann das Enzym jedoch denaturieren und Vmax sinkt ab. Innerhalb eines begrenzten
+Temperaturbereiches gilt die RGT-Regel: pro 10 Grad Erhöhung etwa Verdopplung der
+Reaktionsgeschwindigkeit.
+- pH-Wert Erhöhung: Aktivitätsmaximum meist zwischen pH 4-9. Dissoziation oder Ionisierung von
+Enzym selbst, Substrat oder Cofaktoren bewirken. Oder bei starken pH-Werten auch wieder
+Denaturierung.
+Was passiert, wenn wir unendlich Substrat haben
+Alle aktiven Zentren des Enzyms sind ständig besetzt
+arbeitet es mit maximaler Geschwindigkeit
+vmax
+Erkläre Lineweaver Burk.
+Methode, um Michealis-Menten-Beziehung in eine lineare Form zu überführen, weil diese hyperbolisch ist.
+Die Transformation nach linear kann auch einfach aus der Geraden Vmax und Km ablesen.
+1/v: Kehrwert der Geschwindigkeit
+1/S: Kehrwert der Substratkonzentration
+Steigung: m
+Km/ Vmax
+y-Achsenabschnitt (1/vmax): zeigt wie gross Vmax ist
+x-Achsenabschnitt (-1/Km): zeigt Affinität an
+wenn Affinität kleiner wird, dann verschiebt sich der x-
+Achsenabschnitt weiter nach links
+Vorbereitung: Absorptionsänderung/min aus der Steigung (gegebener Graph) ablesen, Konzentration
+mit Hilfe des Lambert-Beer-Gesetzes berechnen, Umrechnung in U (Einheiten
+), Verdünnungsfaktor
+nicht vergessen und dann noch durch Wechselzahl
+Bei mir war alles gegeben: Absorptionskoeffizient
+von NADH, die Wechselzahl (8U/mg) und ich glaube auch alle Einheiten
+9
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Vorbereitung: Bestimmen Sie die Enzymaktivität U aus der Steigung der Kurve in einem linearen
+Bereich (Kurve mit den Absorptionswerten war sehr übersichtlich gegeben). Bestimmen Sie die
+Konzentration der Kreatinkinase im Serum in mg/ml (hier musste man die Rechnung können und am
+besten sich auskennen mit den Einheiten U, spezifische katalytische Aktivität usw.)
+(bis und mit Enzymaktivität U bestimmen siehe eine Aufgabe vorher)
+Was macht die Kreatinkinase
+Wo kommt sie vor
+Enzym, welches folgendes reversibel katalysiert: Kreatin + ATP
+Krreatinphosphat + ADP
+Vor allem enthalten in energieintensiven Geweben wie Herzmuskel, glatte Muskulatur, Gehirn.
+Wenn Zellen geschädigt werden, tritt Kreatinkinase ins Blut über
+Zeichen für Gewebeschädigung (bei
+Herzinfarkt z.B. spezifisches Isoenzym).
+Was ist der Normbereich der Kreatinkinase im Serum bei Gesunden
+Wann kann man sie überhaupt
+nachweisen
+- Gesund:
+170 U/L (Frau),
+190 U/L (Mann)
+Männer haben im Schnitt mehr Muskelmasse, kann
+teilweise auch physiologisch nach intensivem Training ansteigen
+- Nachweisbar sind sie grundsätzlich immer (geringe Menge)
+aber einfach erhöht bei Zellschaden
+(Training, Herzinfarkt)
+Wieso haben wir drei Reaktionen und für welche interessieren wir uns
+(1) (2) (3) (4) Kreatin + ATP
+Kreatinphosphat + ADP
+ADP + Phophoenolpyruvat
+ATP + Pyruvat
+Pyruvat + NAD + H+
+Lactat + NAD+
+Kreatin + Phosphoenolpyruvat + NADH + H+
+Kreatinphosphat + Lactat + NAD+
+- Wir interessieren uns nur für die 1. Reaktion bzw. für die Aktivität des Enzyms Kreatinkinase
+(Geschwindigkeit).
+- Wir können die Konzentration des Enzyms nicht messen, da diese meist zu klein ist, deshalb messen
+wir die Geschwindigkeit.
+- Substrate und Edukte der Kreatinkinase sind optisch nicht aktiv (absorbieren Licht nicht im messbaren
+Bereich), deshalb müssen wir sie mit 2 weiteren Reaktionen (2,3) koppeln.
+- Diese Reaktionen haben Cofaktoren wie NAD / NADH (Oxidoreduktasen), die wir photometrisch
+messen können, da sie verbraucht und hergestellt werden.
+- 1 Moleküle Kreatinkinase
+1 Moleküle ADP
+1 Molekül Pyruvat
+1 Molekül NADH
+- Wichtig ist, dass die nachfolgenden Reaktionen viel schneller als die 1. Reaktion ablaufen, da sie immer
+die Produkte aus der vorherigen Reaktion abziehen müssen. Dies können wir erreichen, indem wir die
+Enzyme aus der Reaktion 2 und 3 reichlich hinzugeben.
+10
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Welche Gruppe absorbiert denn
+Bei welcher Wellenlänge (bezogen auf erste Reaktion)
+Diese Moleküle besitzen keine chemischen Gruppen, welche im messbaren Bereich Licht absorbieren. Die
+Moleküle bräuchten eine konjugierte Doppelbindung oder ein konjugiertes System (Einfach- und
+Doppelbindungen wechseln sich ab
+pi-Elektronen Wolke ist delokalisiert)
+Für was steht NAD
+- Nikotinamid-Adenin-Dinukleotid
+- Coenzym, bei Redoxreaktionen wichtig
+- Besteht aus 2 Nukleotiden: in einem Teil Adenin und im anderen Nikotinamid
+die beiden sind über
+Phosphatgruppen verbunden
+An welchen Reaktionen ist NAD beteiligt
+Redoxreaktionen: wirkt als Elektronen und Wasserstoffüberträger
+Oxidierte Form NAD+
+Reduzierte Form NADH+
+- Glykolyse Schritt 6 pro Glucose Molekül enstehen 2 NADH
+- Citratzyklus 3 NADH pro Acetyl CoA und somit 6 pro Glucose
+- Atmungskette: Elektronen an Komplex 1
+- Anerobe Gärung: NADH
+NAD+
+- Kein Hauptproduk aber Nebenprodukt
+Zeichnen sie bitte die absorbierende Gruppe von NAD/NADH und beschränken Sie sich auf den
+relevanten Teil (für Base Adenin
+A, Zucker
+Z, Phosphat
+P schreiben reicht, Nicotinamidring und
+Wasserstoff muss gezeichnet werden).
+In welchem Spektrum absorbiert NAD, wo NADH
+Beide absorbieren bei 260nm wegen Adenin (Purin
+aromatisches Ringsystem)
+Bei 340nm ist der Nikotidamidring hauptverantwortlich. Bei NAD+ ist der Ring noch aromatisch
+stabil
+absorbiert nicht bei 340nm. Bei NADH wird der Ring reduziert und es ist kein aromatisches System mehr,
+deshalb absorbiert es auch bei 340nm.
+NAD+: max 260nm
+NADH: max 340nm
+Welche Reaktion läuft mit welcher Geschwindigkeit ab
+Und wo liegt das Gleichgewicht bzw. ist es
+relevant, wo es liegt
+Die gekoppelten Hilfsreatkionen müssen viel schneller als die Reaktionen 1 ablaufen und ihre
+Gleichgewichte rechts liegen, dass sie das Produkt aus der 1. Reaktion konstant abziehen. Eigentlich würde
+es reichen, wenn nur die 3. Reaktion sein GG auf rechts hat, denn sobald ein bisschen Pyruvat durch
+Reaktion 2 gebildet wird, wird dieses sofort durch Reaktion 3 umgewandelt.
+Das GG der ersten Reaktion spielt eigentlich keine Rolle. Aber da das Produkt der 1. Reaktion ständig
+abgezogen wird, gibt es eigentlich kaum eine Rückreaktion und somit liegt das GG automatisch rechts.
+11
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Vorbereitung: Keq berechnen von der Lactatdehydrogenase, genau wie im Praktikum
+Anfangskonzentrationen berechnen. Absorption im Gleichgewicht sind gegeben, damit kann man
+dann die Endkonzentrationen berechnen. Mit dem Massenwirkungsgesetz die
+Gleichgewichtskonstante Keq berechnen. Formeln sind keine gegeben.
+1. Schritt
+- Als erstes berechnen wir die Anfangskonzentrationen der verschiedenen Substrate (wir haben ja alle
+Startkonzentrationen in
+und die Startvolumina in
+angegeben)
+- Am besten man rechnet
+um
+- Wichtig: Weil wir alles verdünnen, ist die Startkonzentration nicht gleich der Anfangskonzentration
+- Startkonzentration: Volumen und Menge was wir reingeben
+- Anfangskonzentration: alles zusammen verdünnt (inkl. Puffer)
+- Man benutzt folgende Formel und stellt sie nach C2 um:
+Beispiel:
+2. Schritt
+- Man misst ja die Absorption bei 340nm von NADH (nur NADH absorbiert in diesem Bereich)
+- Das setzen wir mit dem gegebenen Koeffizienten und Schichtdicke ins Lambert-Beer ein und erhalten
+(Konzentration von NADH in
+M)
+- Dieses
+C3) steht für die Konzentration des NADH nach dem Einstellen des Gleichgewichts
+- Nun berechnen wir die Differenz von C2 und C3 von NADH
+- Alles, was nun auf derselben Seite wie NADH ist, wird mit derselben Differenz berechnet, alles andere
+mit derselben Differenz aber mit Vorzeichenwechsel
+Pyruvat + NADH + H+
+Lactat + NAD+
+Lactat siehe C2 Konzentration NAD+ Pyruvat NADH H+
+Anfang siehe C2 siehe C2 siehe C2 10-8
+Im Gleichgewicht siehe C3 10-8
+Wo kommt NADPH vor zum Beispiel
+Pentosephosphatweg im Cytosol (Leber)
+Schreibe das Lambert-Beer-Gesetz auf, nenne die Einheiten und erkläre die Komponenten.
+A
+log I0/I
+d
+- Zusammenhang der Lichtabsroption der Lösung und die Konzentration des gelösten Stoffes
+- Wir brauchen es zum die Enzymaktivität durch irgendeine Substratkonzentration zu bestimmen
+A: Absorption (keine Einheit
+)
+I0: Eingestrahltes Licht
+I: Licht, das wieder heruskommt
+: Molare Absoprtionskoeffizient (l/mol
+cm)
+c: Konzentration der Substanz (mol/l)
+d: Schichtdicke der Küvette (cm, meist ein 1cm)
+12
+aAW
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was ist, wenn A
+1 und was wenn A
+2 (Lambert-Beer)
+im Lamber-Beer sehr klein ist (gegen Null), wird es schwierig, Konzentration zu berechnen
+was machen Sie dann
+Man kann die anderen Variabeln erhöhen, also die Konzentration oder die Schichtdicke
+siehe Formel.
+Wie gross ist Schichtdicke
+Meist 1cm oder im Versuch einfach
+ablesen
+Wovon ist Keq abhängig
+Gleichgewichtskonstante
+Ist eine Zustandsgrösse und hängt nicht vom Weg ab, sondern erst wenn sich das GG eingestellt. Deshalb
+ist es nur von der Temperatur abhängig und der Enthalpieänderung (
+exergon
+mehr Produkt im GG
+endergon
+mehr Edukt im GG
+G bestimmt die Lage des GG und Temperatur beschreibt, wie stark das GG verschoben wird.
+Was ist Lactatdehydrogenase und was macht es
+Enzym, welches in den ganzen Organismen vorkommen und macht die Oxidation von Laktat zu Pyruvat
+(letzter Schritt der anaeroben Glykolyse).
+Welche Voraussetzung gilt für den Versuch bezüglich dem
+(Lambert-Beer)
+- Sollte nicht allzu hoch sein, da sonst die Absorption maximal ist und kein Licht mehr gemessen werden
+kann
+- Deshalb sollte das Substrat immer verdünnt sein
+- Zusätzlich monochromatisches Licht (nur 1 Wellenlänge)
+Was ist, wenn
+verdoppelt ist (Lambert-Beer)
+Lineare rein mathematisch: verdoppelt sich also die Absorption. ABER: wenn A zu hoch ist (meist über 1),
+sind wird nicht mehr in einem linearen Bereich, weil sich die Moleküle dann überlagern und es somit nicht
+mehr proportional ist.
+Was sind die Endprodukte im Citratzyklus
+Endprodukte pro Acetyl-CoA (also pro
+):
+- 3 NADH + H
+- 1 FADH
+- 1 GTP (oder ATP)
+- 2 CO
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Erkläre kurz die oxidative Phosphorylierung, wozu dient NADred, was ist der Elektronenakzeptor
+Oxidative Phosphorylierung findet in der inneren Mitochondrienmembran statt und besteht aus zwei
+Schritten:
+1. Elektronentransportkette:
+Elektronen aus NADH und FADH
+wandern über mehrere Komplexe zu Sauerstoff (
+O entsteht).
+Dabei werden Protonen (H
+) in den Intermembranraum gepumpt
+es entsteht ein Protonengradient.
+2. ATP-Synthese:
+Die Protonen fließen zurück durch die ATP-Synthase, die daraus ATP bildet.
+NADox ist der Elektronen-Überträger und Sauerstoff ist der finale Elektronenakzeptor.
+Was ist ATP
+Adenosintriphosphat (Adenin
+Ribose
+P)
+- Universelle Energieträger in allen lebenden Zellen
+- Es speichert und überträgt Energie für das alle biochemischen Prozesse
+- Wichtig für Zellatmung
+- ATP spaltet sich durch eine Hydrolyse in ADP + P
+1.) Abstossung der negativ geladenen Phosphate
+2.) Stabilisierung der Produkte
+freie Phosphat ist resonanzstabilisiert (neg. Ladung besser verteilt)
+3.) Erhöhung der Entropie
+mehr Moleküle
+mehr Unordnung (begünstigt)
+Wieso messen wir nicht einfach direkt die Absorptionsänderung von ATP und ADP
+Weil diese kein Licht absorbieren.
+Wo phosphorylieren Kinasen an den Aminosäuren
+Nur Aminosäuren mit einer OH-Gruppe (Hydroxylgruppe) können phosphoryliert werden, da sie nukleophil
+sind (freies Elektronenpaar am Sauerstoff). Somit sind die Aminosäuren Serin, Threonin und Tyrosin
+phosphorylierbar.
+Endo- und exotherm sowie endergon und exergon erklären.
+- Endotherm: Reaktion nimmt Wärme auf (
+0)
+- Exotherm: Reaktion gibt Wärme ab (
+0)
+- Endergon: nimmt freie Energie auf (
+0)
+- Exergon: gibt freie Energie ab (
+0)
+In welche Richtung läuft die Kreatinkinasereaktion in vivo
+- Belastung (hohe ATP-Nachfrage): GG verschiebt sich nach rechts
+- Ruhezustand (tiefere ATP-Nachfrage): GG verschiebt sich nach links
+Wo genau in der Zelle läuft die Kreatinkinasereaktion ab
+Zuerst wird im Mitochondrium ATP zu Kreatinphosphat und diffundiert ins Sarkoplasma (Cytosol der
+Muskelzelle).
+Was ist Kreatinin
+Wie wird es gebildet
+Abbauprodukt von Kreatin bzw. Kreatinphosphat, welches spontan entsteht. Es ist ein zyklisches Amid
+(irreversibel). Dies wird über die Niere vollständig ausgeschieden
+Marker für die Nierenfunktion.
+14
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was bedeutet es, wenn eine Reaktion geschwindigkeitsbestimmend ist
+Es ist die langsamste Reaktion innerhalb eines Zyklus
+oder Reaktionsablaufes, da durch ihre Produkte die
+anderen Reaktionen limitiert werden können. Diese können also nicht schneller ablaufen als diese
+Reaktion. Oftmals ist es die erste Reaktion.
+Was bedeutet Enzymaktivität
+Menge umgesetztem Substrat pro Zeiteinheit unter definierten Bedingungen
+Was bedeutet Km, wie kann man es graphisch bestimmen
+Michealis-Menten-Konstante
+Beschreibt die Substratkonzentration, ber der das Enzym mit halbmaximaler Geschwindigkeit, sprich
+Vmax
+arbeitet.
+Erkläre die Milchsäuregärung.
+Bei Sauerstoffmangel (oder in den Erythrozyten) hat es keinen Sauerstoff, welcher die Elektronen aus der
+Atmungskette aufnehmen kann. Somit startet die anaerobe Energiegewinnung nach der Glykolyse, so wird
+die Glucose abgebaut ohne Sauerstoff und es entsteht Lactat.
+Die Zelle muss jedoch das NAD
+zurückgewinnen, damit die Glykolyse weiterlaufen kann.
+katalysiert durch das Enzym Lactatdehydrogenase (LDH).
+Das Lactat wird dann in der Leber wieder durch die LDH (Cori-Zyklus) wieder zu Pyruvat umgewandelt.
+Wo benutzt man in der Medizin Enzyme als Marker für eine Krankheit
+Hepatitis
+- Herzinfarkt: Troponin T oder I
+- Lebererkrankungen (Hepatitis): ALT (Alanin-Aminotransferase)
+- Muskelerkrankunge: Kreatinkinase
+Wie würde dieses Diagramm aussehen, wenn Sie anstelle von der Absorption den
+Absorptionskoeffizienten auf der y-Achse haben
+Genau gleich, weil Absorption proportional zum Absorptionskoeffizient.
+Was bedeutet Absorption
+Wie funktioniert Absorption genau (was wird angeregt, wovon)
+Allgemein: Aufnahme von Energie oder Stoffen durch ein Material oder Molekül.
+Wenn Licht auf ein Molekül trifft, können Photonen mit einer bestimmten Energie (Lichtteilchen) die
+Elekronen anregen und auf ein höheres Energieniveau bringen.
+Was ist ein Absorptionsspektrum
+Wie wird es gemessen
+charakteristisch für ein Moleküle und zeigt bei welcher Wellenlänge es Licht absorbiert. Dies wird mittels
+Photometer gemessen.
+15
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Zusatz (zeichnen): alle Aminosäuren, Peptidbindung, ATP, DNA, Imidazolring von Histidin
+16
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Enzymkinetik
+Erklären Sie, was sie in dem Experiment Enzymkinetik gemacht haben
+Im ersten Teil haben wir Km und Vmax einer enzymkatalysierten Reaktion bestimmt. Das Enzym hier ist die
+alkalische Phosphatase, welche als natürliche Substrate Phosphatester wie AMP oder Zuckerphosphate
+hat. Unser Substrat hier war p-Nitrophenylphosphatester, bei dessen Hydrolyse p-Nitrophenol frei wird,
+was im alkalischen Bereich mit der Chinonstruktur bei 405nm absorbiert und somit photometrisch
+bestimmt werden kann. Wir haben Temperatur, pH und Enzymkonzentration konstant gehalten. Die
+Substratkonzentrationen waren in einem Bereich von 0.1-fach bis 10-fach, damit sowohl der lineare als
+auch der Sättigungsbereich erfasst wurde. Die Enzymkonzentrationen waren überall gleich, jedoch hatten
+wir jeweils verschiedene Substratkonzentrationen, wobei dann die Absorption zu verschiedenen
+Zeitpunkten bei 405nm abgelesen wurde. Somit konnte die Produktkonzentration berechnet werden
+(Schichtdicke d, Absorption A sowie Absorptionskoeffizient sind bekannt bzw. abgelesen), diese wird in mM
+gegen die Zeit in min aufgetragen. Die Steigung dieser Kurven entspricht der Anfangsgeschwindigkeit v im
+linearen Bereich für die jeweilige Substratkonzentration (
+t). Dann nehmen wir dieses v in mM pro min
+und tragen es gegen die Substratkonzentration auf, so bekommen wir den hyperbolischen Kurvenverlauf
+der Michaelis-Menten-Kinetik. Daraus kann ein kurvenanpassendes Programm Km und Vmax liefern.
+Im zweiten Teil ging es darum, zu zeigen, dass die Reaktionsgeschwindigkeit von der Enzymkonzentration
+abhängt. Hier wurden Temperatur, pH und Substratkonzentration konstant gehalten, während wir
+unterschiedliche Konzentrationen des Enzyms Phosphatase verwendet haben. Erneut wurde per
+Photometer die Absorption durch das Produkt gemessen. Dabei stellen wir fest, dass je höher die
+Enzymkonzentration, desto schneller läuft die Reaktion ab.
+Vorbereitung: zeichnen Sie die Hydrolyse von p-Nitrophenylphosphat und erstellen Sie mit gegebenen
+Werten ein Michaelis-Menten-Diagramm und lesen Sie daraus Km sowie Vmax ab.
+Die alkalische Phosphatase spaltet per Hydrolyse (Wasser mit den zwei freien Elektronenpaaren am O greift
+nukleophil das Phosphor an, weil dieses partiell positiv geladen ist, wobei Nitrophenol abgeht als Gruppe;
+Wasser bei pH 10 ist OH-, weil es ein Proton verliert) die Phosphatesterbindung, wobei p-Nitrophenol sowie
+ein Phosphat-Ion entstehen. Im sauren Bereich ist das Produkt farblos, deshalb muss der pH erhöht werden
+in den alkalischen Bereich, dort entsteht das p-Nitrophenolat-Anion (deprotoniert), welches gelb erscheint
+aufgrund der Absorption bei 405nm (
+steht für para, funktionelle Gruppen einander gegenüber an
+Position 1 und 4 des Kohlenstoffs, o
+ortho ist Position 1 und 2, m
+meta ist Position 1 und 3). Das Edukt p-
+Nitrophenylphosphatester besteht aus einem Alkohol und einer Phosphatgruppe, welche über eine
+Esterbindung verbunden sind. Zudem hat es noch ein p-Nitrophenol (Nitrorest NO2 in Parastellung zum
+Hydroxyl OH).
+Vermutlich sind die gegebenen Werte Anfangsgeschwindigkeiten v für jeweilige Substratkonzentrationen.
+Beachte, dass Geschwindigkeit von der Substratkonzentration abhängt (hyperbolisch), Vmax jedoch nicht.
+17
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wo kommt die alkalische Phosphatase vor
+Mit welchen Funktionen
+In Leber, Knochen, Darmschleimhaut (besonders im Dünndarm) und während Schwangerschaft in der
+Plazenta. Sie ist jeweils dort, wo aktiv Phosphat mobilisiert oder in Mineralien eingebaut werden muss. Im
+Dünndarm spaltet sie organische Phosphate zu anorganischen Phosphaten, das freie Phosphat kann dann
+von Darmzellen aufgenommen werden. Dieses brauchen wir unter anderem, um ATP herzustellen oder für
+Phospholipide als Bestandteil der Zellmembranen sowie in Knochen als Hauptbestandteil des
+Hydroxylapatits.
+Wozu brauchen wir genau eine Phosphatase, was macht die
+Sie spaltet Phosphatgruppen von Molekülen ab. Kinasen hängen Phosphatgruppen an, wobei der
+Überbegriff Transferasen ist. Phosphorylierung (Anhängen einer Phosphatgruppe) geschieht an
+Hydroxylgruppen der Aminosäuren Serin, Threonin und Tyrosin. Diese Hydroxylgruppe ist nukleophil,
+deshalb geschieht dort das Anhängen der Phosphatgruppe, welches elektrophil ist. Die Phosphatgruppe
+stammt aus ATP oder auch GTP.
+Inwiefern sind Enzyme spezifisch
+Enzyme besitzen sowohl Substrat- als auch Reaktionsgeschwindigkeit. Es bindet nur ein bestimmtes
+Molekül (Substrat), weil das aktive Zentrum in Form, Grösse und chemischer Umgebung dazu passt. Zudem
+katalysieren sie nur eine bestimmte Art von chemischen Reaktionen, zum Beispiel Hydrolyse oder
+Phosphorylierung. Das ist, weil das aktive Zentrum den Reaktanden genau so positioniert, dass nur die
+gewünschte Reaktion stattfinden kann.
+Was für Inhibitoren gibt es für die alkalische Phosphatase
+Typische Inhibitoren sind anorganische Phosphate (kompetitive Hemmung), Metallionen (als Kofaktoren
+benötigt, können von Schwermetallen verdrängt werden) oder organische Hemmstoffe wie L-Phenylalanin
+(unkompetitive Hemmung).
+Welche der Arten der Hemmung durch Inhibitoren gibt es
+Es gibt kompetitive Hemmung (Inhibitor konkurriert mit Substrat um selbe Bindungsstelle wegen
+struktureller Ähnlichkeit
+Km steigt, Vmax gleich), unkompetitive Hemmung (Inhibitor bindet nur an ES-
+Komplex und inaktiviert so Enzym
+Km sinkt, Vmax sinkt), gemischte Hemmung (Km sinkt, wenn Inhibitor
+stärker an ES-Komplex bindet oder steigt, wenn Inhibitor stärker an Enzym bindet, Vmax sinkt) und nicht-
+kompetitive Hemmung (Affinität vom Inhibitor für Enyzm und ES-Komplex ist gleich gross, Km bleibt, Vmax
+sinkt). Es gibt auch irreversible Inhibitoren, die binden häufig kovalent ans Enzym oder führen zu dessen
+Zerstörung, hier wird die Aktivität dauerhaft gehemmt.
+Wie bindet der Inhibitor an das Enzym
+Und wieso genau kann beim kompetitiven Inhibitor Vmax noch
+erreicht werden und beim unkompetitiven Inhibitor nicht
+Das Enzym hat ein aktives Zentrum, wo das Substrat bindet und umgesetzt wird (hier kann aber auch ein
+kompetitiver Inhibitor binden). Zudem kann es, wenn es allosterisch reguliert wird, eine bis mehrere
+regulatorische Bindungsstellen haben (Effektorbindungsstellen): dort binden allosterische Effektoren
+homotrop
+das Substrat selber ist der Effektor oder heterotrop
+ein anderes Molekül als das Substrat ist
+der Effektor. Diese Effektoren können aktivieren oder hemmen. Bei einem allosterisch regulierten Enzym
+18
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+kann nicht die Michaelis-Menten-Kinetik verwendet werden zum Erklären, sondern es gilt die Hill-
+Gleichung. Beim kompetitiven Inhibitor konkurriert er mit dem Substrat ums aktive Zentrum; bei genügend
+hoher Substratkonzentration kann Vmax aber erreicht werden. Das ist anders beim unkompetitiven, weil
+der Inhibitor nur an den ES-Komplex bindet und diesen hemmt. Je mehr Substrat man dazugibt, desto mehr
+ES-Komplexe gibt es, welche per Inhibitor blockiert, werden können.
+Was ist
+, wo kommt es vor
+Eine Nitrogruppe ist -NO2. Es kommt zum Beispiel im Sprengstoff oder Lachgas vor. Nitroverbindungen sind
+oft reaktiv und toxisch und kommen so nicht im Körper vor. Stickstoffverbindungen wie Nitrat, Nitrit oder
+Stickstoffmonoxid hingegen schon.
+Wieso konnte man dieses Experiment überhaupt messen
+Bei der Reaktion, wo ein Phosphat abgespaltet wird, entsteht ein p-Nitrophenolat-Anion, welches dann bei
+405nm absorbieren kann. Das kann es wegen dem konjugierten Pi-System, der negativ geladene Sauerstoff
+kann so seine Elektronen in dem aromatischen Ring delokalisieren. Es gibt hier zwei mesomere
+Grenzstrukturen.
+In einem Diagramm mit y-Achse
+A bzw.
+und x-Achse
+Zeit, wie sieht die Kurve aus
+Wie sieht die
+Geschwindigkeit dort aus
+Die Kurve ist hyperbolisch, die Steigung entspricht der Geschwindigkeit. Am Anfang ist die Steigung am
+steilsten, deswegen ist V0 die Maximalgeschwindigkeit (am Anfang haben wir maximal viel Substrat, noch
+kein Produkt, also sind die Enzyme nicht limitiert durch Produkt und können maximal schnell Substrat in
+Produkt umsetzen). Danach nähern wir uns dem Gleichgewicht, wo v
+0 gilt. Die Reaktion läuft jedoch nach
+wie vor ab, der Enzym-Substrat-Komplex ist aber konstant, weil die Hin- und Rückreaktion gleich schnell ist
+(es wird immer so viel ES-Komplex gebildet, wie wieder zerfällt).
+Was ist aus der Michaelis-Menten-Gleichung zu entnehmen
+Vmax bezeichnet die maximal mögliche Geschwindigkeit, wenn das Enzym vollständig gesättigt ist. Km
+bezeichnet die Substratkonzentration, wenn die Geschwindigkeit halbmaximal ist. Das ist ein Mass für die
+Substrataffinität des Enzyms für das Substrat
+je kleiner Km, desto affiner. Wenn
+viel kleiner ist als Km,
+dann haben wir eine Reaktion erster Ordnung, wo die Reaktionsgeschwindigkeit etwa proportional ist zur
+Substratkonzentration. Wenn es sehr viel mehr
+als Km hat, dann haben wir eine Reaktion nullter Ordnung
+und v nähert sich Vmax (Km wird quasi 0, somit kann
+rausgekürzt werden und V
+Vmax).
+hier
+bezeichnet die Anfangskonzentration des Substrats, also bei Zeitpunkt 0.
+19
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was beeinflusst Vmax
+Es hängt nicht von der Substratkonzentration, sondern den Eigenschaften des Enzyms und den
+Reaktionsbedingungen ab. Es entspricht Kcat x
+(Wechselzahl als Mass für Effizienz, Anzahl
+Substratmoleküle, die pro Zeiteinheit in Produkt umgewandelt wird). Wenn man die
+Gesamtenzymkonzentration verdoppelt, verdoppelt sich auch Vmax.
+Welche Annahmen gelten für die Michaelis-Menten-Gleichung
+Nur die Anfangsgeschwindigkeit wird beobachtet (Rückreaktion vernachlässigen, weil sie am Anfang kaum
+stattfindet),
+, nur Abhängigkeit der Geschwindigkeit von einem einzigen Substrat wird
+berücksichtigt und es wird ein Fliessgleichgewicht angenommen. Das heisst, die Konzentration des ES-
+Komplexes ist konstant.
+Wieso haben wir einen Puffer bei pH 10
+Weil die alkalische Phosphatase bei alkalischem pH 9-10 ihr Optimum hat. Dort haben die Aminosäurereste
+im aktiven Zentrum die richtige Ladung, um die Reaktion effizient zu katalysieren. Der Puffer ist ein
+Natriumcarbonat-Puffer, er erhöht den pH auf ca. 10.
+Wo spaltet das Enzym genau
+Es spaltet die Phosphatesterbindung. Das Proton und das OH kommt vom Wasser (hydrolytische Spaltung).
+Wie berechnet man die Konzentration des Produkts
+Durch das Lambert-Beer-Gesetz A
+x c d.
+ist der Extinktionskoeffizient, er hat die Einheit L x mol-1 x cm-
+1. A ist Absorption und dimensionslos. D ist Schichtdicke in cm und c Konzentration in mol/L.
+Was ist ein Enzym
+Ein Biokatalysator, oft ein Protein oder RNA-Molekül (sog. Ribozym), was biochemische Reaktionen
+beschleunigt, ohne selbst dabei verbraucht zu werden.
+Was bestimmt, ob der Sauerstoff protoniert und deprotoniert vorliegt
+Der pH im Verhältnis zum pKs ist massgeblich. Hier haben pH
+10, der pKs von Nitrophenol liegt ca. 7.2.
+Wenn pH
+pKs, dann ist etwas deprotoniert. In dem Experiment ist das Produkt, das Nitrophenolat-Anion,
+deprotoniert, somit wird seine Löslichkeit erhöht (weil es nun geladen ist), es fällt also nicht aus.
+Was ist pKs
+Was sagt sie genau aus
+Was ist die Ks
+pKs ist ein Mass für Stärke einer Säure. Ks ist die Säurekonstante, pKs ist davon der negative dekadische
+Logarithmus. Je kleiner der pKs, desto stärker ist die Säure. Ks ist die Gleichgewichtskonstante der
+Dissoziation einer Säure in Wasser, beschreibt also, wie stark sie dazu neigt, ein Proton abzugeben. Ein
+grosser Ks bedeutet eine starke Säure, welche Protonen leicht abgibt. Der Ks ist sehr klein, deswegen eignet
+sich der pKs, um die Zahlen einfacher zu handhaben.
+20
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Spielt das denn eine Rolle, ob das P-Nitrophenolatanion als Anion vorliegt oder nicht in unserem
+Versuch
+Nitrophenol im protonierten Zustand ist farblos, während es im deprotonierten Zustand intensiv gelb durch
+das stark erweiterte konjugierte System erscheint. Das heisst, es absorbiert im Bereich von 405nm und
+kann so photometrisch bestimmt werden. In unserem Versuch wollen wir die Kinetik vom Enzym alkalische
+Phosphatase bestimmen und durch das Produkt Nitrophenolatanion kann man diese messen.
+Könnte man aus einem Graphen, wo die Enzymkonzentration gegen die Produktkonzentration
+aufgetragen ist, direkt die Reaktionsgeschwindigkeit ablesen
+Nein, denn die Reaktionsgeschwindigkeit ist die Änderung der Produktkonzentration pro Zeiteinheit.
+Wie würde der Graph des Reaktionsverlaufs aussehen mit Zeit auf der x-Achse und Absorption auf der
+y-Achse
+Wie kann daraus Vmax bestimmt werden
+Wie verändert die Kurve sich mit mehr oder weniger
+Substrat
+Es wäre eine Hyperbel, weil wir zu Beginn einen linearen Anstieg haben, dann flacht sie ab, weil das Substrat
+aufgebraucht wird. Vmax entspricht der steilsten Steilung, sofern wir einen klaren Substratüberschuss
+haben. Wenn die Substratmenge verändert wird, verschiebt sich die Kurve entsprechend nach oben oder
+unten und wird steiler.
+Warum entspricht Km der halbmaximalen Geschwindigkeit (Vmax / 2)
+Man nehme die Michaelis-Menten-Gleichung 1) und nimmt an, dass Km
+ist, dann ergibt sich nach
+Umformung Gleichung 2).
+Inwiefern ist eine enzymatische Reaktion temperaturabhängig
+Grundsätzlich bewegen sich bei Temperaturerhöhung Substrat und Enzym schneller, so kommt es häufiger
+zu deren Kollision und die Wahrscheinlichkeit, dass die Aktivierungsenergie überwunden wird, steigt. Wenn
+die Temperatur zu hoch ist, denaturiert das Enzym und verliert seine Tertiärstruktur, das aktive Zentrum
+verformt sich und es kommt zu keinem ES-Komplex mehr. Die RGT-Regel besagt eine Verdoppelung der
+Reaktionsgeschwindigkeit pro 10° Temperaturanstieg, das gilt aber nur für einen Temperaturbereich, in dem
+Enzyme biologisch wirksam sind (haben ein Temperaturoptimum).
+Was bedeutet Denaturierung
+Das Protein verliert seine natürliche räumliche Struktur, ohne aber die Aminosäurensequenz
+Primärstruktur zu verändern. Im Protein selbst bleiben die Peptidbindungen erhalten, aber H-Brücken,
+Salzbrücken und Disulfidbrücken gehen kaputt durch die Hitze (erhöhte Eigenbewegung /
+Bewegungsenergie der Teilchen, lösen sich aus Bindungen).
+21
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+PCR und Restriktion
+Für was steht PCR
+Polymerase-Chainreaktion
+Polymerase-Kettenreaktion
+Wieso heisst es Kettenreaktion
+Die DNA wird ja in jedem Zyklus verdoppelt und die dabei entstehenden Produkte (Vorrunde) dienen als
+Edukte bzw. Vorlagen für die Kopie in der nächsten Runde/Zyklus.
+Was sind die Bestandteile der PCR-Reaktion und was ist ihr Zweck
+1. Template DNA
+doppelsträngige Vorlage der DNA
+Matrize
+Zweck: das ist die Vorlage, die wir vervielfältigen wollen
+2. 2 einzelsträngige Primer mit Sequenzen die komplementär sind zu den Enden der Matrize
+Zweck: dienen als Startpunkt der DNA-Polymerase (kann nur 5
+arbeiten), einer der Primer bindet an
+codierenden Strang und der andere an Matrizen-Strang (dieser wird abgelesen)
+beide an 3
+Ende
+3. Mischung aus Desoxyribonukleosidtriphosphaten
+Zweck: Bausteine, aus denen der neue Strang synthetisiert wird
+4. TAQ-Polymerase: Hitzestabile DNA-Polymerase aus Thermus aquaticus (aus wärmeliebenden
+Bakterien)
+Zweck: übersteht die hohe Temperatur in PCR-Zyklen und dieser synthetisiert den neuen DNA-Strang
+in 5
+Richtung 3
+.
+5. Wasser als Lösungsmittel
+6. Magnesium Chlorid: Cofaktor für TAQ-Polymerase
+Magnesium schirmt die negativen Ladungen des
+Phosphats ab, sodass die Polymerase besser schneiden kann
+Was ist ein Plasmid
+Ringförmiges doppelsträngiges DNA-Molekül, welches oft in Bakterien (auch Hefen etc.) vorkommt und
+zusätzlich zu den bakteriellen Chromosomen, Gene tragen und sich selbstständig replizieren kann. Er hat
+einen eigenen Replikationsursprung (
+Origin of Replication). Chromsomale DNA des Bakteriums ist nur bei
+der Zellteilung aktiv, das Plasmid ist eigenständig und kann sich mehrfach während eines Zellzyklus
+replizieren. Plasmide geben Bakterien selektive Vorteile, weil sie z.B. oft Zusatzgene (Stoffwechselgene
+oder Antibiotikaresistenz-Gene) tragen, die ihnen zum Überleben helfen, aber nicht notwendig dafür sind.
+Es eignet sich gut als Vektor, weil sie eine eigenständige Replikation hat, sich gut schneiden lässt und
+isolieren. Sie haben auch Multiple Cloning Site, sodass man das Fremdgen einfach gezielt einsetzen kann.
+22
+aAT
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Zeichen die PCR-Reaktion (siehe auch vorherige Seite).
+Wieso reduziert man nach dem Öffnen der DNA-Doppelstränge die Temperatur
+Primer sind in ihrem Bindungsverhalten temperaturabhängig, deshalb senkt man die optimale Temperatur
+für ihn, dass er gut binden kann (
+Affinität).
+Was ist ein Primer
+Kurzer einzelsträngiger DNA-Abschnitt, der der DNA-Polymerase einen Startpunkt liefert für die DNA-
+Synthese (Polymerase kann nicht de novo synthetisieren, sondern braucht 3
+Ende zum Ansetzen).
+Wieso TAQ-Polymerase
+Und was macht sie genau
+Da wir im Zyklus immer wieder sehr hohe Temperatur haben, brauchen wir ein hitzstabiles Enzym aus einem
+thermopilen Bakterium. Andere Enzyme würde bei 95 Grad denatuieren.
+Sie macht eine Polymerisation der DNA, sie verlängert den Primer, indem sie dNTP
+s Ende komplementär
+zum nicht-codierenden (Matrizen-) Strang und arbeitet in 5
+Richtung. Chemisch: sie bilden eine
+Phosphodiesterbindung (zwischen 3
+OH und 5
+OH des nächsten Zuckers).
+Wieso braucht es eine freies 3
+OH Ende und weshalb kann die Polymerase nicht am 5
+Ende
+synthetisieren
+Ende haben wir kein OH-Gruppe, sondern ein Phosphat und dies kann nicht nukleophil angreifen.
+Was ist die Annealingtemperatur und wie berechnet man sie
+die Temperatur bei denen sich die Primer spezifisch an die Einzelstrang-DNA anlagern und diese bestimmt
+somit die Spezifität der Primer-Bindung. Sie liegt circa 5 Grad unter der Schmelztemperatur des Primers.
+Wallace-Regel: Tm
+(Anzahl A + Anzahl T) x 2 + (Anzahl G + Anzahl C) x 4
+Welche Basen gehen untereinander Bindungen ein und wie heisst die Bindung
+Guanin und Cytosin (3 Wasserstoffbrücken), Adenin und Thymin (2 Wasserstoffbrücken)
+23
+aAJ
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was wurde beim Experiment gemacht
+- Wir haben zuerst eine PCR gemacht, indem wie ein kurzes DNA-Stück des humanen Gens Neurotrypsin
+vermehrt haben.
+- Jede Gruppe hat 1x Plasmid-DNA mit und 1x ohne humanes Gen bekommen (das ohne Gen ist nur ein
+Kontrollansatz bzw. negative Kontrolle).
+- Das humane Gen haben wir in 2 Formen bekommen: 1x der Wildtyp (
+nicht mutierte Form, welche als
+Standard
+gilt) und 1x die mutierte DNA
+- Dann haben wir eine Restriktionsanalyse gemacht: in die beiden Gen Typen bzw. in die Tubes haben wir
+dann je 3 verschiedene Restriktionsenzyme beigegeben und 1x kein Enzym als Kontrolle.
+- Mit der Gelelektrophorese haben wir dann die verschiedene Tubes aufgetragen und mittels eines
+elektrischen Feldes im Agarosegel (Filter) die DNA-Fragmente nach Grösse aufgeteilt.
+- In den Proben ohne humanes Gen wird keine Bande erwartet, weil unser Primer spezifisch an dieses
+humane Gen bindet.
+Berechne die Länge des humanen Gens.
+Sie haben ein Plasmid aus genau 8
+000 Basenpaare (bp), das Sie mit Restriktionsenzymen und Agarose-
+Gelelektrophorese analysieren. Die Analyse ergibt:
+- 2 Fragmente mit EcoRI - 1 Fragment mit PstI - 3 Fragmente mit EcoRI und PstI 1 x 5
+000 bp + 1 x 3
+000 bp
+1 x 8
+000 bp
+1 x 5
+000 bp + 1 x 2
+000 bp + 1 x 1
+000 bp
+Zeichnen Sie die Restriktionskarte dieses Plasmids.
+Durch den grünen Teil finden wir heraus, wo das PstI genau schneidet.
+Zeichne die 4 dNTPs.
+24
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was ist Restriktionsanalyse
+Zeichne.
+Eine Methode zur Analyse der DNA bei der Restriktionsenzyme eingesetzt werden, um die DNA an
+spezifischen Sequenzen zu schneiden. Somit können wir Rückschlüsse darauf ziehen, wo die Enzyme
+schneiden, wie oft sie schneiden und wie lange die Fragmente sind.
+Wodurch wird die DNA sichtbar gemacht
+Wir brauchen eine Färbungsmethode z.B.:
+1. 2. Ethidiumbromid: fluoreszierender Farbstoff, welcher sich zwischen 2 Basen anlagert und dadurch
+wird es stark fluoreszierend und emittiert oranges Licht (ist aber mutagen, weil sie sich auch in
+genomische DNA anlagern kann)
+E/Z-Vision: auch ein Farbstoff, welcher weniger mutagen ist
+Was für eine Ladung haben Nukleotide
+-3 weil sie 3 Phosphate haben
+Berechnen Sie die Anzahl Basenpaare nach der PCR (Anfangs Basenpaar ist gegeben).
+N
+N0 x 2n
+Amplifikationszahl konnte man dann einfach ablesen
+Wofür wird PCR gebraucht
+- Forschung: Gene können kloniert also vermehrt werden, Nachweis von Mutationen
+- Diagnostik: Erbkrankheiten
+- Forensik: Vaterschaftsidentitätsnachweis und DNA-Profiling
+Was ist ein Vektor
+Ist ein DNA-Molekül, welches dazu gebraucht wir ein Framdgen in eine Zelle zu transportieren und dann
+auch zu exprimieren (Plasmide sind eine Art von Vektoren, es gibt aber auch andere).
+- Klonierungsvektor: Zweck der Vervielfältigung
+viel DNA machen
+- Expressionsvektor: Zweck der Expression
+wir brauchen ihn, um z.B. gewisse Proteine herzustellen
+Wie sieht ein Zyklus der PCR aus
+Alles findet in einem Thermocycler statt:
+1. 2. 3. Hitzedenaturierung der DNA-Matrize
+94 Grad (Einzelstränge DNA entsteht)
+Anlagerung der Primer
+50-60 Grad (Annealing)
+die Temperatur ist anders je nach Länge und Sequenz
+der Primer
+Herstellung der komplementären Kopie durch die DNA-Polymerase
+72-74 Grad (Synthese der neuen
+DNA)
+Diese Schritte werden mehrfach wiederholt bis wir mehrere Milionen Kopien haben. Ein Zyklus dauert nur
+wenige Minuten. Wichtig ist: die 3 Schritte unterscheiden sich alleinig durch die Temperatur.
+Nach dem 1. Zyklus haben wir synthetisierte DNA-Ketten, die noch nicht die definierte Länge tragen, weil
+die DNA-Polymerase bis ans Ende synthetisiert. Nach dem 2. Zyklus entstehen erstes Mal DNA-Stränge mit
+unserer gewollten Länge, aber der Gegenstrang ist noch zu lange. Ab dem 3. Zyklus werden die DNA-Stränge
+mit der korrekten Länge das 1. Mal abgelesen und somit entsteh ein Doppelstrang mit der korrekten Länge.
+Wir haben unsere Zielsequenz erreicht. Nach 20 Zyklus haben wir mal 106 amplifiziert (220).
+25
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Zeichnen Sie eine Kurbe auf, wie eine PCR-Amplifizierung abläuft.
+Wieso erschöpft sich das Ganze und es verläuft unendlich exponentiell
+Vorausgesetzt es wird nichts nachgeschüttet:
+- Irgendwann keine dNTPs und Primer mehr
+- Polymerase verliert ihre Aktivität aufgrund ihrer Halbwertszeit
+- GGW liegt nicht vollständig auf der Produktseite (nicht alles Ausgangsmaterial kann verbraucht
+werden)
+- Wenn Primerkonzentration sehr gering wird, dann geschieht eine Reziproke Beziehung (
+Reannealing)
+die Einzelstränge können sich wieder aneinander anlagern, wenn die Primer nicht an ihnen sitzen
+Was ist eine Hydrolyse
+Eine chemische Reaktion, bei der ein Molekül durch die Reaktion mit Wasser gespalten wird. OH- oder H2O
+wird als nukleophil und greift das elektrophile Zentrum z.B. das C-Atom an. Wasserbestandteile werden
+somit an das Produkt addiert.
+Was ist die DNA-Bindung
+Es ist eine Phosphodiesterbindung (zwischen 5
+Phosphat und 3
+Hydroxyl) im
+Rückgrat und Wasserstoffbrücken zwischen den Basen. Somit entsteht eine
+gewundene Doppelhelix.
+Zeichne Glycerol.
+Zeichne ein Palindrom.
+in doppelsträngiger DNA eine gegenläufige, identische Sequenz
+Wieso braucht bei bei der PCR 5x Ladepuffer
+5x bedeutet, er ist 5x stärker konzentriert als er am Ende sein soll. Wenn er konzentrier ist, dann hat man
+mehr PCR-Produkt im Gel und es ist sichtbarer.
+26
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wie haben die Länge und Zusammensetzung des Primers Einfluss auf die Temperatur, bei der er
+bindet
+Die Primer-Bindungstemperatur (Schmelztemperatur
+Tm) hängt von Länge und Basenzusammensetzung
+ab.
+- Länge: Längere Primer haben mehr Basenpaarungen und somit eine stärkere Bindung
+höheres Tm
+- Basenzusammensetzung: AT-Bindung hat nur 2 Wasserstoffbrücken und GC-Bindungen haben 3
+Wasserstoffbrücken. Wenn der Primer mehr GC hat, dann gibt es mehr stabilere Bindungen
+höheres
+Tm
+Wie kann man die Temperatur der Primer angleichen
+Indem man die Länge anpasst oder die Basenzusammensetzung verändert.
+Wann hört die DNA-Polymerase bei einem zirkulären Expressionsvektor mit der Elongation auf (es hat
+ja kein Anfang und kein Ende)
+Entweder wird sie physikalisch gestoppt, indem sie abfällt aufgrund von Strangbrüchen, blockierende
+Strukturen oder weil ihre maximale Prozessivität erreicht ist. Oder sie wird chemisch gestoppt, wenn keine
+Nukleotide mehr vorhanden sind die sie einfügen kann oder inhibiert wird durch andere Chemikalien. Auch
+zu hohen oder niedrigen Temperaturen können die Enzymaktivität stark reduzieren oder das Enzym sogar
+denaturieren.
+Wie funktioniert die Gelelektrophorese
+Wie haben ein Agarose-Gel abgekült, welches als Molekularsieb dient (kleinere Moleküle wandern
+schneller als Grössere). Wir laden die verschiedenen Proben mit unterschiedlich langen DNA-Fragmente
+(weil durch unterschiedliche Restriktionsenzyme getrennt) in die Taschen. Die DNA ist negativ geladen
+aufgrund der Phosphatgruppen. Wenn wir nun ein elektrisches Feld anlegen, DNA wandert die richtung dem
+Pluspol (Anode), da sie ja negativ geladen ist. So werden die Fragmente nach der Grösse aufgetrennt. Am
+Ende können wir die DNA mit einem Farbstoff wie Ethidiumbromid einfärben und unter UV-Licht sichtbar
+machen.
+Was sieht man auf der Gelelektrophorese und was sagt das aus
+Man sieht lineare DNA-Fragmente, die nach ihrer Grösse aufgeteilt wurden. Jede Bande
+Moleküle gleicher
+Grösse und Ladung. Kleinere Moleküle wandern schneller und sind weiter unten im Gel (näher an der
+Anode). Helle Banden zeigen, dass sich dort mehr Moleküle befinden müssen.
+Was ist Replikation, Translation und Transkription
+- Replikation: DNA wird kopiert und 2 identische DNA-Moleküle entstehen (bei Eukaryoten im Zellkern,
+bei Prokaryoten im Cytoplasma)
+- Transskription: DNA wird in mRNA umgeschrieben (bei Eukaryoten im Zellkern, bei Prokaryoten im
+Cytoplasma)
+- Translation: mRNA wird in ein Protein übersetzt am Ribosom oder am rauen ER (Eukaryoten)
+Was ist MCS
+Multiple Cloning Site
+Es ist eine kurze DNA-Sequenz in einem Vektor welche viele verschiedene Restriktionsschnittstellen
+hintereinander enthält und ermöglicht das Einfügen von Fremd-DNA an einer definierten Stelle.
+27
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was ist Ori C
+Origin of Chromosomal Replication
+Startpunkt der DNA-Replikation in Bakterien. Hier bindet die Replikationsmaschinerie (Helikase,
+Polymerase etc.). Und die Replikation startet bidirektional von dort aus.
+Was heisst dNTP
+Desoxynukleosidtriphosphat
+Bestehend aus einem Zucker (Desoxyribose), Nukleobase (A, T, G, C) und 3 Phosphatgruppen.
+Wie lange sind Primer
+Typischerweise um die 20 Basenpaare lang. Wichtig, dass sie nicht zu kurz sind, da sie sonst nicht stabil
+binden würden. Andererseits dürfen sie auch nicht zu lange sein, da sonst die Annealing-Temperatur
+(
+Bindungstemperatur) zu hoch sein wird. Zusätzlich könnte Sie bei zu langer Länge Sekundärstrukturen
+z.B. Hair-Pin-Loops bilden und somit nicht korrekt an das Template binden können.
+Was ist Tm
+Schmelztemperatur
+Temperatur bei der 50% des Primers an das DNA-Template gebunden sind und 50% wieder dissoziiert sind
+Achtung: Tm und Annealing-Temperatur sind nicht dasselbe
+Die Annealing-Temperatur ist immer niedriger
+als die Tm, denn die Tm zeigt die halbmaximale Bindung und bei der Annealing-Temperatur können fast alle
+Primer stabil binden.
+Wie weiss man auf der Gelelektrophorese, dass es wirklich das Gen ist, welches man vorliegen hat
+und wie kann man dies überprüfen
+Die Position der Bande im Gel reicht nicht aus, um sicher zu sagen, dass es wirklich das gewünschte Gen
+ist. Deshalb muss man eine DNA-Sequenzierung machen. Sie ist die Bestimmung der spezifischen
+Basenreihenfolge in einem DNA-Molekül. Ein Beispiel für eine DNA-Sequezierung ist die klassische Sanger-
+Methode.
+Wieso geben wir Triphosphate hinein, wenn in der DNA-Kette doch eigentlich Monophosphate
+vorkommen
+Wir geben ja dNTP
+s hinein, weil die DNA-Polymerase das 5
+Phosphat des dNTP
+s an das 3
+OH des
+wachsenden Strangs hängt. Dabei werden die 2 äusseren Phosphat als Pyrophosphat abgespalten und
+übrig bleibt ein Monophosphat, welches in die DNA eingebaut wird. Die Abspaltung diese Pyrophosphat
+liefert die Energie, damit die Polymerisation thermodynamisch günstig abläuft.
+Wieso binden die Einzelstränge nicht direkt wieder aneinander, sondern der Primer
+Primer liegen in sehr hoher Konzentration vor und binden schneller an die komplementäre Sequenz (sprich
+die Wahrscheinlichkeit ist somit höher). Zusätzlich haben sie eine höhere Affinität und Stabilität, da sie
+kürzer sind und sich somit schneller wieder an den Einzelstrang anlagern können.
+Wie gross ist das Produkt circa bei einer PCR
+Die Grösse des Produktes hängt davon ab, wo die Primer auf dem Template binden. Typische Länge sind
+zwischen 100-3
+000 Basenpaare. Wenn die PCR-Produkte sehr kurz sind (
+100bp), muss dann eine
+Polyacrylamidgel (PAGE) anstelle des Agarose-Gels verwendet werden, da es ein feineres Porennetz hat.
+28
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Können Bakterien Plasmide austauschen
+Ja, können sie. Dies nennt man horizontalen Gentransfer. Es schafft ihnen einen Vorteil um Resistenzgene,
+Stoffwechselgene usw. untereinander auszutauschen.
+Wie sieht Ethidiumbromid aus und wie funktioniert es in der Gelelektrophorese
+Es ist ein organisches Molekül, das als fluoreszierender Farbstoff verwendet wird. Es ist ein
+aromatisches Molekül mit 4 Ringen. Im UV-Licht fluoresziert es intensiv orange. Es ist
+also zum Sichtbarmachen von DNA oder RNA im Agarose-Gel. Es schiebt (interkaliert)
+sich zwischen die Basenpaare der DNA.
+Sicherheit: Ethidiumbromid ist mutagen und sollte deshalb mit Handschuhen und
+Schutzbrillen gehandhabt werden. Es könnte in unserer eigenen DNA-Mutationen verursachen
+und somit krebserregend sein.
+Wie erkennt man Mutationen bei PCR
+Weil Mutationen durch Deletion, Insertion oder Punktmutationen die Basenpaarzusammensetzungen
+verändern werden die PCR-Produkte länger oder kürzer und wandern dann unterschiedlich weit in der
+Gelelektrophorese.
+Beispiel: eine Insertion bedeuet, dass zusätzliche Nukleotide in die DNA eingebaut wurden. Diese können
+im Fremdgen oder im Plasmid selbst liegen. Bei der PCR wird dern Abschnitt zwischen der Primer
+vervielfältigt und wenn dort
+extra Basen
+eingebaut wurden, wird das PCR-Produkt länger und wandert im
+Gel dann langsamer.
+Was ist Fluoreszenz
+physikalisches Phänomen, bei dem ein Molekül Licht absorbiert und sofort wieder abgibt, aber mit einer
+anderen Wellenlänge
+Wenn ein Molekül bei einer bestimmten Wellenlänge (z.B. UV) das Licht absorbiert, dann werden
+Elektronen in den Molekülen angeregt und springen auf ein höheres Energieniveau. Nach kurzer Zeit fallen
+die Elektronen DNA wieder auf ihr Grundniveau zurück und dabei wird Licht mit niedriger Energie bzw.
+längere Wellenlänge abgegeben.
+Was sind Restriktionsenzyme
+Und von wo kommen sie
+Wo schneiden sie genau
+Es sind Nuklease, also Enzyme, die DNA an spezifischen Stellen schneiden und werden in der
+Molekularbiologie genutzt, um die geschnittenen DNA-Fragmente, dann in Plasmide einzufügen.
+Sie kommen natürlich aus den Bakterien (Menschen haben sie nicht). Und sie dienen im Bakterium als
+Abwehr von Viren (
+Bakteriophagen). Die eigenen DNA das Bakteriums greifen sie nicht an, da diese durch
+Methylierungen geschützt ist.
+Sie erkennen spezifischen Basensequenzen, die meist 4-8 Basenpaare lang sind (
+Erkennungssequenz).
+Sie schneiden
+blunt ends
+sticky ends
+.
+Es gibt verschiedene Typen von Restriktionsenzymen (tausend verschiedene Arten). Sie sind in Klassen
+eingeteilt. Der Typ 2-Klasse erkennt palindromische DNA-Sequenzen und schneidet irgendwo innerhalb
+des Palindroms durch.
+Welche DNA kann nicht geschnitten werden
+Beispielsweise methylierte DNA als Schutz wie bei den Bakterien. Oder wenn eine Erkennungssequenz fehlt
+und Enzyme nichts erkennen können.
+29
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wieso schneiden Endonuklease bevorzugt an Palindrom
+Viele Endonukleae arbeiten als Dimere (2 identische Untereineheiten). Jeder Teil des Enzyms bindet an
+einen Strand. Eine symmetrische (palindromische) Sequenz passt perfekt, weil beide Untereinheiten die
+gleichen Bindungen eingehen können.
+Was für Arten von Mutationen gibt es
+1. Punktmutationen: Austausch von einer einzelnen Base (silent mutationen
+keine Auswirkungen auf
+das Protein, missense
+andere AS eingebaut, nonsense
+es entsteht ein Stoppcodon)
+2. Insertion: Einfügen einer Base
+3. Deletion: Entfernen einer Base
+Gibt noch viele Weitere
+Wieso brauchen wir Puffer bei der PCR
+DNA-Polymerase sind pH-empfindlich und arbeiten nur bei
+einem bestimmten pH Bereich (ca. 8.3) und somit könnte die
+Enzymaktivität stark abnehmen.
+Grund für pH-Änderung: pro eingefügtes Nukleotid wird ein
+Proton (H+) frei und wenn dann Millionen von Nukleotiden
+eingefügt werden, steigt die H+
+-Konzentration und der pH
+sinkt.
+OH-Gruppe der letzten Basen der DNA-Kette greift
+das
+-Phosphat des neuen dNTP nukleophil an und dabei
+wird Pyrophosphat abgespalten. Gleichzeitig wird ein Proton
+freigesetzt, weil die 3
+OH-Gruppe deprotoniert wird, um die
+nukleophile Attacke zu ermöglichen (sieht man auf der
+Abbildung jedoch nicht).
+Welches Phosphat wird genau von der OH-Gruppe angegriffen
+-Phosphat (das Phosphat, welches am innersten liegt also am nächsten zum Nukleotid)
+Wo muss die Mutation sein, dass sie mit PCR nachweisbar ist
+Die Mutation muss innerhalb oder sehr nah an den Regionen liegen, die die PCR-Primer binden.
+1. 2. Direkt in Primer-Bindungsstelle: Primer könne nicht binden und es findet keine Amplifikation satt
+(direkt nachweisbar durch fehlendes Band)
+Innerhalb des amplifizierten Fragments: kann das PCR-Produkt sequenzieren
+Mutationen, die ausserhalb der PCR-Produkt liegen, werden nicht nachweisbar, weil dieser Bereich nicht
+amplifiziert wird.
+Könnte man PCR auch mit humaner DNA machen
+Ja kann man. Es ist sogar eine Standardmethode in Medizin und Forensik.
+Fliessen DNA immer zur Anode
+Nein, weil die Ladung natürlich vom pH-Wert abhängt. Bei sehr niedrigerem pH können die
+Phosphatgruppen protoniert werden und sie haben dann keine negative Ladung mehr. In diesem Fall
+könnten sie also theoretisch anders wandern.
+30
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Schätzen Sie die ungefähre Grösse des Plasmids und wie gross sind die geschnittenen Stücke
+1. Summe der Fragmentlängen
+2. Bekannte Basenpaar-Abstände
+Was ist anders zwischen der mutierten und normalen DNA
+Die Primärstruktur, also die Basensequenz ist verändert und somit auch möglicherweise die Funktion und
+Struktur des zu ablesendes Gen. Die normale DNA nennt man auch Wild Typ.
+Wie muss DNA sein, dass sie für die Gelelektrophorese gebraucht werden kann
+Sie sollten linear sein, weil sie so entsprechend der Basenpaarzahl wandern und gut vergleichbar sind.
+Was sind Sticky und Blunt Ends
+Sie beschreiben die Enden der DNA nach einem Schnitt z.B. bei den Restriktionsenzymen.
+- Sticky: Enzym schneidet versetzt und es binden sie überhängende Einzelstrang-DNA. Sie erleichtern
+das Ligieren der DNA-Stücken.
+- Blunt: Enzym schneidet die beiden Stränge komplett gerade und es entstehen keine Überhänge. Die
+Ligase braucht dort meist mehr Aufwand, weil kein Überhang die Enden hält.
+Wie ist die DNA des Menschen und wie die des Bakteriums aufgebaut
+- Mensch: linear, sehr gross (3 Milliarden Basenpaare), als Doppelhelix um Histon-Proteine gewickelt
+was man auch als Chromatin bezeichnet, sie haben Introns und Extrons, keine Plasmide und haben
+viele Startpunkte für die Replikation, sie liegt im Zellkern
+- Bakterium: zirkulär, weniger gross, auch Doppelhelix aber frei im Zytoplasma und hat häufig noch
+Plasmide mit Zusatzgenen (die eigentlich immer kleiner sind als die chromosomale DNA), haben meist
+nur 1 Startpunkt (Ori C)
+Würde die DNA der Bakterien oder des Menschen schneller wandern
+Im Agarosegel wander DNA umso schneller, je kleiner sie ist- Somit wandert bakterielle DNA schneller.
+Wieso haben wir bei der mutierten nur 1 Fragment und bei der Wild-Typ 2 Fragmente
+Dies deutet darauf hin, dass eine Mutation auf einer der beiden Erkennungssequenzen des
+Restriktionsenzyms vorliegt und es somit kein 2. Mal schneiden kann.
+Kennen Sie monogenetische Krankheiten
+Und wie sähen die Banden in der Gelelektrophorese aus
+Krankheiten, die durch eine Mutation in einem einzelnen Gen verursacht werden
+Z.B. Cystische Fibrose (CFTR-Gen), Sicherzellanämie (HB-Gen), Hämophilie A/B (Fakotr VIII oder IX)
+Ist es wichtig für unser Experiment, dass die DNA zirkulär vorliegt
+Nein nicht unbedingt. Für die Restriktionsanalysen macht man jedoch hauptsächlich linearisierte
+Plasmide, um präzisere und vergleichbarere Fragmentgrössen zu messen.
+Bis wo / wann synthetisiert die TAQ-Polyermase
+Sie kann nicht selbst starten und braucht den Primer. Dann synthetisiert sie den neuen Strang vom 5
+Richtung 3
+Ende. Sie arbeitet, bis sie das Ende der Matrize erreicht oder die Reaktion stoppt z.B. aufgrund
+einer begrenzten Anzahl an Nukleotiden.
+31
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Hämoglobin
+Erklären Sie, was sie im Versuch Katalase gemacht haben und was bei den RG A, B, und C passiert ist
+und sichtbar wurde.
+In dem Experiment haben wir 3 verschiedene Reagenzgläser befüllt:
+A: Blut + H2O2
+Schaumbildung, weil Hb durch das Sauerstoffperoxid zu MetHb oxidiert werden würde,
+aber die Katalase das Sauerstoffperoxid zu Sauerstoff und Wasser abbaut.
+B: Blut + H2O2 + Natriumazid
+bräunliche Farbe (MetHb entsteht, weil Natriumazid die Katalase hemmt,
+welche eigentlich das Wasserstoffperoxid abbaut)
+C: Blut + Natriumazid
+keine Veränderung, das Blut bleibt rot, weil wir kein Wasserstoffperoxid haben,
+welches MetHb entstehen lässt. Das Natriumazid hemmt also die Katalase, die aber gar nichts abbauen
+muss.
+Was ist Katalase
+Katalase ist ein Enzym, welches Wasserstoffperoxid zu O2 und H2O spaltet und somit dieses abbaut. So
+entsteht nicht mehr als 2% MetHb in unserem Körper, was wichtig ist, weil MetHb kein O2 binden kann.
+Warum nimmt man im Experiment Citrat beim Pferdecitratblut
+Citrat ist ein Antikoagulans, weil es das Calcium bindet, welches eigentlich essentiell ist für die
+Blutgerinnungskaskade. Es verhinder somit die Blutgerinnung in unserem Versuch.
+Von wo kommen die Phospholipide beim Reagenzglas A und wie funktioniert dies
+Da wir die Erythrozyten platzen lassen bzw. lysieren werden die Plasmamembranlipide also die
+Phospholipide frei und schwimmen dann in unsere Lösung herum.
+Wie ist Hämoglobin aufgebaut, was bindet es und wie sieht es aus, wenn es oxidiert
+Hb ist es globuläres, tetrameres Protein (4 UE), bei dem jeder Untereinheit aus einem Proteinanteil (Globin)
+und einen Nicht-Protein-Anteil
+prostetische Gruppe (nicht kovalent gebunden):
+Proteinanteil: 2
+- und 2
+-Ketten besteht (98%) oder aus 2
+- und 2
+-Ketten (2%).
+Nicht-Proteinanteil: Porphyrinring, welches aus 4 Pyrrolringen besteht. In der Mitte kann Eisen binden. 4
+Koordinationsstellen mit den Stickstoffen von den Pyrrolringen, 1 Bindung mit dem proximalen Histidin
+(Imidazolring) und die 6. Bindung ist das Fe2+ mit dem Sauerstoff verbunden (welches wiederum mit einem
+distalen Histidin eine Wasserstoffbrücke bildet).
+Wichtig: Fe2+ kann nur in reduzierten Zustand Sauerstoff binden, nicht als oxidiertes Fe3+
+Bei
+Desoxyhämoglobin bleibt die 6. Koordinationsstelle demnach frei.
+Wenn Sauerstoff bindet, bringt es die Elektronen vom Eisen von einem Highspin in einen Lowspin Zustand,
+wodurch der Radius des Eisens kleiner wird und er sich in den Porphyrinring schieben kann. Dadurch
+wechselt das Hb von der Tense (T)- Form in die Relaxed (R)-Form und das Globin wird lockerer und es kann
+mehr Sauerstoff binden (O2-Affinität steigt). Dies ist die kooperative Bindung.
+Zeichnen Sie mir bitte die Absorptionen von Oxy-Hb und Desoxy-Hb auf.
+32
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Warum ist Hämoglobin rot
+Hb ist rot, weil es ja 4 Porphyrinringe hat, welche ein grosses konjugiertes
+-Elektronen System aufweisen,
+somit können viele Elektronen durch Licht erregt werden und wieder auf ihr ursprüngliches Niveau
+zurückfallen. Es absorbiert zu einem bei
+400nm (Soret Bande) im blauen Bereich (wird orange) und in
+unserem sichtbaren Spektrum im grünen Bereich etwa bei 550nm und 575nm (charakteristische 2 Peaks)
+(wird rot). Das rote Licht wird kaum absorbiert vom Hb. Deshalb erscheint Hb orange-rötlich.
+Chlorophyll erscheint grün. Wo müsste dieses absorbieren
+Bei der Komplementärfarbe, was rot ist.
+- Rot
+grün (Merkhilfe: Weihnachten)
+- Orange
+Blau (Merkhilfe: Sonnenuntergang)
+- Gelb
+Lila (Merkhilfe: Sonnenblumen
+Lavendel auf dem Feld)
+Was ist das Globin des Hb
+Das Globin ist der Proteinanteil des Hb aus 4 Polypeptidketten: 2
+- und 2
+-Ketten besteht oder in nur 2%
+sind es 2
+- und 2
+-Ketten. Die Ketten bilden zusammen eine hydrophobe Tasche für die Häm-Gruppe
+(Nicht-Protein-Anteil).
+Was ist der Blutpuffer und wie funktioniert er
+- 75% Bicarbonat-Puffer: CO2 + H2O
+HCO3
+- + H+
+, wenn viele Protonen frei werden, bindet
+das Hydrogencarbonat es und es entstehen CO2 und H2O. Das CO2 wird anschliessend abgeatmet und
+das H2O wird Teil der Körperflüssigkeit.
+- 24% Proteinpuffer: verschiedene Plasmaproteine und Hämoglobin (je 12%) siehe unten genauere
+Erklärung.
+- 5% Natrium-Phosphat-Puffer: vor allem intrazellulär.
+Hb als Puffer: Im arbeitenden Muskel haben wir aufgrund der Elektronentransportkette ein Enstehen von
+relativ vielen Protonen. Dadurch sinkt der pH und ebenfalls die Affinität für Sauerstoff des Hb. Hb gibt also
+im arbeitenden Muskel die Sauerstoffmoleküle ab. Die desoxygenierte Hb Form (stärkere Base) hat eine
+höhere Affinität für Protonen, weil die Histidine nicht mehr Wasserstoffbrücken mit dem Sauerstoff bzw.
+Eisen eingehen. So können die N-Terminus und die Histidine besser protoniert werden.
+Auf was hat die Mikroumgebungsänderung einen Einfluss
+Die Mikroumgebung kann die pKs der Seitenketten verändern:
+33
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wo würde Histidin puffern
+Histidin puffert am besten um pH
+6 am stärksten (Lysin bei 10, Arginin bei 12).
+Der optimale Pufferbereich liegt ja immer bei pKs +/- 1.
+Was hat man beim Experiemt von MetHb gemacht
+Wir hatten 2 verschiedene Ausgangslagen:
+Reagenzglas 1: hämolysiertes Blut (sodass Hb frei liegt und mit Reagenzien reagieren kann)
+grösster Teil
+besteht aus Hb und nur ein kleiner Teil aus MetHb
+Reagenzglas 2: hämolysiertes Blut + Kaliumhexacyanoferrat (
+starkes Oxidationsmittel), welches
+gesamtes Hb zu MetHb oxidieren lässt (Fe2+
+Fe3+).
+Nun geben wir in beide Reagenzgläser das Kaliumcyanid, welches ein negativ geladenes Anion ist und an
+das Eisen (Fe3+) binden kann.
+Wir messen bei beide Reagenzgläsern vor und nach der Zugabe von Kaliumcyanid die Absorption bei 630nm
+(
+charakteristisch für MetHb). Wir erkennen, dass die Absorption, nach der Zugabe beides mal gesunken
+ist, weil das Cyanid-MetHb nicht mehr stark bei 630nm absorbiert.
+Mit der Formel: (A1-A2)/(B1-B2)
+können wir nun den prozentualen Anteil des MetHb berechnen
+- A1-A2
+wieviel MetHb im normalen Blut
+- B1-B2
+alles Hb ist hier MetHb, also ist es die Gesamtmenge an allen Hb-Formen
+Nebenbemerkung für unseren Versuch: wir haben einen MetHb Anteil von über 30% bekommen, was beim
+Menschen scho längst für Kopfschmerzen, Schwindel und Tachykardie führen kann. Unsere Blutprobe
+stand aber schon länger an der Luft, wodurch das Eisen eher oxidiert wurde und die Reduktase nicht mehr
+nachkam
+eine andere Umgebung hatte (da das Blut bzw. die Erythrozyten lysiert waren) und sie nicht mehr
+so gut arbeiten konnte.
+Was ist MetHb
+Es ist eine Form des Hämoglobins mit einer bräunlichen Farbe, weil es mehr im roten Bereich absorbiert.
+Anstelle eines Fe2+ wird es durch Oxidationsmittel wie das H2O2 (
+Wasserstoffperoxid) zu Fe3+ oxidiert und
+MetHb entsteht. In unserem Körper sollte es unter 2% betragen (bis 10% haben wir keine Symptome). Im
+Körper haben wir die MetHb-Reduktase, die schaut, dass dieses Maximum nicht überschritten wird.
+Wieso gibt es MetHb, wenn es nur in so kleinen Mengen im Körper vorkommt
+Weil immer ein kleiner des Hb oxidiert wird durch oxidative Substanzen in unserem Körper (freie Radikale,
+Medikamente etc.)
+Was ist ein Hämolysat
+Das ist Blut mit geplatzen Erythrozyten, sodass das Hb frei wird und mit Reagenzien reagieren kann.
+Wie lysieren die Erythrozyten
+Osmotisch: in einer hypotonen Lösung, strömt Wasser aufgrund des Gradienten in die Zelle hinein und
+lässt sie anschwellen, bis sie platzt.
+Detergenzien: z.B. Saponin lässt die Zellmembran auflösen.
+Mechanisch: Scherkräfte oder Zentrifugieren
+Enzymatisch: Enzyme z.B. Lysozyme
+34
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wo bindet das Kaliumcyanid im Häm
+Es bindet am Fe3+, weil es selbst ein negativ geladenes Anion ist. Deshalb blockiert es auch die
+Elektronentransportkette, weil es in der Cytochrom-c-Oxidase ein Fe3+ hat (
+inneres Ersticken).
+Zeichnen Sie mir die Reaktionsgleichung von Hb zu MetHb. Was gibt es für ein Produkt
+Was haben Sie im Experiment mit der Pufferwirkung von Hb gemacht
+Wir haben 2 unterschiedliche Proteine mit einer starken Säure (HCl, 0.2M
+Konzentration) titriert, um
+herauszufinden wie stark die Pufferkapazität der drei Proteinen ist. Zusätzlich haben wir reine NaCl-Lösung
+titriert, um die Titrationskurven mit der ohne Pufferung zu vergleichen.
+Pufferkapazität: beschreibt die Menge an Protonen, die bei 1 Liter Pufferlösung eine pH-Änderung von 1
+bewirken.
+Wir haben Hämoglobin, Serumalbumin und Immunglobuline in der Lösung so lange mit HCl titiriert, bis wird
+den pH 6.5-7.5 erreicht haben (physiologischer Bereich). Wir haben da geschaut wieviele Mikroliter wir an
+HCl dazugegeben haben. Es waren bei uns 300. Wir berechnen daraus, was die Menge der Säure war und
+Teile diese Menge durch das Startvolumen von 20ml. Wir wissen, dass die Pufferkapazität dann von Hb z.B.
+0.003 M ist.
+Nebenbemerkung: die Pufferkapazität ist im Körper 10x höher als 0.03M, weil wir bei allen Proteinen nur ein
+Zehntel der Konzentrationen in unserem Körper verwendet haben. Wir haben als Konzentration 0.23mM und
+nicht 2.3mM genommen. Dies war bei allen Proteinen der Fall
+Wie sieht die Kurve von Hämoglobin aus und was können sie darüber sagen (welcher Teil es Hb puffert
+im welchem pH Bereich)
+Also bei Hb puffert die Histidin Seitenkette sehr gut. Der
+Plateaubereich ist der Pufferbereich, wo das Histidin die
+Protonen besonders gut schluckt. Liegt bei pKs 6.8 +/- 1 also
+im pH Bereich von 6-8. Auf der Abbildung sieht man diesen
+Bereich ganz rechts, wo die Kurve immer flacher wird.
+35
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wieso ist die Titrationskurve von Hb nicht stufenförmig
+Es hat verschiedene Seitenketten, die in unterschiedlichen pH-Bereichen besser puffern.
+Wie nennt man die Reaktion die, die Katalse macht
+Und wie ändern sich die Oxidationszahlen
+Disproportionierungsreaktion: H2O2
+O2 + H2O
+Fe2+
+Fe3+
+Wird O2 oder H2O reduziert bzw. oxidiert
+O2 wurde oxidiert und H2O wurde reduziert.
+Warum brauchen wir die Katalse
+Um das starke Oxdiationsmittel H2O2 in unserem Körper abzubauen, da es sonst aus Hb zu viel MetHb
+herstellen würde.
+Wie entsteht H2O2
+Und in welchen Prozessen
+Wenn in unserem Körper spontan reaktive Sauerstoffspezies (
+ROS, wie Hyperoxidanion O2
+-) entstehen,
+dann wandelt die Superoxiddismutase diese in H2O2 um. Anschliessen kann diese durch die Gutathion-
+Reduktase oder durch die Katalse in Wasser und Sauerstoff abgebaut werden.
+Welche Varianten von Hämoglobin gibt es
+- OxyHb: Hb mit Sauerstoff (Fe2+)
+hellroten Farbe (arteriell)
+- DesoxyHb: Hb ohne Sauerstoff (Fe2+)
+blaue Farbe (venös)
+- MetHb: wenn Hb oxidiert wurde (Fe3+)
+bräunliche Farbe (absorbiert mehr rot)
+gefährlich, weil es kein
+Sauerstoff binden und kann und bei seiner Oxidation reaktive Sauerstoffradikale entstehen.
+Normalerweise unter 2%, ab 10% kommen Kopfschmerzen, Tachykardien, Schwindel, Zyanose.
+- CO-Hb: Kohlemonoxid bindet 200x affiner als O2 an Eisen (Fe2+)
+rosa Farbe (ab 1% in der Luft bereits
+tödlich
+z.B. bei Bränden)
+- Cyanid-MetHb: Cyanidion (CN-) bindet mit seiner negativen Ladung an Fe3+ (an Fe2+ bindet es kaum)
+hohe Toxizität somit nicht, dass es Eisen im Häm bindet, sondern den 4. Komplex der
+Sauerstofftransportkette (Cytochrom-C-Oxidase)
+Wie sieht die Hämgruppe aus und wie nennt man sie noch
+Porphyrinring mit 4 Pyrrolringen mit einem zentralen Eisenatomen, welche 4x mit den Stickstoffen, der
+Pyrrolringen eine Bindung eingeht, 1x mit dem proximalen Histidin der Polypeptidkette und 1x mit dem
+Sauerstoff (welches ebenfalls eine Wasserstoffbrücke mit dem distalen Histidin eingeht).
+Was bedeutet das proximale und distale Histidin
+Proximales Histidin: welches direkt an Fe2+ koordiniert (5. Koordinationsstelle).
+Distale Histidin: liegt auf der gegenüberliegenden Seite und stabilisiert das gebundene O2 mit einer
+Wasserstoffbrücke.
+Was entsteht, wenn O2 eine Bindung mit dem Eisen eingeht
+Es entsteht ein Oxyhäm-Komplex, bei dem das Eisen-Sauerstoff-System als Fe²
+beschrieben werden kann. Der gebundene Sauerstoff besitzt dabei Radikalcharakter.
+36
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Nach der Bindung von Sauerstoff haben wir ein Sauerstoffradikal, wie entseht nun H2O2 daraus
+Was
+macht die Superoxid-Dismutase
+Es reagiert einfach mit Protonen aus dem Cytosol.
+Wieso kommt es im Experiment mit dem Pferdecitratblut zu einer Schaumbildung
+Durch den Sauerstoff, welcher entsteht, und die Phosphoslipide, welche frei im Hämolysat durch die Lyse
+herumschwimmen (weil die Zellmembran der Erythrozyten ja zerstört wurde).
+Würde sich Blasen bilden, wenn die Erythrozyten intakt wären
+Nein natürlich nicht, da dann die Katalase das H2O2 nicht zerlegen könnte, da sie nicht in der Lösung ist,
+sondern im Erythrozyten drin.
+Was hat Kaliumhexacyanoferrat gemacht
+Starkes Oxidationsmittel
+oxidiert alles Fe2+ zu Fe3+. Wir haben dann also anstatt 2% MetHb, fast 100%
+MetHb und die Absorption nimmt bei 630nm stark zu.
+Wie entsteht MetHb im Körper
+Durch spontane Oxidation, weil unseren Erythrozyten immer viel O2 vorhanden ist oder durch reaktiven
+Sauerstoffspezies (
+ROS).
+Wie verändert sich das Histidin je nach Mikroumgebung
+Es ist ja eine basische Aminosäure:
+- steigt der pKs, wenn es eine sehr polare oder saure Umgebung ist.
+- sinkt der pKs, wenn es eine unpolare oder basische Umgebung ist.
+Nennen Sie die basischen und säuren Aminosäuren mit den jeweiligen pKs-Werten.
+o Aspartat und Glutamat: ca. 3
+o Histidin: ca. 6
+o Lysin: ca. 10
+o Arginin: ca. 11
+Wieso ist Hämoglobin so ein guter Puffer
+Hb ist ein super Puffer, weil er im physiologischen Bereich um 6.5-7.5 puffert, da er viele Histidin
+Seitenketten besitzt, der pKs von Histidin ist ca. bei 6.
+Wozu braucht man das Wasser beim Experiment von MetHb
+Weil es ein hypotones Lösungsmittel braucht, um so die Erythozyten lysieren.
+Welcher Teil des Hämoglobins absorbiert im sichtbaren Bereich und welche Farbe ist das bei 400nm
+Es absorbiert der Porphyrinring, da er ein ausgeprägtes konjugiertes pi-Elektronensystem besitzt. Sein
+Absorptionsmaximum ist unter 400nm bei der Soret-Bande (Absorption von violettem Licht) und zusätzlich
+absprbiert es im sichtbaren Bereich ca. bei 550nm (Absorption von grünem Licht). Da praktisch kein rotes
+Licht absorbiert wird. Erscheint das Hb rot.
+37
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Inwiefern ist das Natriumazid toxisch
+Es besitzt eine negative Ladung (N3-) und diese würde schnell an das Fe3+ binden im Cytochrom-C-Oxidase-
+Komplex in der Atmungskette.
+Was absorbiert auf molekularer Ebene bei OxyHb anders als bei MetHb
+MetHb absorbiert auch auf bei der Soret-Bande, aber aufgrund des oxidierten Eisens gibt es eine stärkere
+Wechselwirkung zwischen dem Porphyrin-Ring und dem Eisen und das Absorptionsspektrum verschiebt
+sich. Das MetHb hat eines von seinen Absorptionsmaxima bei 630nm (Cyanid-MetHb hat das z.B. nicht).
+Wie inhibiert der Inhibitor nun die Katalse
+Das Natriumazid bindet am Eisen im Häm (Fe3+) und somit ist die Bindungsstelle für H2O2 blockiert.
+Aus was besteht die Katalse alles
+Sie ist ein Hämprotein mit 4 Untereinheiten und jede Untereinheit hat eine Hämgruppe und somit ein
+Porphyrinring. Es nutzt sein eigenes Fe3+ Eisen im aktiven Zentrum, um H2O2 zu H2O und O2 zu
+disproportionieren.
+Was ist H2O2 und O2
+-
+H2O2: Wasserstoffperoxid und ein starkes Oxidationsmittel (z.B. Hb
+MetHb).
+O2
+-: Hyperoxidanion, ein Sauerstoffradikal, welches sehr reaktiv und toxisch ist.
+Was bedeutet allgemein Absorption
+Aufnahme von Lichtenergie durch ein Molekül, wodurch seine Valenzelektronen in einen höheren
+Energiezsutand übergehen. Durch den Rückfall der Elektronen wird dann Licht wieder frei (in der
+Komplementärfarbe).
+Was sind
+-Elektronen
+Entstehen durch seitliche Überlappung von p-Orbitalen und sie sind delokalisiert und deshalb gut für die
+Lichtabsorption geeignet.
+Mit welcher Bindungsart ist das Eisen im Häm gebunden und welche Bindungsstellen gibt es alles
+- 4 Bindungssstellen: Stickstoffatome des Porphyrinrings
+- 1 Bindungsstelle: proximalen Histidin
+- 1 Bindungsstelle: Ligand z.B. O2
+Insgesamat also 6 koordinative Bindungen: dies sind Metall-Liganden-Bindungen.
+Wo hat es
+-Elektronen
+Bei den konjugierten Doppelbindungen wie z.B. im Porphyrinrings des Hb.
+Was ist das für ein Licht, welches wir im Photometer haben und wie entsteht das
+Monochromatisches Licht aus z.B. Wolfram- oder Deuteriumlampe, welche polychromatisches Licht
+aussendet, aber durch ein Prisma oder Gitter zu monochromatischem Licht gefiltert wird.
+38
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was ist, wenn die Absorption gleich 1 und was, wenn gleich 2 ist
+Wenn die Absorption 2 ist, wird 1% des Lichts durchgelassen, 99% absorbiert.
+Kann die Absorption über 1 sein
+Ja die Absoprtion kann gegen unendlich gehen.
+Absorbiert Hämoglobin auch bei 200-400nm
+Ja bei 205nm absorbieren die Peptidbindungen und bei ca. 400nm ist die Soret-Bande und der Porphyrinring
+absorbiert.
+Wie funktioniert die Pulsoxymetrie
+Man misst die Absorptionen bei mindestens 12 Wellenlängen und setzt diese in Relation zueinander, da
+OxyHb und DesoxyHb unterschiedlich binden.
+Wieso geht die Kurve von His von unten nach oben und die von HB von oben nach unten
+Weil wir bei Histidin HCl in der Lösung hatten und NaOH dazu titriert haben (pH steigt), während es bei Hb
+umgekehrt war und HCl dazu titriert wird und der pH immer mehr abnimmt.
+Was ist die Pufferkapazität
+Protonemenge, welche bei 1 Liter Pufferlösungen einen pH-Wert von 1 bewirken kann.
+Wie kann man die Absorption eines Moleküls herausfinden
+Man gibt das Molekül in einem Photometer und misst die Absoprtion. Das Molekül absorbiert Licht bei einer
+bestimmten Wellenlänge. Durch das Lambert-Beer-Gesetz kann man dann die Konzentrationen
+bestimmen.
+Wir erkennt man an der Kurve, dass ein Molekül kooperativ binden
+Sigmoidale Kurve wie bei Hämoglobin.
+Wieso ist das Hb beim Experiment automatisch OxyHb
+Wir haben unser Blut an der Luft, welches einen Partialdruck von 160mmHg hat, dieser Druck ist so stark,
+dass wir davon ausgehen können, dass praktisch alle Hb oxydiert sind. In der Lunge haben wir ja einen
+Sauerstoffpartialdruck von 100mmHg und da sind bereits 98% des Hbs gesättigt.
+Was kann ausser dem Sauerstoff sonst noch an das Häm binden
+Kohlenstoffmonoxid (CO), Stickstoffmonoxid (NO) oder Azid (N3- beim Natriumazid).
+Beim Experiment mit dem Pferdecitratblut: woher kommt die Katalse
+Wir geben sie ja nicht hinzu
+Die Katalse ist ein enzymatisches Hämprotein, welches natürlich in den Erythrozyten vorkommt und wir
+deshalb nicht dazugeben müssen.
+39
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Erklären Sie die Photometrie.
+Photometrie misst die Absorption von Licht durch eine Lösung. Eine Lichtquelle erzeugt polychromatisches
+Licht, welches in einem Monochromator in monochromatisches Licht umgewandelt wird. Ein Detektor
+misst die Lichtintensität des durchgelassenen Lichts (I). Die Anfangsintensität wird I0 genannt. Die
+Transmission berechnet man durch I/I0 und die Absorption durch log (I0/I).
+Was ist die physiologische Konzentration von MetHb
+Es macht nur circa 2% vom gesamten Hb aus.
+Wieso absorbiert Hb bei höheren Wellenlängen als ein Phenyl-Ring
+Es hat mehr konjugierte Doppelbindungen im Porphyrinring
+niedrigere Energie für Elektronenübergänge
+längere Wellenbereiche.
+Was sind die Konsequenzen von zu viel MetHb im Körper und wie wehrt sich der Körper dagegen
+Weniger Sauerstofftransport und Entstehung von Sauerstoffradikale.
+Wir haben eine MetHb-Reduktase, welche MetHb wieder zu Hb reduziert und Glutathion welches freie
+Sauerstoffradikale entfernt.
+Was passiert vom GTH zum GSSG
+Und was hat das für einen Zusammenhang mit MetHb
+Bei der Entstehung von MetHb entsteht ein Sauerstoffradikal (O2
+-). 2 O2
+- werden durch die Superoxid-
+Dismutase zu Wasserstoffperoxid (H2O2). Dieses wird dann durch die Glutathion-Reduktase oder Katalse
+abgebaut. Das Glutathion (reduzierte Form) wird dabei zu GSSG (oxidiertes Glutathion). Das oxdidierte
+Glutathion wird durch die Glutathion-Reduktase zurück reduziert.
+Haben wir Glutathion in den Erythrozyten
+Ja, es ist ein wichtigstes Antioxidans und schützt Hb vor Oxidation zu MetHb.
+Welche beide Formen gibt es vom Hb und welches puffert besser
+Das Desoxy-Hb puffert besser, weil es ohne den Sauerstoff freie Histidin-Seitenketten hat, welche die
+Protonen gut aufnehmen können.
+Für was hat es Puffer beim Experiment mit der Katalse
+Hält den pH stabil, damit die Katalse optimal arbeiten kann (optimaler Bereich zwischen pH 7-8)
+Für was hat man das Reagenzglas indem nicht passiert mit dem MetHb
+Als Kontrolle, dass ohne ein Oxidationsmittel wie das H2O2 auch nichts passiert und das Hb rot bleibt.
+Wo entsteht das Hydrogenperoxid
+Ist dasselbe wie Wasserstoffperoxid (H2O2). Entsteht als Nebenprodukt bei der Zellatmung.
+Zeichnen Sie das Superoxidanion. Wo im Körper entsteht dies
+Bei welchen Partialdrücken ändert sich die Sauerstoffbindungskurve stark von Hb
+Bei einem Partialdruck von 25mmHg wie z.B. in unserem Gewebe, dort steigt die Sauerstoffabgabe stark.
+40
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wie funktioniert die positive Kooperativität
+Bindet ein Sauerstoff an das Hämoglobin steigt die Sauerstoffaffinität und das nächste Sauerstoffmolekül
+wird noch besser binden.
+Wo puffert Hb am besten
+Im physiologischen Bereich von 7-7.4.
+Wo kommt Hb vor
+Kommt in den Erythrozyten des Blutes vor (rote Blutkörperchen).
+Welches ist der beste Puffer
+Hydrogencarbonat-Puffer
+Erkläre den Bohr Effekt.
+Wenn eine erhöhte CO2 Konzentration vorliegt (im Gewebe bei Muskelaktivität), dann sinkt der pH und die
+Sauerstoffaffinität sinkt und Hb gibt O2 leicht an das Gewebe ab. Desoxy-Hb kann dann die Protonen
+aufnehmen und wirkt somit als Puffer.
+Welche Aminosäuren sind in Glutathion enthalten
+Glutamat, Cystein und Glycin
+Wie oxidiert das Kaliumhexacyanoferrat das Eisen
+Es oxidiert das Fe2+
+Es nimmt somit ein Elektron des Eisens auf (enthält selber Eisen welches positiv
+geladen ist und deshalb Elektronen anzieht).
+Was müsste man bei einer Cyanid Vergiftung einem Patienten geben
+- Nitrit: bildet MetHb und das bindet das Cyanid
+- Thiosulfat: wandelt Cyanid in weniger giftiges Thiocyanat um
+Was transportiert Albumin
+Fettsäuren, Bilirubin, Hormone (z.B. Thyroxin), Medikamente und wichtig für die Aufrechterhaltung des
+kolloidosmotischen Druckes.
+Was ist der Unterschied zwischen Oxygenase, Carboxylase und Kinase
+- Oxygenase: Sauerstoff wird eingebaut
+- Carboxylase: Kohlenstoffdioxid wird eingebaut
+- Kinase: überträgt eine Phosphatgruppe auf das Molekül
+Ist die Katalse ein schnelles Enzym
+Ja, extrem schnell. Deshalb ist es wichtig, dass wir im Experiment zuerst das Natriumazid zuzugeben, weil
+sonst die Katalse schon das ganze H2O2 umgewandelt hätte.
+Welche Moleküle haben sonst noch eine Häm-Gruppe
+Cytochrom-C, Peroxidasen, Myoglobin, Katalse
+Was ist Cytochrom C und wo kommt es vor
+Ein kleines Häm-Protein im 4. Komplex der Elektronentransportkette in der inneren
+Mitochondrienmembran.
+41
+aAU
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was ist der terminale Elektronenakzeptor
+O2 nimmt am Ende die Elektronen auf und wird zu H2O.
+Wieso eignet sich Myoglobin nicht für der Sauerstofftransport
+Weil er eine starke Sauerstoffaffinität hat und Sauerstoff sehr schnell bei tiefem pO2 bindet. Er würde im
+Gewebe den Sauerstoff nicht abgeben, weil es dann immernoch zu 91% gesättigt wäre. Es dient besser als
+Sauerstoffspeicher im Muskel.
+Wie kann man die Sauerstoff Abgabe verbessern
+Man möchte eine Rechtsverschiebung der Kurve:
+- Bohr Effekt: pH Senkung (mehr H+)
+- Temperaturerhöhung
+- Mehr 2-3-BPG
+- Mehr CO2
+Wie verbessern die Protonen die Sauerstoffabgabe
+Protonen binden an das desoxygenierte Hb (v.a. Histidinreste, die nun frei sind) und stabiliseren so den T-
+Zustand (
+niedrigere Affinität).
+Was ist ein Puffer und wozu dient er
+Substanz, welche pH-Änderung durch Zugabe von Säure oder Base verhindern und den pH stabil halten.
+Hat der pH einen Einfluss auf die Pufferwirkung
+Ja, weil ein Puffer wirkt am besten um seinen pKs-Werte herum.
+Was hatte Hämoglobin am Anfang einen pH-Wert von 11
+Die Pufferwirkung ist da noch sehr gering: Hb bzw. Histidin des Hbs ist da noch stark deprotoniert.
+Wieso puffert Album und igG schlechter als Hämoglobin
+Weil es weniger protonierbare Gruppen nahe dem physiologischen pH hat.
+Was ist eine prosthetische Gruppe
+Ein Nicht-Protein-Anteil, welches jedoch kovalent an ein Protein gebunden ist und unbedingt wichtig für
+seine Funktion ist.
+Zeichnen Sie Histidin.
+Was ist an der 6. Bindungsstelle im Häm
+Der Sauerstoff, welcher selbst noch über eine Wasserstoffbrücke mit dem distalen Histidin stabilsiert wird.
+Es kann natürlich auch anderen Stoffe daran binden wie z.B. CO bei Kohlenstoffmonoxid-Vergiftungen.
+42
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was sind Detergenzien
+Amphiphile Moleküle, welche hydrophilen und hydrophoben Teil haben und somit Protein-Lipid-
+Interaktionen zerstören.
+Was bedeuten die Kreuzungen bei den Absorptionskurven von DesoxyHb und OxyHb
+Muss man diese
+mit dem Photometer messen damit man einen Unterschied sieht
+Man nennt diese Punkt isobestischer Punkt, wo beiden Hb-Formen die gleiche Absorption messen. Bei
+dieser Wellenlänge ändert sich die Absorption nicht, egal wieviel Sauerstoff gebunden ist.
+Würde das Hämoglobin ohne Häm überhaupt Licht absorbieren bzw. welche Farbe hätte es
+Es würde durch die Peptidbindungen noch bei 205nm absorbieren (UV-Bereich). Das liegt aber im Bereich
+wo es nicht sichtbar für unser Auge wäre und das Hb wäre für uns farblos.
+Warum puffert Hb über den ganzen pH-Bereich gut
+Viele Histidinreste mit einem pKs nahe am physiologischen Bereich.
+Wo kommt Natriumazid vor
+Konservierungsmittel: es ist bakteriostatisch.
+Was kann im menschlichen Körper ausser Eisen noch oxidiert werden
+Kupfer, Schwefelgruppen, DNA, NADH
+Unterschied Peptid- und Esterbindung
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Proteinreinigung
+Was wurde im Versuch Ionenaustauschchromatographie gemacht und was passiert
+Das Experiment wird bei einem konstanten pH von 7 durchgeführt. Im Versuch haben wir als Säulenmaterial
+Carboxymethylcellulose (pKs
+deprotoniert
+ist negativ geladen und bindet positive
+Kationen).
+Wir lassen unser Proteingemisch mit Cytochrom C (IEP
+positiv geladen) und Dextranblau (IEP
+neutral) durchlaufen.
+Da unsere Säule nur positiv geladene Moleküle bindet, wird das Dextranblau relativ schnell mit dem
+Tiefsalzpuffer (Natriumphosphatpuffer) ausgespült und wir sehen in den Gläsern mit zunehmender
+Spülung eine immer heller werdende blaue Farbe.
+Das Cytochrom C bindet jedoch so stark, dass wir nun mit einem Hochsalzpuffer (Natriumphosphatpuffer
++ Natriumchlorid) spülen müssen. Das positiv geladene Natrium konkurriert um die negative Bindungsstelle
+an der Säule mit dem Cytochrom C. Dieses wird nun auch nach und nach ausgewaschen (erkennbar an der
+roten Farbe). Nebenbemerkung: das Chlorid aus dem Hochsalzpuffer läuft wie das Dextranblau einfach
+durch, weil negativ und negativ sich nicht binden.
+Was könnte man für Methoden anwenden, wenn viele Proteine in einem Gemisch sind
+- Affinitätschromatografie
+- Ionenaustauschchromatographie
+- Gelfiltration
+- Dialyse
+Können sie mir erklären, was die Affinitätschromatografie ist
+Bei der Affinitätschromatographie nutzen wir die Spezifität eines Proteins, um an ein Molekül zu binden.
+Man nutzt dieses Molekül und bindet es an die Säule, durch das das Proteingemisch durchlaufen wird. Das
+gesuchte Protein wird an seinen Liganden binden und die restlichen Proteine durchlaufen. Am Ende spülen
+wir unser gewolltes Protein mit einer löslichen Form des Liganden aus (zieht Protein mit sich) oder wir
+ändern die Bedingungen, dass die Bindungsaffinität gesenkt wird und das Protein sich vom Liganden ablöst.
+Was ist der Unterschied zwischen Tiefsalz- und Hochsalzpuffer
+- Tiefsalzpuffer: Natriumphosphatpuffer
+geringe Salzkonzentration, Ionenstärke ist niedrig
+wenig
+freie Ionen im Puffer und es gibt keine Konkurrenz für die Säulenbindung
+- Hochsalzpuffer: Natriumphosphatpuffer + Natriumchlorid
+höhere Salzkonzentration
+Salzionen
+konkurrieren mit den Proteinen um die Bindung an der Säule
+Proteine eluieren.
+Erklären Sie mal, was Cytochrom C und Dextranblau genau ist.
+Cytochrom C: ein Protein, welches zu den Hämproteinen gehört und wichtig ist in der
+Elektronentransportkette in der inneren Mitochondrienmembran, weil es Elektronen vom Komplex 3 zu
+Komplex 4 bringt. Aufgrund des Häms hat es eine rötliche Farbe.
+Dextranblau: synthetisches, farbiges Polysaccharid, welches sehr gross ist.
+Erstellen sie ein Elutionsprofil von Dextranblau und Cytochrom C.
+44
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Warum binden Cytochrom C und Dextranblau unterschiedlich
+Der IEP von Cytochrom C ist bei 10 und der von Dextranblau bei 7. Bei unserem Experiment haben wir einen
+pH von 7, deshalb ist das Cytochrom C dann positiv geladen, weil sein IEP höher ist als der pH und das
+Dextranblau ist neutral geladen und bindet nicht an die Säule, weil es keine Ladung trägt (IEP
+pH).
+An was bindet Cytochrom C
+Bei einem pH von unter 10 bindet es an einen Kationenaustauscher (sprich an negative Ladungen an der
+Säule) und bei einem pH von über 10 bindet es an einen Anionenaustauscher (sprich an positive Ladungen
+an der Säule).
+Was könnte man sonst machen, um die beiden Stoffe von der stationären Phase zu lösen
+Wir könnten eine Gelfiltration machen, weil das Cytochrom C ein kleines Protein ist und in länger in den
+Poren bleiben würde und das Dextranblau ist ein grosses Protein (ca. 100x grösser) und würde direkt
+eluieren.
+In welche Richtung müsste man den pH verändern, um die Stoffe zu lösen
+Um beispielweise Cytochrom C zu lösen, müssten wir den pH ändern, bis er oberhalb des IEP von 10 liegt,
+sodass Cytochrom C negativ geladen ist und es nicht mehr an den Kationenaustauscher (negative
+Ladungen an der Säule) binden kann.
+Welche AS sind, denn protoniert bei pH 7 im Cytochrom C
+Die basischen Aminosäuren Histidin, Lysin und Arginin
+sie haben alle einen pKs oberhalb von 7 und wenn
+pKs
+pH dann ist die Seitenkette protoniert und trägt somit eine positive Ladung.
+Wie sieht einen Ionenaustauschchromatographie aus
+Zeichnen Sie auf.
+Wie sieht die stationäre Phase aus und wo ist sie
+Es ist meist eine Gel- oder Polymermatrix: Agarpse, Dextran, Sephadex, Cellulose, Polyacrylamidgele
+meist sind es Zuckerpolymere (
+Polysaccharide).
+Welche weiteren Arten kennen sie noch, um Proteine zu trennen
+1. 2. 3. Dialyse: Trennung nach Grösse durch eine semipermeable Membran
+Chromatographie: Ionenchromatographie, Affinitätschromatographie, Gelfiltration
+Trennung nach
+Ladung, Grösse, Affinität und isoelektrischem Punkt des Proteins
+Fällungen: Hitze, organische Lösungsmittel, Säuren, Salze, isoelektrischen Punkt
+Wie heisst ein Salz, dass Salting out macht
+Geben sie ein Beispiel.
+Das bedeutet, dass ein Salz das Wasser (Hydrathülle) eines Proteins entzieht, weil die Salzionen (oft
+Ammoniumsulfate, weil hohe Konzentrationen möglich sind, da es sich sehr gut löst) mit den Proteinen um
+das Wasser konkurrieren. Es braucht hier hohe Salzkonzentrationen, sonst
+Salting in
+-Effekt.
+45
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Warum nimmt man Ammoniumsulfat und nicht NaCl, um Proteine auszufällen
+Es ist sehr gut löslich und kann somit hohe Konzentration erreichen, welche wir für den
+Salting Out
+brauchen. Es ist gut steuerbar und wir können die Proteine stufenweisen ausfallen lassen und es kommt zu
+keiner Denaturierung. Beim NaCl können Proteine schneller denaturieren.
+Welche Arten von Chromatographien kennen Sie noch
+- Ionenaustauschchromatographie
+- Affinitätschromatographie
+- Gelfiltration
+- (Interaktionschromatographie)
+- (Metallchelat-Chromatographie)
+Wie funktioniert die Gelfiltration
+1. 2. Eine Säule mit Kügelchen (Durchmesser 0.1mm), welche porös sind (Lochgrösse wählbar).
+Wir lassen unser Proteingemisch durchlaufen und trennen die Proteine nach ihrer Grösse auf, indem
+wir mit einem Puffer durchwaschen:
+- Kleine Moleküle laufen in die Poren und haben länger, bis sie unten rauskommen
+haben am
+längsten (
+Totalvolumen).
+- Grosse Moleküle kommen nicht in die Poren und quetschen sich zwischen den Kügelchen hindurch
+und kommen als erstes unten an (
+Totvolumen).
+am Ende können wir dann ein Elutionsprofil davon erstellen.
+Was ist der Unterschied zwischen der Kationen- und Anionenaustauschchromatographie
+- Kationenaustauschchromatographie: positive geladene Kationen binden an die negativ geladene
+Säule
+- Anionenaustauschchromatographie: negative geladene Anionen binden an die positiv geladene
+Säule
+Zeichnen Sie mir einen Carboxymethylgruppe.
+Was würde passieren, wenn wir das Experiment 3 (Ionenaustauschchromatographie) bei pH 10
+durchführen würden
+Cytochrom C wäre dann ebenfalls neutral geladen und würde rausgewaschen werden, Dextranblau bleibt
+ebenfalls weiterhin negativ. Sie würden also beide keine Bindung mit der Säule eingehen.
+Was ist pKs und was ist IEP
+isoelektrischer Punkt: beschreibt den pH, bei dem die Nettoladungen des Protein 0 ergibt, weil
+sich die positiven und negativen Ladungen ausgleichen
+Molekül ist elektrisch neutral
+o pKs
+Säurekonstante: beschreibt den pH, bei dem die ionisierbaren Gruppen des Proteins zu 50%
+protoniert und zu 50% deprotoniert ist.
+Haben alle Aminosäuren den gleichen IEP
+Nein, jede Aminosäure hat ihren eigenen IEP.
+46
+aAF
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Können Sie einige AS aufzählen mit einem basischen und mit einem sauren pKs
+Basischer pKs:
+- Histidin: 6
+- Lysin: 10
+- Arginin: 11
+Sauren pKs:
+- Glutamat: 3
+- Aspartat: 3
+- Cystein: 5
+- Methionin: 6
+Kann man den IEP von Proteinen berechnen
+Wie verändert sich der IEP von Arginin in einer unpolaren Umgebung
+Es ist eine basische Aminosäure: in einer unpolaren Umgebung würde der pKs sinken.
+Was würde mit der Kurve passieren, wenn ich statt 10ml von Dextranblau, 20ml hinzugeben würde
+Und was würde mit Cytochrom C passieren
+Dextranblau: der Peak wäre breiter und höher
+da ich die doppelte Menge dazugebe
+Cytochrom C: bleibt glaube ich keine Änderung (bin mir jedoch nicht ganz sicher)
+Welche Ionen konkurrieren mit dem Dextranblau bzw. Cytochrom C
+In unserem Fall alle Kationen in unserem Puffer, nämlich Natrium (Na+
+bindet an Anionen an der Säule).
+Wieso reinigt man Proteine überhaupt
+- Funktionsanalysen
+was ist die AS-Sequenz und wie beeinflusst sie Konformation und Funktion
+des Proteins
+- Herstellung von Medikamenten
+- Funktionstests z.B. Enzymaktivität oder an welche Substrate das Protein genau bindet
+Wieso haben Aminosäuren eine Ladung
+Weil ihr N-Terminus (-NH2) und ihr C-Terminus (-COOH) bei unterschiedlichen pH protoniert oder
+deprotoniert werden können und somit Ladungen bekommen. Zudem haben sie meist Seitenkette, welche
+ebenfalls ionisierbare Gruppen tragen.
+pH
+deprotoniert
+pH
+protoniert
+47
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Zeichnen Sie mir eine Aminosäure und zeigen sie die COOH- und NH2-Gruppe und wie diese protoniert
+und deprotoniert sein können.
+Welche Farbe haben andere Proteine
+Reine Proteine sind farblos. Die Farbe, die sie teilweise haben stammen nur durch die prosthetischen
+Gruppen oder die Cofaktoren.
+Eine prosthetische Gruppe ist eine Untergruppe von Cofaktoren, die kovalent (fest) gebunden sind,
+während z.B. Coenzyme locker gebunden sind.
+Was macht Ammoniumsulfat und wie macht es dies
+Ammoniumsulfat dient zur Proteinfällung (
+Salting Out
+). Sie binden Wasser sehr stark und somit verlieren
+die Proteine ihre Hydrathülle. Hydrophobe Wechselwirkungen zwischen den Proteinen nehmen zu, die
+Proteine aggregieren und fallen ohne Denaturieren aus.
+Man nutzt dies als schonende Methode zur Proteinreinigung, da unterschiedliche Proteine bei
+unterschiedlichen Salzkonzentrationen ausfallen. Das Protein bleibt somit funktionell stabil.
+Was ist das Ziel der Ausfällung
+Ziel der Ausfällung ist es Proteine abzutrennen, anzureichern oder zu reinigen. Sie werden selektiv aus der
+Lösung entfernt.
+Wieso sind gewisse Reagenzgläser trüb
+Ein Reaktionsgemisch ist trüb, wenn unlösliche oder aggregierte Teilchen enthalten ist, beispielsweise bei
+einer Proteinaggregation oder -ausfällung. Trübung entsteht durch die Partikel, die Licht streuen und nicht
+vollständig gelöst sind.
+Was macht Trichloressigsäure
+Eine sehr starke Säure, welche Seitenketten von Proteinen protoniert und diese somit einen Ladungsverlust
+haben. Dadurch werden ionischen Wechselwirkungen und H-Brücken zerstört und es kommt zu einer
+Denaturierung der Proteine (
+Entfaltung). Hydrophobe Seitenketten kommen nach aussen und aggregieren
+und die Proteine fallen irreversibel aus.
+Was ist der hydrophobe Effekt
+Beschreibt die Tendenz von unpolaren Gruppen, sich in wässriger Lösung zusammenzulagern. Das Wasser
+würde um hydrophobe Teile Käfige bilden und ist in der Translation und Rotation eingeschränkt (
+niedrigere
+Entropie). Wenn die hydrophoben Anteile nun nach innen zeigen und nicht mit dem Wasser in Kontakt sind
+(z.B. im Protein oder Mizelle), dann bildet sich kein Käfig mehr aus und das Wasser hat mehr Möglichkeiten
+zu rotieren und H-Brücken untereinander auszubilden (
+Entropiezunahme).
+Wo findet man hydrophobe Seitenketten eines Proteins i.d.R. vor
+Sie befinden sich meist im Innern des Proteins also im Kern, weil das Wasser sich sonst stark geordnet um
+sie anlagern würde (
+hydrophober Effekt). Wir wollen aber einen Entropiegewinn.
+48
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wie fallen Proteine in organischen Lösungsmitteln aus
+Organische Lösungsmittel (z.B. Ethanol, Aceton) reduzieren die Polarität des Lösungsmittels, da sie selbst
+unpolar sind. Sie senken die Dielektritationskonstante (
+wie stark ein Medium Ladungen abschirmt) des
+Wassers
+elektrostatische Wechselwirkungen zwischen Proteine und Wasser werden geschwächt und die
+hydrophoben Anteile im Innern des Proteins reagieren mit dem organischen Lösungsmittel. Es führt zu der
+Denaturierung und der Ausfällung des Proteins (teilweise reversibel, wenn Dielektrizitätskonstante wieder
+höher wird).
+Nutzt man die Ausfällung häufig im Labor
+Ja, weil sie einfach und kostengünstig ist und Proteine reinigen kann und man diese im Labor oft verwenden
+und testen/untersuchen will.
+Haben die Ladung in der Seitenkette oder an den Enden einen stärkeren Effekt auch die
+Gesamtladung des Proteins
+Die Seitenketten dominieren die Gesamtladung des Proteins, da der C-Terminus und N-Terminus nur eine
+kleine Ladung des Proteins ausmachen (machen ja nur am Ende eine Ladung und Seitenkette kann es im
+Protein ganz viele geben).
+Was ist der Sinn und die Zusammensetzung der Trägersubstanz
+Trägersubstanzen in der Chromatographie sollten ein Protein immobilisieren bzw. Binden. Sie sind meist
+inert und bei der Gelfiltration auch nicht geladen, uniform und porös.
+Bei der Ionenaustauschchromatographie gibt es starke Ionenaustauscher, die über einen grossen pH-
+Bereich geladen sind (z.B. Sepharose) oder schwache Ionenaustauscher, die nur über einen kleinen pH-
+Bereich gelasen sind.
+Welches Metall ist in der Mitte von Cytochrom Komplexen
+Eisen im Häm-Ring welches zwischen Fe2+ und Fe3+ hin und her wechselt, da es Elektronen in der
+Atmungskette transportiert.
+Kann man mit der Ionenaustauschchromatographie nur Proteine reinigen
+Nein, eigentlich kann man alles trennen, was eine Ladung besitzt. Also auch Peptide, Nukleinsäuren (DNA,
+RNA) oder kleine Moleküle die ionisch sind (z.B. Natrium).
+Wieso muss es genau einen pH von 7 sein beim Cytochrom C und nicht z.B. pH 2
+Der pH muss zwar kleiner sein als 10, weil es somit positiv geladen ist und an den Kationenaustauscher
+binden muss, aber Cytochrom C denaturiert bei stark sauren pH-Werten und wir wollen das Protein stabil
+reinigen und erhalten.
+Bei welcher Wellenlänge absorbieren Proteine
+Grundsätzlich absorbieren jede Teile von Proteinen leicht anders, aber sie absorbieren alle im UV-Bereich
+zwischen 200-400nm, also im nicht sichtbaren Bereich. Deshalb sind sie meist auch farblos (ausser, wenn
+sie noch einen Nicht-Protein-Anteil besitzen wie bei Hb, der noch bei anderen Wellenlängen absorbiert).
+- Peptidbindung bei 205nm
+- Aromatische Aminosäuren: Tryptophan bei 280nm, Tyrosin bei 275 und Phenylalanin bei 265nm.
+Wieviel Molar ist 1 Liter Wasser
+55.6 M
+49
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wieviel molar ist das Ammoniumsulfat
+Und ist dies viel
+ja das ist eine sehr hohe Salzkonzentration, die die Proteine stark dehydrieren und somit ausfallen
+lassen.
+Wieso fällt denn das Protein aus
+Das Protein fällt aus, weil z.B. hohe Salzkonzentrationen wie Ammoniumsulfat die Wasserstruktur zerstören
+und die Hydrathülle der Proteine verringern. Dadurch interagieren Proteine stärker untereinander und
+aggregieren durch hydrophoben Effekt untereinander.
+Zeichnen Sie Ionen auf.
+Was ist TCA
+Und zeichnen Sie es.
+Trichloressigsäure
+starke Säure
+Was ist Blutplasma und aus welchen Bestandteilen besteht es
+Blutplasma ist der flüssige Teil des Blutes der übrig bleibt, wenn man die Blutzellen (z.B. Erythrozyten)
+entfernt oder zentrifugiert. Es besteht 90% aus Wasser mit Proteinen, Elektrolyten und anderen
+niedermolekularen Stoffen.
+Was ist die Funktion von Albumin
+Albumin ist das häufigste Plasmaprotein und sehr wichtig für die Aufrechterhaltung des kolloidosmotischen
+Drucks. Zudem bindet es Moleküle, welche schlecht löslich sind wie Hormone (z.B. Tyroxin), Fettsäuren,
+Bilirubin oder Medikamente.
+Welche Methoden gibt es, um Albumin von Immunglobulin G zu trennen
+Immunglobulin G ist deutlich grösser als Albumin, man könnte sie z.B. mit einer Gelfiltration trennen oder
+eine Dialyse.
+Was sind Disulfidbrücken, wo kommen sie vor und welche AS können sie bilden
+kovalente Bindungen zwischen 2 Schwefelatomen (nur Cystein
+)
+Sie sind wichtig für die Sekundär-, Tertiär- und Quartärstruktur eines Proteins (zusammen mit: hydrophoben
+Effekt, Salzbrücken (ionisch) und Wasserstoffbrücken).
+Woran binden die Kationen
+Kationen sind positiv geladen und binden an negativen Ladungen (Anionen).
+Was sind die negativ geladenen Seitenketten des Säulenmaterials
+Die Cellulose hat eine Carboxymethylgruppe angehängt, welche im deprotonierten Zustand negativ
+geladen ist (als Ether an Hydroxylgruppen befestigt).
+50
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was beeinflusst das Anbinden der Stoffe an die Säule
+Der pH beeinflusst die Ladungen der Stoffe stark und somit das Anbinden an die positiv oder negativ
+geladene Säule.
+Schreiben Sie die Gleichung einer Säure-Basen-Reaktion auf.
+Wie ist das Protein über/ unter dem IEP geladen
+positiv geladen
+IEP
+negativ geladen
+Welche Farbe hat das Gemisch von Dextranblau und Cytochrom C
+Das Gemisch ist blau + rot
+also violett/lila.
+Wie könnte man Proteine nachweisen, die nicht farbig sind
+- Biuret Reagenz: färbt Peptidbindung violett, weil sie sie an Kupfer bindet
+- Bradford-Assay: Coomassie Brilliant Blue bindet Proteine (aromatisch und basisch) und macht sie
+blau
+- Lowry-Assay: Tyrosin/Tryptophan werden grünlich (auch hier mit einem Kupfer-Komplex, welcher
+aber noch zusätzlich reduziert wird)
+Ist das Aussalzen mit Ammoniumsulfat reversibel
+Ja es ist reversibel, wenn man die Dielektrizitätskonstante des Lösungsmittels wieder ansteigen lassen.
+TCA ist auch eine starke Säure, wieso passiert nicht dasselbe wie bei HCl
+In beiden Fällen entsteht ein tieferen pH und die Seitenketten werden protoniert und stossen sich durch
+ihre positiven Ladungen ab. Es kommt zur Denaturierung. Der Unterschied: nur bei Trichloressigsäure fällt
+das Protein aus
+Beim HCl stossen sich die positiven Ladungen so stark ab, dass sie nicht miteinander aggregieren
+(Hydrathülle des Proteins bleibt intakt).
+Die Trichloressigsäure ist viel grösser und sehr polar und stört die Hydrathülle. Dadurch werden hydrophobe
+Teile des Proteins frei und aggregieren (Wirkung überwiegt der positiven Ladungsabstossungen).
+Was bedeutet Denaturieren und was bedeutet Ausfällen
+- Denaturierung: Verlust der Sekundär-, Tertiär- und Quartärstruktur (3D-Struktur), das Protein
+funktionell inaktiv, aber primäre AS-Sequenz bleibt erhalten. Es bleibt in Lösung.
+kann irreversibel
+oder reversibel sein.
+- Ausfällen: Protein verliert seine Löslichkeit und bildet sichtbare Aggregate. Sie lagern sich
+aneinander. Ausfällung kann auch ohne Denaturierung passieren z.B. mit Ammoniumsulfatlösung.
+Wie kommen 3D-Konformationen eines Proteins zustande
+- Primärstruktur
+AS-Sequenz
+Peptidbindungen
+- Sekundär-, Tertiär- und Quartärstruktur: Hydrophobe Effekte, Disulfidbrücken, Ionenbindungen
+(Salzbrücken) und Wasserstoffbrücken.
+51
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wie können sie Proteine durch eine Fällung voneinander trennen
+Proteine haben unterschiedliche Löslickeiten bei bestimmten Salzkonzentrationen und wir können ein
+selektives Aussalzen machen, indem wir schrittweise die Salzkonzentrationen erhöhen.
+Wieviel Ammoniumsulfat braucht man zur Ausfällung
+Es hängt stark vom Protein ab z.B. Albumin braucht 30-60% Sättigung.
+Erklären Sie die Ausfällung mit Ethanol anhand der Coulomb Formel.
+Organische Lösungsmittel wie Ethanol senken die Dielektrizitätskonstante. Elektrostatische Abstossungen
+werden dadruch stärker, weil sie weniger abgeschirmt werden
+hydrophobe Regionen lagern sich
+zusammen und das Protein fällt aus.
+Gemäss dem Coulomb-Gesetz ist Kraft zwischen den Ladungen umgekehrt proportional zur
+Dielektrizitätskonstante
+desto kleiner sie ist, desto grösser die Anziehungskraft.
+Erklären Sie die Primär-, Sekundär-, Tertiär- und Quartärstruktur.
+- Primärstruktur
+AS-Sequenz
+Peptidbindungen
+- Sekundärstruktur: lokale Faltungen über
+-Faltblätter und
+-Helices
+- Tertiärstruktur: 3D-Faltung des ganzen Proteins
+- Quartärstruktur: Zusammenschluss mehrer Untereinheiten zu einem funktionellen Protein
+Was ist der Unterschied zwischen Denaturieren und Entfalten
+Ist eigentlich dasselbe. Entfalten ist eigentlich der Prozess und Denaturieren der Überbegriff für das
+Zerstören der 3D-Struktur des Proteins durch das Entfalten.
+Wo sind die H-Brücken in der Sekundärstruktur
+Sie befinden sich zwischen den alpha Helices (OH-Gruppe der AS
+und NH-Gruppe der AS
+) und bei
+den
+-Faltblättern zwischen den parallelen und antiparallelen Strängen.
+Was sind Wasserstoffbrücken und van-der-Waals-Kräfte
+o Van-der-Waals-Kräfte: sehr schwache Wechselwirkungen zwischen Molekülen und entstehen
+kurzzeitig durch temporäre Dipole.
+o Wasserstoffbrücken: entstehen zwischen ein H-Atom und einem elektronegativen Atom (O, N, F).
+Wie könnte man das Protein wieder in den nativen Zustand bringen, wenn es in HCl war
+Ich glaube, indem man den pH durch einen Puffer wieder erhöht und durch Dialyse.
+Kennen sie Stoffe, die eine ähnliche Wirkung haben wie Ammoniumsulfat
+- Natriumsulfat
+- Kaliumsulfat
+- Polyethylenglykol
+Was ist bei Cytochrom C und Hämoglobin gleich
+Beiden enthalten eine Häm-Gruppe mit einem zentrale Eisenatom, sind rot und können Sauerstoff binden.
+Unterschied ist: Hb ist für den Sauerstofftransport zuständig und Cytochrom C Bestandteil der
+Elektronentransportkette.
+52
+PFS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Zeichnen Sie mir einen Zucker.
+53
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Pufferlösungen
+Erklären Sie, was sie in dem Experiment Pufferlösungen gemacht haben
+1. Experiment: wir haben einen Essigsäureacetatpuffer und einen Natriumphosphatpuffer
+hergestellt, der einen gewissen pH haben sollte. Danach haben wir die Differenz des erhalteten und
+gewünschten pH berechnet. Wir haben gesehen, dass der Natriumphosphatpuffer schlechter
+hergestellt werden konnte bzw. mehr Abweichung zeigte: dies liegt daran, dass Natriumphosphat
+mehrere Protonen auf- und abgeben kann und es deshalb mehr Zustände davon geben kann und
+der gewünschte Zustand schwieriger ist zu erreichen.
+2. Experiment: wir haben eine unbekannte Aminosäure erhalten, welche in HCl komplett gelöst
+wurde, sodass wir sicher gehen konnten, dass alle Seitenketten und Ende protoniert waren, da HCl
+eine starke Säure ist. Dann haben wir NaOH schrittweise dazutritriert und erkennen können, wie
+der pH steigt. Anhand von der Kurve konnten wir die pKs-Werte und Äquivalentpunkte ablesen und
+so abschätzen, um welche Aminosäure es sich handeln könnte. Dann haben wir am Ende die
+molare Konzentration der Aminosäure berechnet.
+Was heisst pH-Wert
+Der pH-Wert beschreibt der negative dekadische Logarithmus von der Protonenkonzentration in einer
+Lösung und beschreibt somit wie sauer oder alkalisch (basisch) eine Lösung ist. Je höher der pH desto
+basisch, je tiefer der pH, desto saurer.
+Welche Einheit hat die H+ Konzentration
+also Molarität
+.
+Was haben sie für eine Aminosäure titriert und wie kommen sie darauf
+1. Ich entscheide zuerst, ob es sich um eine 2-protonige Aminosäure oder um eine 3-protonige
+Aminosäure handelt (also mit ionisierbarer Seitenkette).
+2-protonig: Glycin, Valin, Prolin, Leucin, Isoleucin, Methionin, Phenylalanin, Tryptophan: siehe
+Graphen unten, sie sehen alle sehr ähnlich aus und schwierig zu unterschieden, um welche es sich
+handelt
+3-protonig: Glutamat, Aspartat, Cystein, Tyrosin, Histidin, Lysin, Arginin: ich schaue nun wo sich die
+3 pKs befinden
+2. Wenn sich 2 pKs im eher sauren Bereich befinden, handelt es sich um eine saure AS, da die Seitenkette
+ihr Proton schnell abgibt und die pKs von den sauren AS meist so um die 3 liegen (C-Terminus ist ja bei
+2 also liegen die beiden nahe aneinander).
+3. Wenn sich 2 pKs im eher basischen Bereich befinden, handelt es sich um eine basische AS, da die
+Seitenkette ihr Proton sehr spät abgibt und die pKs von den basische AS meist so bei 6, 10 oder 11
+liegen (N-Terminus ist ja bei 10 also liegen die beiden nahe aneinander).
+4. Bei den basischen kann ich dann versuchen noch mehr zu unterscheiden, indem ich den mittlere pKs
+anschaue und versuche herauszufinden, wo dieser liegt, um Histidin, Arginin und Lysin zu
+unterscheiden. Histidin ist das einfachste, da der mittlere pKs sehr schön mittig liegt und man gut 3
+Stufen erkennen kann.
+54
+aAJ
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wie würde der Graph aussehen, wenn es gar kein Puffer hat
+Was versteht man unter Puffern bzw. Puffer
+Man versteht darin, dass trotz Zugabe einer starken Säure (HCl) oder starke Base (NaOH) der pH-Wert sich
+nur leicht ändert. Dies erreicht man durch Zugabe einer schwasche Säure und seine konjugierte Base bzw.
+eine schwache Base und seiner konjugierten Säure. Sie wirken am besten im pH-Bereich welche +/- 1 um
+ihren pKs Wert liegen.
+Was ist der pKs-Wert und was macht diesen aus
+Der pKs ist der negative dekadische Logarithmus von der Säurekonstante Ks, welche ein Mass ist für die
+Stärke der Säure.
+Je höher der Ks, desto stärker die Säure (mit Base genau umgekehrt).
+Je tiefer der pKs, desto stärker die Säure (mit Base genau umgekehrt).
+Der pKs-Wert zeigt an, bei welchem die Hälfte der Säure dissoziert ist. Bei pH
+pKs ist die Säure somit
+halbdissoziert.
+Was ist eine Säurekonstante und schreiben sie die Formel dazu auf
+Werden die Produkte bzw. Edukte
+addiert oder multipliziert
+Säurekonstante
+Mass der Säurestärke und beschreibt, wie schnell eine Säure in Wasser ihr Proton abgibt.
+Was ist ganz oben auf der Kurve
+Ganz oben auf der Kurve ist die Sättigung, also der Punkt, an dem die Lösung nahezu vollständig gesättigt
+ist und keine Protonen mehr aufgenommen werden können.
+Schreiben Sie die Reaktionsgleichung mit Wasser auf
+Wie geht die Formel die pH und pOH zusammenbringt
+aAK
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Was sind die flachen Bereiche in der Titrationskurve
+Das sind die Bereiche, wo unser Puffer besonders gut puffert, sprich den pH am besten konstant hält
+(
+beste Pufferkapazität). Dieser Bereich ist der Bereich wo die Säure- und Basen-Konzentration im
+Verhältnis 10:1 bzw. 1:10 vorliegen
+pKs +/-1.
+Wieviele Ladungszustände hat die funktionelle Gruppe (weiss nicht, ob man hier Seitenkette meint)
+beim pKs
+Die funktionelle Gruppe hat immer 2 Zustände: protoniert oder deprotoniert.
+Schreiben Sie die Henderson-Hasselbalch-Gleichung auf.
+Was ist eine Aminosäure
+Eine Aminosäure ist ein zentrales Kohlenstoffatom mit einer Carboxygruppe, einer Amingruppe, einem
+Wasserstoff und einer variablen Seitenkette
+. Aus ihnen werden Proteine hergestellt, indem sie über
+Peptidbindungen miteinander verbunden werden und dann verschiedene Faltungen machen und teilweise
+auch noch Nich-Protein-Anteile angehängt bekommen.
+Was ist der Pufferbereich
+Der Pufferbereich ist der pKs +/- 1.
+Wie hängt der pH mit dem pKs zusammen
+Siehe Henderson-Hasselbalch Gleichung.
+Was kann man sonst noch mit einer Titration machen, Stichwort Konzentration Aminosäure
+Mit einer Titration kann man nebst dem Identifzieren der Aminosäure auch die Konzentration der
+Aminosäure berechnen.
+Wie würde die Titration von einem Protein aussehen
+Was würde mit dem pKs von der Carboxylgruppe passieren, wenn die Umgebung unpolar ist
+Der pKs würde steigen, wenn die Umgebung unpolarer wir, da es nur weniger hydrophob sein möchte.
+Wo auf der Kurve erkennt man die pKs-Werte
+Bei den jeweiligen flachen Bereichen (Plateaus).
+56
+aAD
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wieso macht man die Kurve nicht bis pH 14
+Es gibt dort praktisch keinen zusätzlichen Informationsgewinn, da der Sättigungsbereich meist schon
+früher ist und alle Säure schon vollständig deprotoniert sin (pH
+deprotoniert).
+Ist HCl eine starke Säure
+Ja eine sehr starke Säure, da sie praktisch vollständig dissoziiert: HCl
+H+ + Cl-
+.
+Erklären Sie den Äquivalenzpunkt.
+Der Äquivalenzpunkz (ÄP) ist der Punkt bei einer Titration, an de die Menge der zugegebenen Base der
+Menge der Säure entspricht bzw. 100% einer Gruppe sind da deprotoniert.
+Zeichnen Sie die Struktur von Histidin.
+Was sind die pKs Werte von Histidin, was sind die verschiedenen Ladungszustände und wie sieht die
+Struktur aus
+Wie heisst der Ring beim Histidin
+Imidazolring:
+Wieso laufen gewisse Titrationskurven von unten nach oben und andere von oben nach unten
+- Von unten nach oben: wenn die Lösung sauer ist und wir titrieren eine Base
+pH steigt.
+- Von oben nach unten: wenn die Lösung basisch ist und wir titrieren eine Säure
+pH sinkt.
+Zeichnen Sie die Titrationskurven von Glycin, einer sauer und einer basischen Aminosäure.
+Was passiert mit dem pKs-Werten von sauren AS in saurer Umgebung, basische Umgebung und
+umgekehrt dasselbe mit sauren AS
+- pKs -Wert von sauren AS steigt bei saurer Umgebung.
+- pKs -Wert von basischen AS sinkt bei saurer Umgebung.
+57
+aAV
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wo kommt Histidin sonst noch in der Biochemie vor, ausser im Blut
+Es kommt auch als Cofaktoren vor und als Protonen-Akzeptoren und -Donatoren in z.B. Serinproteasen.
+Was gibt es neben Hb noch für Puffersysteme
+- 75% Hydrogencarbonat
+- 12% Hämoglobin
+- 12% Serumalbumin (auch andere Plasmaproteine)
+- 1% Phosphatpuffer
+Berechne den pH-Wert der 0.2 M HCl Lösung.
+Kann man die Pufferkapazität variieren
+Ja, weil wir die Puffersubstanzen bei zunehmender Titration verbrauchen, sie stark Verdünnen könnten oder
+wenn der pH -Wert weit weg von dem pKs-Wert des Puffers liegt. Wenn man die Konzentration des Puffers
+wieder erhöht, dann steigt Pufferkapazität wieder an.
+Kann man den pH-Wert des Puffers selbst wählen
+Ja innerhalb des pKs +/- 1 kann man den pH-Wert eigentlich frei wählen.
+Wie funktioniert ein Puffer
+Ein Puffer resorbiert H+ oder OH-, dass sich der pH nicht stark ändert. Wenn man viel Säure dazu gibt, dann
+nimmt die Base dieses Proton auf, wenn man Base hinzugibt, dann gibt die Säure Protonen ab und
+neutralisiert die Base.
+Wieso puffert Hämoglobin in einem anderen Bereich
+Hämoglobin enthält Histidinreste deren pKs circa bei 6 liegt und demnach im physiologischen pH-Bereich
+puffert.
+Wie erkennt man eine Titrationskurve von Tyrosin und Lysin und wie kann man diese beiden
+unterscheiden
+Der IEP von Tyrosin liegt etwa bei 5 (somit der steilste Anstieg), der von Lysin eher bei 10.
+Wie ist der pKs Wert der Arginin Seitenkette
+12
+Wie verhält der pKs Wert sich zum pH-Wert
+protoniert
+pH
+halb protoniert, halb deprotoniert
+Nettoladung
+deprotoniert
+den Zusammenhang der beiden siehe Henderson-Hasselbalch-Gleichung.
+58
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+SDS-Page
+Was haben Sie in dem Experiment gemacht, worum geht es
+In einem Satz: Die SDS-PAGE dient dazu, Proteine sichtbar zu machen und nach Grösse, Reinheit und
+relativer Menge sowie Untereinheitenzusammensetzung zu analyiseren.
+Grundsätzlich haben wir mehrere Proben, zu denen wir SDS geben und die Proben dann erhitzen auf 95°C.
+SDS zerstört vor allem hydrophobe Wechselwirkungen und überdeckt die Eigenladung, Hitze löst H-
+Brücken, ionische (Salz) und hydrophobe Wechselwirkungen. Wir geben in einer Probe Reduktionsmittel
+wie DTT (Dithiothreitol) oder beta-Mercaptoethanol dazu (welche dann Disulfidbrücken spalten, NUR diese
+können Disulfidbrücken spalten), in der anderen Probe mit demselben Inhalt jedoch NICHT. Wir haben
+folgende Proben: IgG, BSA, Ovalalbumin und Hämoglobin.
+Wir positionieren das Gel zwischen 2 Glasscheiben (Glassandwich), nehmen den Kamm heraus und es
+bleiben Sammeltaschen im Gel zurück. Wir spülen mit Laufpuffer, sodass später ein guter elektrischer
+Kontakt entsteht zwischen Probe und Gel (Reste von Acrylamid und Luftblasen entfernen). Das
+Glassandwich wird eingespannt in die Apparatur und mit Laufpuffer gefüllt (so kann Ionentransport
+geschehen
+stabiler Stromfluss). Jetzt pipettieren wir die Proben in die Taschen sowie einen
+Molekulargewichtsmarker in eine eigene Tasche (dient später zur Grossenabschätzung). Dann lassen wir
+die Elektrophorese laufen mit 30mA ca. halbe Stunde lang: es wird ein elektrisches Feld angeregt, alle
+Proteine wandern zur Anode (+) nach unten. Die kleinen wandern schneller, die grossen langsamer, so
+werden sie nach Molekulargewicht getrennt.
+Es folgt die Färbung der nun getrennten Proteine: Coomassie-Färbung bindet unspezifisch an Proteine. Wir
+legen das Gel in eine Box mit Wasser, reinigen es, färben es. Coomassie bindet an basische AS und
+hydrophobe Bereiche, so werden die Proteinbanden blau. Jetzt kann man es auswerten.
+Bei IgG, was aus über Disulfidbrücken verbundenen zwei schweren (50kDa) und zwei leichten (25kDa)
+Ketten besteht, sieht man folgendes: ohne DTT bleiben die Ketten verbunden und es gibt nur eine schwere
+Bande. Mit DTT werden die Disulfidbrücken reduziert und es gibt mehrere kleine Banden. Beim Albumin,
+was keine Disulfidbrücken hat, sieht man mit und ohne DTT dasselbe.
+Wofür steht SDS-Page
+Sodium Dodecyl Sulfat (SDS) Polyacrylamid Gelelektrophroese (PAGE). Das ist eine Trennmethode, bei der
+geladene Teilchen im elektrischen Feld wandern und so Proteine nach Grösse bzw. Molekulargewicht
+getrennt werden. Natriumdodecylsulfat ist ein anionisches Detergens (Tensid
+Seife mit negativ geladener
+Kopfgruppe, lagert sich an hydrophobe Bereiche an), welche Proteine denaturiert und ihnen eine negative
+Länge proportional zur Länge gibt. Polyacrylamidgel ist ein künstlich hergestelltes Polymer ausgehend vom
+Stoff Acrylamid, es hat ein feines Porensystem und ist selbst neutral.
+Was ist alles im Puffer drin
+Was bringt uns das
+Im Ladepuffer ist SDS, Glycin und Tris. SDS denaturiert Proteine und verleiht ihnen einheitliche negative
+Ladung. Glycin erhöht die Dichte der Proben, sodass sie sicher sinken in den Taschen (es hat drei OH-
+Gruppen, macht starke H-Brücken mit Wasser; es ist viel dichter und visköser als Wasser). Tris-HCl ist ein
+Puffer, welcher den pH stabilisiert und bei 6.8 puffert. So sind die Proteine quasi standardisiert.
+59
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Woraus besteht das Gel
+Welchen Zweck hat das
+Es gibt ein Sammelgel, was alle Proteine stapelt in einer Startzone. Hier ist eine niedrige Acrylamid-
+Konzentration
+grosse Poren und etwa pH 6.8. Das Cl- aus dem Tris ist sehr schnell, Glycin ist bei diesem
+pH ungeladen und langsam. Die Proteine sammeln sich zwischen dem Cl- und Glycin. Dann gibt es ein
+Trenngel, was die Proteine nach Grösse trennt. Es hat einen höheren pH und eine höhere Acrylamid-
+Konzentration, kleinere Poren. Glycin wird hier negativ geladen und überholt die Proteine.
+Das Gel besteht aus Acrylamid (Polymerketten) und Bisacrylamid, was die Polymerketten verknüpft. Das
+Gel bildet in Wasser ein poröses Netzwerk.
+Warum geben wir SDS dazu
+Wie bindet SDS am Protein
+Was sind die Eigenschaften von SDS
+Zeichne es.
+SDS zerstört die Sekundär- und Tertiärstruktur, so werden die Proteine linear (entfaltet). Zudem gibt es den
+Proteinen einheitliche negative Ladung proportional zur Länge, sodass alle ein ähnliches Ladung-zu-
+Masse-Verhältnis haben. Somit wird die Eigenladung quasi ausgeschalten und alles, was die Wanderung
+beeinflusst, ist das Molekulargewicht. SDS ist amphiphil, es hat einen hydrophoben Teil (lange Alkylkette
+mit 12 C) und einen hydrophilen (negativ geladene Sulfatgruppe). Es ist gut löslich im Wasser, wirkt stark
+denaturierend und verleiht Proteinen negative Ladung. Die Alkylkette lagert sich an hydrophobe AS-Reste
+an, das Protein entfaltet sich, es binden weitere SDS-Moleküle (Alkylkette zum Protein hin, Sulfatgruppen
+nach aussen ins Wasser). Das beruht auf hydrophoben Wechselwirkungen (nicht kovalent).
+Wofür geben wir DTT hinzu
+Was macht DTT
+Zeichne es.
+DTT reduziert die kovalenten Disulfidbrücken. Es ist ein starkes Reduktionsmitte, was Elektronen auf
+Disulfidbrücken überträgt und dabei selbst oxidiert wird. Ohne DTT bleiben Disulfidbrücken intakt,
+Untereinheiten verbunden und das Protein erscheint grösser, es kann dann nur eine Bande statt
+mehreren sichtbar sein.
+Was sind die Substrate und wo sind sie zu finden (Albumin, IgG)
+Albumin ist ein monomeres Protein, zu finden im Blutplasma als wichtigstes Plasmaprotein. Es wird in der
+Leber synthetisiert und hält den kolloidosmotischen Druck aufrecht. Es transportiert zum Beispiel Bilirubin,
+Schilddrüsenhormone oder fettlösliche Vitamine. Albumin hat ein Molekulargewicht von etwa 66kDa. IgG
+ist ein Antikörper, Tetramer aus zwei schweren und zwei leichten Ketten, kovalent verbunden durch
+Disulfidbrücken. Es ist im Blutplasma und extrazellulärer Flüssigkeit zu finden, hat seine Funktion in der
+humoralen Immunabwehr. IgG hat ein Molekulargewicht von etwa 150kDa.
+60
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Warum haben wir in diesem Experiment eine Färbung benutzt
+Ohne sie wären Proteine farblos und unsichtbar im Gel. Coomassie-Färbung bindet unspezifisch an
+Proteine. Wir legen das Gel in eine Box mit Wasser, reinigen es, färben es. Coomassie bindet an basische
+AS und hydrophobe Bereiche, so werden die Proteinbanden blau. Diese Färbung ist einfach, robust und
+günstig, es gäbe noch Silberfärbung, das hat eine höhere Empfindlichkeit, ist aber aufwändig und
+fehleranfällig.
+Wie sehen Disulfidbrücken aus, wie werden sie gebildet
+Wir haben zwei Cystein-Seitenketten mit Thiolgruppen, also -CH2-SH. Zwei Schwefelatome werden dabei
+kovalent verbunden, indem Thiolgruppen ein Elektron abgeben, die Cysteine oxidieren und so sich die
+Disulfidbindung bildet. Es braucht dazu ein oxidierendes Milieu, was extrazellulär und NICHT im Cytosol
+der Fall ist. Um die Disulfidbrücke wieder zu lösen beispielsweise durch DTT, gibt DTT Elektronen ab, die
+Disulfidbrücke wird reduziert und DTT liegt danach als oxidierten sechsgliedrigen Ring vor. Es kann so keine
+Disulfidbrücken mehr reduzieren, weil es keine freien Thiolgruppen (mit Elektronen) mehr hat.
+Was sind Primär-, Sekundär- und Tertiärstrukturen
+- Primärstruktur ist die AS-Sequenz, lineare Abfolge von AS durch kovalente Peptidbindungen
+verknüpft.
+- Sekundärstruktur sind lokale Faltungen der Polypeptidkette wie a-Helix oder b-Faltblatt, welche
+durch H-Brücken stabilisieren.
+- Tertiärstruktur ist die gesamte 3D-Faltung, welche stabilisiert wird durch hydrophobe WW, H-
+Brücken, ionische WW (Salzbrücken) sowie Disulfidbrücken (kovalent).
+Wie sieht ein Antikörper aus
+Y-förmige Struktur, 4 Polypeptidketten, 2 schwere, 2 leichte, verbunden durch Disulfidbrücken. Die Arme
+vom Y haben je ein Antigenbindungszentrum, bestehend aus variablem Teil der schweren und leichten
+Kette. Der Stamm des Y enthält die konstanten Teile.
+Wie wäre die Elektrophorese als native PAGE verlaufen (also ohne SDS)
+Das nennt man native PAGE, da werden die Proteine nicht denaturiert, haben keine einheitliche Ladung
+und keine Linearisierung. Die native Struktur der Proteine bleibt erhalten und somit seine Funktion.
+Wieso macht dann überhaupt SDS-PAGE
+Worüber gibt das Aufschluss
+Wir erhalten Informationen über ungefähre Masse, Reinheit (eine Bande
+rein), ungefähre Menge, relative
+enge (intensive Bande
+viel Protein) und Oligomerisation (mit DTT trennen sich Untereinheiten, ohne
+bleiben sie).
+Wie kann man Proteine sonst noch zerstören
+- Ausfällung / Aussalzen (Bsp. Ammoniumsulfat): Salz bindet Wasser, Hydrathülle der Proteine geht
+verloren, die hydrophoben Bereiche wechselwirken und es aggregiert.
+- pH-Änderung: bei pH
+pI ist Nettoladung 0 keine elektrostatische Abstossung, Proteine
+aggregieren und fallen aus.
+- Organische Lösungsmittel zerstören auch Hydrathülle, meist irreversibel (Bsp. Ethanol, Aceton).
+- Hitze zerstört H-Brücken, ionische WW und hydrophobe Effekte.
+Aussalzen und moderate pH-Änderung ist oft reversibel, Hitze, organische Lösungsmittel und SDS nicht.
+Was ist Blutplasma, was ist der Unterschied zum Serum
+Plasma ist der flüssige Bestandteil bestehend aus Wasser, Elektrolyten und Plasmaproteinen inklusive
+Gerinnungsfaktoren. Nach der Blutgerinnung bildet das Serum den flüssigen Bestandteil, dort sind keine
+Gerinnungsfaktoren und kein Fibrinogen drin.
+61
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Wie kann man die Auftrennung verbessern (Sitchwort: Anteile der Zusammensetzung
+verändern)
+Man kann die Acrylamid-Konzentration ändern, die bestimmt die Porengrösse. Hoher Anteil
+kleine Poren,
+trennt kleine Proteine besser.
+62
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Verdauungsenzyme
+Was haben Sie in dem Experiment gemacht, worum geht es
+Eieralbumin
+Kurz: Wir haben Eieralbumin gespalten durch Pepsin. Das ungelöste Eieralbumin wird abzentrifugiert, dan
+bleiben die Peptide übrig (vom gespaltenen Eieralbumin). Das sieht man als starke Trübung, da die Peptide
+löslich sind im Gegensatz zum schwerlöslichen Eieralbumin.
+Längere Version: Wir haben zwei Reagenzgläser mit hitzekoaguliertem Eieralbumin. In Glas 1 (RG 1) hat es
+HCl, in Glas 2 (RG 2) zusätzlich noch Pepsin. Beide zentrifugieren, dann den Überstand weiter brauchen
+RG A bis D haben alle Biuret-Reagenzien drin. Zusätzlich RG A mit HCl, RG B mit Überstand aus Glas 1 (nur
+Pepsin), RG C mit Pepsinlösung und RG D mit Überstand aus Glas 2 (Pepsin und HCl). Wir messen bei allen
+mit Photometer Absorption bei 546nm. RG A ist Kontrolle für RG 1, deshalb muss man für RG 1
+A
+rechnen. Analog ist RG C Kontrolle für RG 2, das heisst RG 2
+C. Man zieht den Wert ab, was gemessen
+wird, wenn nichts passiert wäre. Das Biuret-Reagenz macht in alkalischer Lösung Kupferkomplexe mit
+Peptidbindungen, dabei wechselt die Lösung von blau zu violett. In RG A und B messen wir KEINE
+Absorption, dort hat es auch kein Protein. In RG I also gab es keine löslichen Peptide, welche im Überstand
+bleiben nach der Zentrifugation
+weil wir auch kein Pepsin reingegeben haben. In RG D haben wir
+Absorption, dort konnte Pepsin arbeiten und wir hatten lösliche Peptide. Im RG C hat es AUCH Absorption,
+obwohl dort kein Überstand drin war
+Pepsin selbst ist aber auch ein Protein, seine Absorption wird also
+gemessen. Deshalb rechnen wir auch für RG 2
+C, damit wir nicht zusätzlich noch die Absorption vom
+Pepsin dabeihaben, wir wollen ja nur die Absorption der löslichen Peptide im Überstand wissen.
+Trypsin und Chymotrypsin
+Kurz: Wir haben Substrate N-Benzyol-L-Argininethylester und N-Benzoyl-Tyrosinester. Die Endopeptidasen
+Trypsin und Chymotrypsin spalten die, dabei entstehen Carbonsäuren N-Benzyol-L-Arginin und N-Benzyol-
+L-Tyrosin. Das kann über pH-Änderung nachgewiesen werden.
+Längere Version: Die Peptidasen sind zu Beginn unbekannt. Phenolrot ist unser Indikator (sauer
+gelb, ab
+7.9 / alkalisch
+rot). Wir sehen, dass wenn wir N-Benzyol-L-Argininethylester mit Peptidase II mischen, es
+gelber wird
+Trypsin spaltet dort (nach basischen AS wie Arginin). N-Benzoyl-Tyrosinester + Peptidase I
+wird gelber
+Chymotrypsin spaltet dort (nach hydrophoben AS wie Tyrosin). Am Anfang alles rot, weil wir
+einen Puffer auf pH 9.0 haben. Bei der Hydrolyse der Esterbindung (
+) entstehen Carbonsäuren, die dann
+die Pufferkapazität erschöpfen. Deshalb ändert pH
+Farbumschlag.
+Aktivierung von Chymotrypsinogen
+Trypsin aktiviert Chymotrypsinogen durch Proteolyse. Wenn Chymotrypsinogen aktiviert wird zu
+Chymotrypsin, kann es die Hydrolyse von N-Benzoyl-L-Tyrosinester katalysieren. Es entsteht eine
+Carbonsäure N-Benzyol-L-Tyrosin, die nachgewiesen werden kann per pH-Indikator.
+Abhängigkeit von Trypsin
+Trypsin wird mit seinem Substrat N-alpha-Benzyol-D,L-Arginin-p-Nitroanilid bei verschiedenen pH-Werten
+zusammengemischt, dann wird das Produkt nach Spaltung spektroskopisch gemessen (p-Nitroanilin).
+Dort, wo am meisten Produkt ist, hat Trypsin am effizientesten gearbeitet
+pH-Optimum. Auch hier ziehhen
+wir Kontrollgruppen ab (wir haben 7 Testgruppen und 7 Kontrollgruppen OHNE Trypsin). Das Ganze ist in
+einer Citrat-Phosphat-Glycin-Pufferlösung drin mit pH-Werten von pH 5 bis 11. Wir sehen dann, dass
+Trypsin sein Optimum bei pH
+8 hat, dort produziert es am meisten. ACHTUNG: hier spaltet Trypsin die
+Peptidbindung, nicht die Esterbindung. Wir wollen hier keine pH-Erniedrigung.
+63
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Verdauung von TAG durch Lipase
+Pankreaslipase katalysiert partielle Hydrolyse von TAGs. Es entstehen freie FS, die werden mit pH-Indiaktor
+nachgewiesen. Wenn Enzym und Substrat da sind, gibt es FS
+pH sinkt, Indiaktor wird gelb. Wenn das
+Enzym gehemmt wird wie hier durch Tetrahydrolipstatin, kann je nach Menge des Inhibitors noch bisschen
+Farbänderung bis keine mehr zu sehen sein. Zusatz: Man braucht solche Inhibitoren bei Adipo sitastherap
+ie. Es ist eine irreversible Hemmung (Suicide Inhibitor).
+Warum nehmen wir koaguliertes Eieralbumin
+So kann die Enzymaktivität von Auge beobachtet werden, weil koaguliertes Albumin unlöslich und die
+entstandenen Produkte aber löslich sind.
+Was sind Peptidasen
+Wie funktionieren sie
+Enzyme, welche Peptidbindungen in Proteinen spalten, indem sie die Hydrolyse von dieser Bindung
+zwischen zwei AS katalysieren. Das dient der Proteinverdauung- und Abbau. Protein bindet an aktives
+Zentrum, katalytische AS im Enzym polarisiert / aktiviert Wasser, dieses greift nukleophil das Carbonyl-C
+der Peptidbindung an. Endopeptidasen schneiden innerhalb Kette (Trypsin, Pepsin) und Exopeptidasen
+vom Ende her (Amino-, Carboxypeptidasen).
+Was ist Pepsin, wo kommt es vor
+Pepsin ist eine Endopeptidase. Zuerst im Magen gebildet als inaktives Pepsinogen, durch HCl bei tiefem
+pH
+3 aktiviert und wirkt autokatalytisch. Optimum bei pH 1.8, bei höherem pH reversibel und bei
+neutralem pH irreversibel inaktiviert. Es hat Aspartat-Reste im aktiven Zentrum, spaltet bevorzugt
+Bindungen nahe an aromatischen AS (Phe, Tyr). Bei tiefem pH ist das eine Asp protoniert, das andere nicht
+eins kann als Säure, das andere als Base wirken. Es arbeitet im Magen, nur dort ist pH sauer genug.
+Was ist HCl
+Salzsäure, zentraler chemischer Faktor der Magensäure. Besteht aus H+ und Chlorid-Ionen in wässriger
+Lösung. Starke Säure, in Wasser vollständig dissoziiert.
+Was sind Trypsin und Chymotrypsin
+Verdauungsenzyme des exokrinen Pankreas, also proteolytische Enzyme. Gebildet als Zymogene, wirken
+im Duodenum.
+- Trypsin spaltet nach basischen AS (Lys, Arg), C-terminal und aktiviert auch andere Zymogene.
+- Chymotrypsin spaltet nach aromatischen AS (Phe, Tyr, Trp) ebenfalls C-terminal. Beide haben ihr
+pH-Optimum bei 7-8. Sie unterscheiden sich in ihrer Substratspezifität. Zusatz: Synthetisiert
+werde Proteine stets Richtung N - zum C - Terminus.
+Wie ergibt sich die Substratspezifität
+Aus der Struktur des aktiven Zentrums: die besitzt eine Bindungstasche, wo je nach Form und Ladung
+bestimmte AS reinpassen und gespalten werden. Trypsin hat eine negativ geladene Tasche, deshalb binden
+das positive Lys und Arg. Chymotrypsin hat eine hydrophobe Tasche, darum binden aromatische AS.
+Zeichne die Substrate. Warum sind sie artifiziell
+Wo ist die Esterbindung
+Gibt es auch eine
+Peptidbindung
+Die Substrate sind N-Benzoyl-L-Argininethylester und N-Benzoyl-L-Tyrosinethylester. Das sind artizifielle
+Substrate, weil die Benzoyl-Gruppe und die Ethyl-Gruppe normalerweise nicht da wäre (kommt so nicht vor
+im natürlichen Organismus. Das dient dazu, dass die Struktur einfacher ist (nur eine spaltbare Ester- oder
+peptidähnliche Bindung), sehr spezifisch sind für jeweils Trypsin und Tyrosin und die Spaltung zu klar
+64
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+messbaren Produkten führt. Die Esterbindung ist zwischen Carboxylgruppe und Ethylrest (siehe Pfeil mit
+Enzymname
+). Eine Peptidbindung hat es nicht (die ist zwischen zwei AS), aber eine Amidbindung (-CO-
+NH), über die die markierte Benzoyl-Gruppe an der AS verknüpft ist.
+Nennen Sie grosse, hydrophobe AS.
+Tyrosin, Phenylalanin, Tryptophan.
+Wieso können die Enzyme hier spalten, obwohl es keine Peptidbindung in dem Sinn gibt
+Esterbindungen und Peptidbindungen sind sterisch ähnlich: beide haben ein ähnliches elektrophiles
+Carbonyl-C als Angriffspunkt. Esterbindungen sind sogar besser spaltbar, weil sie weniger stabil sind und
+eine bessere Abgangsgruppe haben (-OR statt bei Peptidbindung -NH2).
+Was ist der Grund der Benzoyl-Gruppe
+Warum haben wir die
+Das dient als Schutzgruppe. Wenn Ester hydrolysiert werden, entsteht Carbonsäure. Diese gibt ein Proton
+ab (hat pKs bei ca.3, in wässriger Lösung deprotoniert), dadurch sinkt der pH
+kann via Farbindikator
+verfolgt werden
+Ohne Benzoyl-Gruppe würde die freie Aminogruppe (basisch) dieses freie Proton
+wegschnappen und es gäbe keine klare pH-Änderung. Wir wollen aber die pH-Änderung
+Farbumschlag,
+um Enzymaktivität zu messen.
+Zeichne eine Peptid- und eine Esterbindung.
+Katalytische Triade: was macht Serin
+Was macht Asparaginsäure
+Die katalytische Triade ist ein Verbund von drei AS im aktiven Zentrum von vor allem Serinproteasen,
+zusammen können sie spalten.). Asparaginsäure stabilisiert (macht H-Brücke zu His, stabilisiert durch
+eigene negative Ladung protonierte Form von His), so kann Histidin als Base ein Proton vom Serin abziehen
+(so wird deprotoniertes Serin zu einem starken Nukleophil). Serin greift dann nukleophil an mit der OH-
+Gruppe (ans elektrophile Carbonyl-C der Bindung).
+Welche anderen Proteasen kennen Sie
+Serinproteasen (Trypsin, Chymotrypsin, Plasmin, Thrombin), Aspartat-Proteasen (Pepsin),
+Metalloproteasen (ACE
+Angiotensin Converting Enzyme, hat Zink im aktiven Zentrum), Cystein-Proteasen
+/ Caspasen (spalten zelluläre Proteine, führt zu Apoptose).
+65
+FS 2025 / HS 2026 M.Nöthiger und C.Patrignani
+Unter welchen Umständen dient die Änderung des pH-Wertes NICHT dem Nachweis der
+Enzymaktivität, also wann bekommen Sie kein Ergebnis
+Enzym nicht da der blockiert, Temperatur zu tief/hoch, Peptidbindung statt Esterbindung (keine Säure), zu
+hohe Pufferkapazität, pH-Wert ausserhalb Indikatorgrenzen.
+Beim Eieralbumin-Experiment, wäre das auch gegangen mit in HCl gelöstem Albumin statt
+hitzekoaguliertem Albumin
+Was bringt uns das hitzekoagulierte Albumin
+klare Trennung durch Zentrifugation, denn hitzekoaguliertes
+ist unlöslich, das Produkt löslich. Beim in HCl gelöstem Albumin wäre Albumin bereits löslich und
+unverdautes Albumin würde im Überstand bleiben und wir können nicht sauber die Produktmenge messen.
+Warum Albumin löslich in HCl
+positive Nettoladung, elektrostatische Abstossung zwischen den
+Molekülen, KEINE Aggregation. Zusatz: hitzekoaguliert
+denaturiert und aggregiert durch Hitze,
+hydrophobe Bereiche frei.
+Beim ersten Versuch, was ist Biuret-Reagenz
+Nachweis-Reagenz für zwei Peptidbindungen. Besteht aus zwei Harnstoff-Molekülen, hat Kupferionen drin,
+stark alkalische Lösung. Im alkalischen Milieu machen Kupferionen Komplexe mit Peptidbindungen, dabei
+entsteht violetter Komplex. Ohne Peptidbindungen bleibt Lösung blau. Nachweis bei 546nm.
+Was ist das Produkt von Endo- vs. Exopeptidasen
+Endopeptidasen
+Oligopeptide. Exopeptidasen
+freie AS.
+Wie erklären Sie sich die pH-Abhängigkeit von Trypsin
+Trypsin ist eine Serinprotease. Wir haben hier also eine katalytische Triade Ser-His-Asp. Asp stabilisiert das
+His, His deprotoniert Ser, Ser greift nukleophil an. Wenn der pH tief
+sauer wäre, wäre His schon protoniert
+und könnte nicht Ser deprotonieren
+kein Angriff. Bei neutral-alkalischem pH kann His als Base wirken,
+Asp bleibt negativ und kann stabilisieren.
+Reminder pKs: His
+6.0 (Imidazolring), Ser
+13.0, Asp
+3.9. Entscheidend ist das His: Es muss
+deprotoniert sein, um als Base wirken zu können. Also darf der pH nicht unter 6 sein, sonst ist es
+zunehmend protoniert
+Auch für Asp wichtig, weil wenn der pH nun unter 4 geht, wird es deprotoniert und
+verliert seine negative Ladung.
+66

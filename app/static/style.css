@@ -4640,7 +4640,7 @@ body {
 
   /* Safe space at bottom for mobile bottom dock */
   body {
-    padding-bottom: 78px !important;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   /* Hide noisy top navigation on phone */
@@ -4648,14 +4648,41 @@ body {
     display: none !important;
   }
 
-  /* Compact Mobile Header */
+  /* Compact Mobile Header with iOS Notch / Dynamic Island Safe Area */
   .app-header {
-    padding: 0.5rem 0.75rem !important;
-    gap: 0.5rem;
+    padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.65rem 0.5rem 0.65rem !important;
+    gap: 0.4rem;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+  }
+
+  .header-left {
+    gap: 0.45rem !important;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .header-controls {
+    gap: 0.35rem !important;
+    flex-wrap: nowrap !important;
+    flex-shrink: 0;
+  }
+
+  .brand-wrapper {
+    gap: 0.45rem !important;
+    min-width: 0;
+  }
+
+  .brand-badge {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 10.5px !important;
+    flex-shrink: 0;
   }
 
   .brand-title {
-    font-size: 0.85rem !important;
+    font-size: 0.84rem !important;
+    white-space: nowrap;
   }
 
   .brand-subtitle {
@@ -4663,8 +4690,20 @@ body {
   }
 
   .date-navigator {
-    padding: 0.15rem 0.3rem !important;
-    gap: 2px !important;
+    padding: 0.12rem 0.22rem !important;
+    gap: 1px !important;
+  }
+
+  .nav-step-btn {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 16px !important;
+  }
+
+  .nav-today-btn {
+    padding: 0.2rem 0.45rem !important;
+    font-size: 10.5px !important;
+    min-height: 28px !important;
   }
 
   .date-pill {
@@ -4672,8 +4711,10 @@ body {
   }
 
   .btn-header-sync {
-    padding: 0.25rem 0.5rem !important;
-    font-size: 11px !important;
+    padding: 0.22rem 0.48rem !important;
+    font-size: 10.5px !important;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   #headerSyncText {
@@ -4684,6 +4725,183 @@ body {
     content: "⚡ Sync";
     font-size: 10.5px;
     font-weight: 600;
+  }
+
+  /* Side Menu Drawer Safe Area */
+  .side-menu-header {
+    padding-top: calc(0.85rem + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  .side-menu-footer {
+    padding-bottom: calc(0.85rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Toast sits cleanly above bottom mobile dock */
+  .toast {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+    transform: none !important;
+    text-align: center;
+  }
+
+  /* Unified Page Containers & Cards on Mobile */
+  .app-page-container,
+  .advisor-page-wrap {
+    padding: 0.6rem 0.6rem 1.5rem 0.6rem !important;
+    gap: 0.85rem !important;
+    max-width: 100% !important;
+    min-width: 0;
+  }
+
+  .advisor-hero-search-card,
+  .advisor-catalog-card {
+    padding: 0.85rem 0.75rem !important;
+    border-radius: 8px !important;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* 14-Tage Retentions-Radar horizontal touch scroll on phone */
+  .forecast-radar-card {
+    padding: 0.75rem 0.7rem !important;
+  }
+
+  .forecast-bars-track {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    padding-bottom: 6px !important;
+    scrollbar-width: thin;
+  }
+
+  .forecast-bar-col {
+    flex: 0 0 34px !important;
+    min-width: 34px !important;
+  }
+
+  /* Triage 3.0 Mobile Ergonomics & Zero Overflow */
+  .triage-3-shell {
+    padding: 0.75rem 0.7rem !important;
+  }
+
+  #pageTriageTopFocusBox,
+  #pageTriageProfBriefingBox {
+    padding: 0.8rem 0.75rem !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word;
+  }
+
+  .triage-action-buttons {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem !important;
+  }
+
+  .triage-action-buttons button {
+    width: 100% !important;
+    min-height: 40px !important;
+    justify-content: center !important;
+    font-size: 11.5px !important;
+    padding: 0.45rem 0.5rem !important;
+    text-align: center;
+  }
+
+  .triage-checklist-row {
+    padding: 0.65rem 0.7rem !important;
+    gap: 0.55rem !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .triage-checklist-main {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  .triage-checklist-actions {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.5rem !important;
+    padding-top: 0.45rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  }
+
+  .triage-checklist-actions .triage-card-count-box {
+    text-align: left !important;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .triage-checklist-actions .triage-row-copy-btn {
+    min-height: 36px !important;
+    padding: 0.35rem 0.75rem !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    flex-shrink: 0;
+  }
+
+  #pageTriageProfBriefingContainer {
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding-right: 0 !important;
+  }
+
+  /* Deck-Radar & Exam-Intel Mobile Refinements */
+  .deck-topic-header,
+  .exam-intel-accordion-header {
+    padding: 0.75rem 0.8rem !important;
+    flex-wrap: wrap !important;
+    gap: 0.55rem !important;
+  }
+
+  .deck-topic-body,
+  .exam-intel-accordion-body {
+    padding: 0.7rem 0.75rem !important;
+  }
+
+  .deck-row-item {
+    padding: 0.6rem 0.65rem !important;
+  }
+
+  .tabs-nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+  }
+
+  .tabs-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabs-nav .tab-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Modals fit cleanly on phones */
+  .modal-backdrop {
+    padding: calc(0.6rem + env(safe-area-inset-top, 0px)) 0.55rem calc(0.6rem + env(safe-area-inset-bottom, 0px)) 0.55rem !important;
+  }
+
+  .roadmap-modal-content,
+  .deck-tree-modal,
+  .config-drawer-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 10px !important;
+  }
+
+  .triage-helper-modal-card #triageHelperSettingsGrid {
+    gap: 0.4rem !important;
   }
 
   /* Executive Mission Section */
@@ -4759,8 +4977,8 @@ body {
     bottom: 0;
     left: 0;
     right: 0;
-    height: 60px;
-    background: rgba(22, 27, 34, 0.96);
+    height: calc(58px + env(safe-area-inset-bottom, 0px));
+    background: rgba(22, 27, 34, 0.97);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border-subtle);
@@ -5085,7 +5303,7 @@ body {
 
 .deck-row-name-wrap {
   flex: 1;
-  min-width: 280px;
+  min-width: min(280px, 100%);
 }
 
 .deck-row-name {
@@ -5294,6 +5512,32 @@ body {
 .deck-tree-breadcrumb strong {
   color: var(--text-main);
   font-size: 12.5px;
+}
+
+/* Shared desktop page container (identical to original inline styles) */
+.app-page-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem 1.75rem 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.forecast-bar-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Ultra-narrow phones (<= 370px, e.g. iPhone SE) */
+@media (max-width: 370px) {
+  .brand-title {
+    display: none !important;
+  }
+
+  .triage-action-buttons {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 

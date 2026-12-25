@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="description" content="StudyLife Orchestrator - Professioneller akademischer Tages- und Lernplaner für Studierende.">
-  <link rel="stylesheet" href="/static/style.css?v=22.0">
+  <link rel="stylesheet" href="/static/style.css?v=23.0">
   <link rel="manifest" href="/static/manifest.json">
   <meta name="theme-color" content="#161b22">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -785,7 +785,7 @@
        PAGE 3: DIDAKTISCHE SEMESTER-ROADMAP
        ========================================================================= -->
   <div id="page-roadmap" class="app-page">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 1.25rem 1.75rem 2.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+    <div class="app-page-container">
       <div class="advisor-hero-search-card">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
           <div>
@@ -831,7 +831,7 @@
        PAGE 4: ANKI DECK-RADAR & RETENTION STATISTIKEN
        ========================================================================= -->
   <div id="page-deck-stats" class="app-page">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 1.25rem 1.75rem 2.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+    <div class="app-page-container">
       
       <!-- Top Deck Stats Header Card -->
       <div class="advisor-hero-search-card">
@@ -973,14 +973,14 @@
           
           <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
             <!-- Real-time Search -->
-            <div class="deck-search-wrap" style="flex: 1; min-width: 260px;">
+            <div class="deck-search-wrap" style="flex: 1; min-width: min(260px, 100%);">
               <input type="text" id="deckStatsSearchInput" placeholder="Deck suchen (z. B. Manatschal, Blut, Mundhöhle, Loffing)..." oninput="handleFilterDeckStats(this.value)">
             </div>
 
             <!-- Sort By Select -->
-            <div style="display: flex; align-items: center; gap: 0.4rem;">
+            <div style="display: flex; align-items: center; gap: 0.4rem; max-width: 100%; flex-wrap: wrap;">
               <label for="deckStatsSortSelect" style="font-size: 11px; color: var(--text-muted); font-weight: 600; white-space: nowrap;">Sortierung:</label>
-              <select id="deckStatsSortSelect" onchange="handleSortDeckStats(this.value)" style="background: var(--bg-surface); border: 1px solid var(--border-medium); color: var(--text-main); font-size: 11.5px; padding: 0.3rem 0.5rem; border-radius: 4px; cursor: pointer;">
+              <select id="deckStatsSortSelect" onchange="handleSortDeckStats(this.value)" style="background: var(--bg-surface); border: 1px solid var(--border-medium); color: var(--text-main); font-size: 11.5px; padding: 0.3rem 0.5rem; border-radius: 4px; cursor: pointer; max-width: 100%;">
                 <option value="retention_asc">⚠️ Niedrigste Retention (Schwachstellen zuerst)</option>
                 <option value="neglected">⏳ Am längsten nicht wiederholt (Älteste zuerst)</option>
                 <option value="retention_desc">🟢 Höchste Retention zuerst</option>
@@ -1027,7 +1027,7 @@
        PAGE: UZH DOZENTEN & PRÜFUNGS-INTELLIGENCE
        ========================================================================= -->
   <div id="page-exam-intel" class="app-page">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 1.25rem 1.75rem 2.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+    <div class="app-page-container">
       
       <!-- Hero Card -->
       <div class="advisor-hero-search-card">
@@ -1055,7 +1055,7 @@
         </div>
 
         <!-- Modulprüfungen 1 & 2 Live-Score Simulator Banner -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
           <!-- MP 1 Card -->
           <div style="background: rgba(88, 166, 255, 0.06); border: 1px solid rgba(88, 166, 255, 0.35); border-radius: 10px; padding: 1.1rem; display: flex; flex-direction: column; gap: 0.5rem;" id="cardMp1Simulation">
             <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -1145,7 +1145,7 @@
         <!-- Top Global Search & Yield Filter Controls -->
         <div style="border-top: 1px solid var(--border-subtle); padding-top: 1.1rem; display: flex; flex-direction: column; gap: 0.85rem;">
           <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; justify-content: space-between;">
-            <div style="position: relative; flex: 1; min-width: 300px;">
+            <div style="position: relative; flex: 1; min-width: min(300px, 100%);">
               <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text-muted); pointer-events: none;">🔍</span>
               <input type="text" id="examIntelGlobalSearch" placeholder="Spezifisches Thema, Anki-Deck, Dozent oder Stichwort suchen (z. B. Gerinnung, Astrup, Hypoxie, EKG, Aminosäuren, Wagner, Tuzlak)..." oninput="handleExamIntelGlobalSearch(this.value)" style="width: 100%; padding: 0.65rem 2.2rem 0.65rem 2.2rem; background: var(--bg-surface-elevated, #161b22); border: 1px solid var(--border-subtle); border-radius: 8px; color: #f0f6fc; font-size: 13px; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--accent-blue)';" onblur="this.style.borderColor='var(--border-subtle)';">
               <button type="button" id="btnClearExamIntelSearch" onclick="clearExamIntelSearch()" style="display: none; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--text-muted); font-size: 14px; cursor: pointer; padding: 2px 6px;">✕</button>
@@ -1205,7 +1205,7 @@
           </div>
         </div>
         <div class="exam-intel-accordion-body" id="actionableSectionBody">
-          <div id="actionableRoiContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 0.85rem;">
+          <div id="actionableRoiContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 0.85rem;">
             <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 13px; grid-column: 1 / -1;">
               Berechne persönliche Lern-Hebel...
             </div>
@@ -1265,7 +1265,7 @@
           </div>
         </div>
         <div class="exam-intel-accordion-body" id="profsSectionBody">
-          <div id="professorsGridContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.25rem;">
+          <div id="professorsGridContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1.25rem;">
             <div style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 13px; grid-column: 1 / -1;">
               Lade Dozentenprofile und Prüfungs-Dossiers...
             </div>
@@ -1320,7 +1320,7 @@
        PAGE 5: ANKI & RETENTION RADAR
        ========================================================================= -->
   <div id="page-analytics" class="app-page">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 1.25rem 1.75rem 2.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+    <div class="app-page-container">
       
       <!-- Top Analytics Header Card -->
       <div class="advisor-hero-search-card">
@@ -1339,20 +1339,20 @@
         </div>
 
         <!-- 14-Tage Retentions-Radar & Workload-Vorschau -->
-        <div style="background: rgba(13, 17, 23, 0.95); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(88, 166, 255, 0.25); font-size: 12px; margin-bottom: 1rem;">
+        <div class="forecast-radar-card" style="background: rgba(13, 17, 23, 0.95); padding: 0.85rem 1rem; border-radius: 8px; border: 1px solid rgba(88, 166, 255, 0.25); font-size: 12px; margin-bottom: 1rem; min-width: 0; max-width: 100%;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;">
-            <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
               <strong style="color: #58a6ff; font-size: 13px;">14-Tage Retentions-Radar (Fälligkeits-Vorschau)</strong>
               <span id="pageForecastSpikeBadge" style="display: none; padding: 0.15rem 0.45rem; border-radius: 4px; font-size: 10.5px; font-weight: 600; background: rgba(248,81,73,0.2); color: #ff7b72; border: 1px solid rgba(248,81,73,0.4);">Spike erkannt</span>
             </div>
-            <div style="display: flex; gap: 0.75rem; font-size: 11px; color: var(--text-muted);">
+            <div style="display: flex; gap: 0.5rem 0.75rem; font-size: 11px; color: var(--text-muted); flex-wrap: wrap;">
               <span>14-Tage Summe: <strong id="pageForecastTotalVal" style="color: #e6edf3;">--</strong></span>
               <span>Ø Tag: <strong id="pageForecastAvgVal" style="color: #e6edf3;">--</strong></span>
               <span>Spitze: <strong id="pageForecastPeakVal" style="color: #e6edf3;">--</strong></span>
             </div>
           </div>
 
-          <div id="pageForecastBarsContainer" style="display: flex; gap: 5px; align-items: flex-end; height: 75px; padding-top: 15px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 4px;">
+          <div id="pageForecastBarsContainer" class="forecast-bars-track" style="display: flex; gap: 5px; align-items: flex-end; height: 75px; padding-top: 15px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 4px;">
             <!-- 15 bars populated dynamically -->
           </div>
 
@@ -1377,8 +1377,12 @@
           }
           @media (max-width: 1080px) {
             .triage-3-split-grid {
-              grid-template-columns: 1fr;
+              grid-template-columns: minmax(0, 1fr);
             }
+          }
+          .triage-3-split-grid > * {
+            min-width: 0;
+            max-width: 100%;
           }
           .triage-briefing-card details > summary {
             list-style: none;
@@ -1388,7 +1392,7 @@
             display: none;
           }
         </style>
-        <div style="background: rgba(22, 27, 34, 0.95); padding: 1.25rem; border-radius: 10px; border: 1px solid rgba(88, 166, 255, 0.3); font-size: 12px; margin-bottom: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+        <div class="triage-3-shell" style="background: rgba(22, 27, 34, 0.95); padding: 1.25rem; border-radius: 10px; border: 1px solid rgba(88, 166, 255, 0.3); font-size: 12px; margin-bottom: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.3); min-width: 0; max-width: 100%;">
           
           <!-- Header Strip -->
           <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
@@ -1444,9 +1448,9 @@
           <!-- 2-COLUMN SPLIT: Left = Today's Focus Checklist & Anki Filter | Right = Daily Prof Exam Briefing -->
           <div class="triage-3-split-grid">
             <!-- LEFT COLUMN: TOP PRIORITY FOCUS BOX -->
-            <div id="pageTriageTopFocusBox" style="background: linear-gradient(180deg, rgba(31, 111, 235, 0.14) 0%, rgba(13, 17, 23, 0.96) 100%); border: 2px solid rgba(56, 139, 253, 0.5); border-radius: 10px; padding: 1rem 1.15rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 0.85rem;">
-                <div>
+            <div id="pageTriageTopFocusBox" style="background: linear-gradient(180deg, rgba(31, 111, 235, 0.14) 0%, rgba(13, 17, 23, 0.96) 100%); border: 2px solid rgba(56, 139, 253, 0.5); border-radius: 10px; padding: 1rem 1.15rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); min-width: 0; max-width: 100%;">
+              <div class="triage-focus-header" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 0.85rem;">
+                <div style="min-width: 0; flex: 1 1 220px;">
                   <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
                     <span style="font-size: 13.5px; font-weight: 800; color: #e6edf3; letter-spacing: 0.2px;">📌 HEUTE WIEDERHOLEN: FOKUS-CHECKLISTE</span>
                     <span id="pageTriageCoveragePill" style="font-size: 10.5px; padding: 0.12rem 0.5rem; border-radius: 10px; background: rgba(63, 185, 80, 0.18); border: 1px solid rgba(63, 185, 80, 0.4); color: #3fb950; font-weight: 700;">
@@ -1457,9 +1461,12 @@
                     Strikt nach Zonen (#1 A1 Vortag → A2 Jung ≤5d → B High-Yield → C Rotation).
                   </div>
                 </div>
-                <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                <div class="triage-action-buttons" style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
                   <button type="button" id="btnCopyPageTriageQuery" onclick="copyPageTriageQuery()" class="btn-primary" style="font-size: 11px; padding: 0.35rem 0.8rem; background: #238636; border-color: #2ea043; color: #fff; font-weight: 600; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 4px;">
                     📋 Anki-Filter kopieren
+                  </button>
+                  <button type="button" id="btnOpenTriageDeckHelper" onclick="openTriageDeckHelperModal()" class="btn-secondary" style="font-size: 11px; padding: 0.35rem 0.7rem; background: rgba(56, 139, 253, 0.16); border: 1px solid rgba(56, 139, 253, 0.45); color: #79c0ff; font-weight: 600; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 4px;" title="Triage-Deck Schritt-für-Schritt am Handy/iPad/Desktop erstellen & Filter anzeigen">
+                    📱 Triage-Deck erstellen
                   </button>
                 </div>
               </div>
@@ -1468,25 +1475,30 @@
               <div id="pageTriageFilteredDeckAlert" style="display: none; margin-bottom: 0.7rem;"></div>
 
               <!-- Dynamic Checklist of Top Decks (#1 to #N) + Zone Summary + Completed Today + Rollover -->
-              <div id="pageTriageTopChecklistContainer">
+              <div id="pageTriageTopChecklistContainer" style="min-width: 0;">
                 <div style="color: var(--text-muted); padding: 0.5rem 0;">Berechne deine wichtigsten 350 Wiederholungen für heute...</div>
               </div>
 
               <!-- Compact exact subdeck query preview + chunk buttons + iPad AnkiMobile tip -->
-              <div style="margin-top: 0.7rem; padding-top: 0.55rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 0.35rem;">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
-                  <span style="font-size: 10px; color: var(--text-muted);">Präziser Subdeck-Suchbefehl (Desktop &amp; iPad):</span>
-                  <span id="pageTriageQueryPreview" style="font-family: monospace; font-size: 10px; color: #79c0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">is:due</span>
+              <div style="margin-top: 0.7rem; padding-top: 0.55rem; border-top: 1px dashed rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 0.4rem; min-width: 0;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; min-width: 0;">
+                  <span style="font-size: 10px; color: var(--text-muted);">Präziser Subdeck-Suchbefehl (Desktop, iPhone &amp; iPad):</span>
+                  <button type="button" onclick="openTriageDeckHelperModal()" style="background: transparent; border: none; color: #58a6ff; font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline;">
+                    Volltext &amp; Anleitung öffnen
+                  </button>
+                </div>
+                <div onclick="openTriageDeckHelperModal()" title="Antippen zum Öffnen / Kopieren" style="cursor: pointer; background: rgba(0,0,0,0.32); border: 1px solid rgba(88, 166, 255, 0.22); border-radius: 6px; padding: 0.35rem 0.55rem; min-width: 0; max-width: 100%; overflow: hidden;">
+                  <span id="pageTriageQueryPreview" style="display: block; font-family: monospace; font-size: 10px; color: #79c0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;">is:due</span>
                 </div>
                 <div id="pageTriageQueryChunks" style="display: none; flex-wrap: wrap; align-items: center; gap: 0.35rem;"></div>
                 <div id="pageTriageIpadTip" style="font-size: 10.5px; color: #8b949e; background: rgba(56, 139, 253, 0.08); border: 1px solid rgba(56, 139, 253, 0.22); border-radius: 5px; padding: 0.28rem 0.55rem;">
-                  📱 <strong>Tipp iPad (AnkiMobile):</strong> Stapel-Limit im Filterstapel passend auf <strong>350</strong> stellen.
+                  📱 <strong>Tipp Handy &amp; iPad (AnkiMobile):</strong> Stapel-Limit im Filterstapel passend auf <strong>350</strong> stellen.
                 </div>
               </div>
             </div>
 
             <!-- RIGHT COLUMN: DAILY DYNAMIC PROFESSOR EXAM BRIEFING -->
-            <div id="pageTriageProfBriefingBox" style="background: linear-gradient(180deg, rgba(163, 113, 247, 0.12) 0%, rgba(13, 17, 23, 0.96) 100%); border: 2px solid rgba(163, 113, 247, 0.42); border-radius: 10px; padding: 1rem 1.15rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);">
+            <div id="pageTriageProfBriefingBox" style="background: linear-gradient(180deg, rgba(163, 113, 247, 0.12) 0%, rgba(13, 17, 23, 0.96) 100%); border: 2px solid rgba(163, 113, 247, 0.42); border-radius: 10px; padding: 1rem 1.15rem; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); min-width: 0; max-width: 100%;">
               <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; flex-wrap: wrap; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.75rem; margin-bottom: 0.85rem;">
                 <div>
                   <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
@@ -1542,7 +1554,7 @@
        PAGE 5: STUNDENPLAN & SETUP (CONTROL CENTER)
        ========================================================================= -->
   <div id="page-setup" class="app-page">
-    <div style="max-width: 1400px; margin: 0 auto; padding: 1.25rem 1.75rem 2.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+    <div class="app-page-container">
       <div class="advisor-hero-search-card">
         <h2 style="margin: 0 0 1rem 0; font-size: 17px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem;">
           Stundenplan-Import, Kalender-URL &amp; Einstellungen
@@ -2047,7 +2059,7 @@
 
       <!-- Roadmap Search & Filter Toolbar -->
       <div class="deck-tree-toolbar" style="border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
-        <div class="deck-search-wrap" style="flex: 1; min-width: 250px;">
+        <div class="deck-search-wrap" style="flex: 1; min-width: min(250px, 100%);">
           
           <input type="text" id="roadmapSearchInput" placeholder="Roadmap durchsuchen (z. B. Tag 20, Herz, Magen, 2026-10-15)..." oninput="handleFilterRoadmap(this.value)">
         </div>
@@ -2366,6 +2378,76 @@
     </div>
   </div>
 
+  <!-- TRIAGE-DECK MOBILE & DESKTOP HELPER MODAL (1-TAP COPY + ANKIMOBILE GUIDE) -->
+  <div id="triageDeckHelperModal" class="modal-backdrop" style="display: none;" onclick="handleModalBackdropClick(event)">
+    <div class="roadmap-modal-content triage-helper-modal-card" onclick="event.stopPropagation()" style="max-width: 560px; border-radius: 12px; border: 1px solid rgba(56, 139, 253, 0.45); background: var(--bg-surface-elevated, #161b22); box-shadow: 0 16px 40px rgba(0,0,0,0.75); overflow: hidden; max-height: 90vh; display: flex; flex-direction: column;">
+      <div style="padding: 1rem 1.15rem; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; background: rgba(31, 111, 235, 0.12); flex-shrink: 0;">
+        <div style="min-width: 0;">
+          <h3 id="triageHelperModalTitle" style="margin: 0; font-size: 15px; font-weight: 800; color: #f0f6fc;">📱 Triage-Deck in Anki erstellen</h3>
+          <div id="triageHelperModalSub" style="font-size: 11.5px; color: #79c0ff; margin-top: 2px;">
+            1-Klick Kopieren für iPhone / iPad (AnkiMobile) &amp; Desktop
+          </div>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="closeTriageDeckHelperModal()" title="Schließen">✕</button>
+      </div>
+
+      <div style="padding: 1rem 1.15rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.85rem;">
+        <!-- Key Settings Chips -->
+        <div id="triageHelperSettingsGrid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;">
+          <div style="background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(63, 185, 80, 0.35); border-radius: 8px; padding: 0.55rem 0.65rem; text-align: center;">
+            <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Karten-Limit</div>
+            <div id="triageHelperLimitVal" style="font-size: 18px; font-weight: 800; color: #3fb950; margin-top: 2px;">350</div>
+          </div>
+          <div style="background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(88, 166, 255, 0.35); border-radius: 8px; padding: 0.55rem 0.65rem; text-align: center;">
+            <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Subdecks</div>
+            <div id="triageHelperSubdeckVal" style="font-size: 18px; font-weight: 800; color: #79c0ff; margin-top: 2px;">--</div>
+          </div>
+          <div style="background: rgba(13, 17, 23, 0.85); border: 1px solid rgba(210, 168, 255, 0.35); border-radius: 8px; padding: 0.55rem 0.65rem; text-align: center;">
+            <div style="font-size: 10px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Sortierung</div>
+            <div style="font-size: 11px; font-weight: 700; color: #d2a8ff; margin-top: 4px; line-height: 1.2;">Aufst. Intervall</div>
+          </div>
+        </div>
+
+        <!-- Primary 1-Tap Copy Button -->
+        <button type="button" id="btnModalCopyTriageQuery" onclick="copyTriageModalQuery(this)" class="btn-primary" style="width: 100%; min-height: 46px; font-size: 14px; font-weight: 700; background: #238636; border-color: #2ea043; color: #fff; border-radius: 8px; justify-content: center;">
+          📋 Triage-Filter jetzt kopieren
+        </button>
+
+        <!-- Chunk Buttons (for long queries on iOS/iPadOS) -->
+        <div id="triageHelperModalChunks" style="display: none; flex-direction: column; gap: 0.4rem; background: rgba(210, 153, 34, 0.08); border: 1px solid rgba(210, 153, 34, 0.3); border-radius: 8px; padding: 0.65rem 0.75rem;"></div>
+
+        <!-- Direct Selectable Textarea (100% iOS-proof manual fallback) -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem; gap: 0.5rem;">
+            <label for="triageHelperQueryTextarea" style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Exakter Anki-Suchbegriff:</label>
+            <button type="button" onclick="selectAllTriageModalQuery()" class="btn-secondary" style="font-size: 10.5px; padding: 0.18rem 0.5rem;">Alles markieren</button>
+          </div>
+          <textarea id="triageHelperQueryTextarea" readonly rows="4" onclick="this.focus(); this.select();" style="width: 100%; background: #0d1117; border: 1px solid rgba(88, 166, 255, 0.35); border-radius: 8px; color: #79c0ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.45; padding: 0.6rem 0.7rem; resize: vertical; -webkit-user-select: text; user-select: text;"></textarea>
+          <div id="triageHelperCharCount" style="font-size: 10.5px; color: var(--text-dim); margin-top: 3px;"></div>
+        </div>
+
+        <!-- Step-by-step AnkiMobile iPhone/iPad guide -->
+        <div style="background: rgba(56, 139, 253, 0.07); border: 1px solid rgba(56, 139, 253, 0.25); border-radius: 8px; padding: 0.75rem 0.85rem; font-size: 12px; color: #c9d1d9; line-height: 1.5;">
+          <div style="font-weight: 700; color: #79c0ff; margin-bottom: 0.35rem;">📱 So erstellst du das Triage-Deck am Handy (AnkiMobile):</div>
+          <ol style="margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem;">
+            <li>Oben auf <strong>„Triage-Filter jetzt kopieren“</strong> tippen.</li>
+            <li>In <strong>AnkiMobile</strong> oben rechts auf <strong>+ / Zahnrad → Gefilterter Stapel</strong> tippen (oder bestehenden Triage-Stapel öffnen → <strong>Optionen</strong>).</li>
+            <li>Bei <strong>Suche</strong> einfügen, <strong>Limit</strong> auf <strong id="triageHelperLimitStep">350</strong> stellen, Sortierung auf <strong>Aufsteigende Intervalle</strong>, <strong>Karten neu planen</strong> AN lassen → <strong>Erstellen / Neu aufbauen</strong>.</li>
+          </ol>
+          <div style="font-size: 11px; color: #8b949e; margin-top: 0.45rem; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 0.35rem;">
+            💡 <strong>Tipp:</strong> Am einfachsten immer denselben Filterstapel behalten und täglich nur über <em>Optionen → Suche ersetzen → Neu aufbauen</em> aktualisieren (keine blockierten Karten!).
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 0.75rem 1.15rem; background: rgba(0, 0, 0, 0.25); border-top: 1px solid var(--border-subtle); display: flex; justify-content: flex-end; flex-shrink: 0;">
+        <button type="button" class="btn-secondary" onclick="closeTriageDeckHelperModal()" style="font-size: 12px; padding: 0.4rem 1rem;">
+          Schließen
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Mobile Bottom Navigation Bar (Fixed at bottom on phones) -->
   <nav class="mobile-bottom-nav" role="navigation" aria-label="Mobile Navigation">
     <button type="button" class="bottom-nav-item active" data-page="page-today" onclick="switchAppPage('page-today')">
@@ -2385,7 +2467,7 @@
       <span class="bottom-nav-label">Decks</span>
     </button>
     <button type="button" class="bottom-nav-item" data-page="page-exam-intel" onclick="switchAppPage('page-exam-intel')">
-      <span class="bottom-nav-icon" style="font-size: 16px;">🎓</span>
+      <span class="bottom-nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span>
       <span class="bottom-nav-label">Profs</span>
     </button>
     <button type="button" class="bottom-nav-item" data-page="page-analytics" onclick="switchAppPage('page-analytics')">
@@ -2417,7 +2499,7 @@
       }
     } catch (e) {}
   </script>
-  <script src="/static/app.js?v=60.0"></script>
+  <script src="/static/app.js?v=61.0"></script>
   <script>
     // NUCLEAR SW RESET: Unregister ALL service workers unconditionally.
     // The SW caused cache poisoning bugs. We disable it permanently.

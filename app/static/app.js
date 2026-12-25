@@ -2330,9 +2330,11 @@ window.closeAnkiDeckTreeModal = closeAnkiDeckTreeModal;
 function handleModalBackdropClick(event) {
   if (event.target.id === 'ankiDeckTreeModal') closeAnkiDeckTreeModal();
   if (event.target.id === 'curriculumRoadmapModal' && window.closeCurriculumRoadmapModal) window.closeCurriculumRoadmapModal();
+  if (event.target.id === 'curriculumSwapModal' && window.closeCurriculumSwapModal) window.closeCurriculumSwapModal();
   if (event.target.id === 'rhythmBlockActionModal' && window.closeRhythmBlockActionModal) window.closeRhythmBlockActionModal();
   if (event.target.id === 'rhythmAddPauseModal' && window.closeAddPauseModal) window.closeAddPauseModal();
   if (event.target.id === 'professorExamModal' && window.closeProfessorExamModal) window.closeProfessorExamModal();
+  if (event.target.id === 'triageDeckHelperModal' && window.closeTriageDeckHelperModal) window.closeTriageDeckHelperModal();
 }
 window.handleModalBackdropClick = handleModalBackdropClick;
 
@@ -4684,7 +4686,7 @@ async function loadBacklogTriage(maxCapacity = 350) {
       const fsrsNote = isSmart
         ? ' • <span style="color:#79c0ff;">Smart-Filter (<code>prop:r</code>) nutzt FSRS</span>'
         : '';
-      ipadTipEl.innerHTML = `📱 <strong>Filterstapel-Einstellung (Desktop &amp; iPad):</strong> Limit auf <strong>${capLbl}</strong> stellen (${selectedSubdeckCount} Subdecks) • Sortierung: <strong>Aufsteigende Intervalle</strong> (A1 &amp; A2 zuerst) • Bestehenden Stapel per <strong>Optionen → Neu aufbauen</strong> aktualisieren${fsrsNote}.`;
+      ipadTipEl.innerHTML = `📱 <strong>Filterstapel-Einstellung (Handy, iPad &amp; Desktop):</strong> Limit auf <strong>${capLbl}</strong> stellen (${selectedSubdeckCount} Subdecks) • Sortierung: <strong>Aufsteigende Intervalle</strong> (A1 &amp; A2 zuerst) • Bestehenden Stapel per <strong>Optionen → Neu aufbauen</strong> aktualisieren${fsrsNote}.`;
     }
     if (pageCoveragePill) {
       const a1Tag = a1Overflow > 0 ? ` • 🔥 +${a1Overflow} A1 Vortag` : '';
@@ -4874,8 +4876,8 @@ async function loadBacklogTriage(maxCapacity = 350) {
           }
 
           checklistHtml += `
-            <div style="border: ${rowBorder}; background: ${rowBg}; border-radius: 8px; padding: 0.65rem 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-              <div style="flex: 1; min-width: 240px;">
+            <div class="triage-checklist-row" style="border: ${rowBorder}; background: ${rowBg}; border-radius: 8px; padding: 0.65rem 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <div class="triage-checklist-main" style="flex: 1 1 220px; min-width: 0;">
                 <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
                   <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 6px; background: ${isVortagNew ? '#da3633' : (item.zone === 'A2' ? '#d97706' : '#1f6feb')}; color: #fff; font-weight: 800; font-size: 11.5px;">
                     #${rankNum}
@@ -4883,13 +4885,13 @@ async function loadBacklogTriage(maxCapacity = 350) {
                   <span style="font-size: 10px; font-weight: 700; color: ${item.color}; background: ${item.color}18; border: 1px solid ${item.color}40; padding: 0.1rem 0.42rem; border-radius: 4px;">
                     ${escapeHtml(zoneBadgeText)}
                   </span>
-                  <strong style="font-size: 13px; color: #f0f6fc;">
+                  <strong style="font-size: 13px; color: #f0f6fc; overflow-wrap: anywhere;">
                     ${escapeHtml(item.themenblock)} › ${escapeHtml(item.dozent)}
                   </strong>
                   ${isSmart && solidCnt > 0 ? `<span style="font-size: 9.5px; padding: 0.08rem 0.4rem; border-radius: 10px; background: rgba(63, 185, 80, 0.14); border: 1px solid rgba(63, 185, 80, 0.35); color: #3fb950; font-weight: 600;">🟢 ${solidCnt} skip</span>` : ''}
                 </div>
                 ${subdeckHtml}
-                <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; font-size: 10.5px; color: #8b949e; margin-top: 0.32rem;">
+                <div style="display: flex; gap: 0.5rem 0.75rem; flex-wrap: wrap; font-size: 10.5px; color: #8b949e; margin-top: 0.32rem;">
                   <span>⏱️ <strong style="color: #e6edf3;">vor ${escapeHtml(item.days_since_last_review_str)}</strong></span>
                   ${item.avg_retrievability_pct != null ? `<span>🧠 Recall: <strong style="color: ${item.avg_retrievability_pct < rPct ? '#ff7b72' : '#58a6ff'};">${item.avg_retrievability_pct}%</strong></span>` : ''}
                   <span>🎯 Retention: <strong style="color: ${item.retention_rate_pct < 70 ? '#ff7b72' : '#3fb950'};">${item.retention_rate_pct}%</strong></span>
@@ -4897,8 +4899,8 @@ async function loadBacklogTriage(maxCapacity = 350) {
                 </div>
               </div>
 
-              <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-                <div style="text-align: right; background: ${isPartial ? 'rgba(210, 153, 34, 0.14)' : 'rgba(46, 160, 67, 0.16)'}; border: 1px solid ${isPartial ? 'rgba(210, 153, 34, 0.45)' : 'rgba(63, 185, 80, 0.45)'}; padding: 0.35rem 0.65rem; border-radius: 7px;">
+              <div class="triage-checklist-actions" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <div class="triage-card-count-box" style="text-align: right; background: ${isPartial ? 'rgba(210, 153, 34, 0.14)' : 'rgba(46, 160, 67, 0.16)'}; border: 1px solid ${isPartial ? 'rgba(210, 153, 34, 0.45)' : 'rgba(63, 185, 80, 0.45)'}; padding: 0.35rem 0.65rem; border-radius: 7px;">
                   <div style="font-size: 13px; font-weight: 800; color: ${isPartial ? '#e3b341' : '#3fb950'};">
                     ${cardBoxTitle}
                   </div>
@@ -4906,7 +4908,7 @@ async function loadBacklogTriage(maxCapacity = 350) {
                     ${cardBoxSub}
                   </div>
                 </div>
-                <button type="button" onclick="copyAnkiQuery('${encodeURIComponent(rowQuery)}', this)" class="btn-secondary" style="font-size: 10px; padding: 0.32rem 0.55rem; color: #c9d1d9; border-radius: 5px; cursor: pointer;">
+                <button type="button" onclick="copyAnkiQuery('${encodeURIComponent(rowQuery)}', this)" class="btn-secondary triage-row-copy-btn" style="font-size: 10px; padding: 0.32rem 0.55rem; color: #c9d1d9; border-radius: 5px; cursor: pointer;">
                   📋 Filter
                 </button>
               </div>
@@ -4924,7 +4926,7 @@ async function loadBacklogTriage(maxCapacity = 350) {
               <span>📅 AUTOMATISCHE ROTATION DER RESTLICHEN ${deferredCount} KARTEN:</span>
               <span style="font-size: 10px; color: #8b949e; font-weight: 500;">Spätestens nach 10d rückt jedes Deck per Anti-Starvation hoch</span>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.5rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 0.5rem;">
               ${rolloverDays.slice(0, 3).map(rDay => {
                 const deckPills = (rDay.decks || []).slice(0, 6).map(d =>
                   `<span style="display:inline-block; font-size:10px; color:#c9d1d9; background:rgba(255,255,255,0.06); padding:0.1rem 0.38rem; border-radius:4px; margin:2px 3px 2px 0;"><strong>${escapeHtml(d.dozent)}</strong>${d.subdeck ? `: ${escapeHtml(d.subdeck.slice(0, 22))}` : ''} (${d.cards})</span>`
@@ -4976,13 +4978,13 @@ async function loadBacklogTriage(maxCapacity = 350) {
       const headerBg = hasDue ? 'rgba(210, 153, 34, 0.08)' : 'rgba(255, 255, 255, 0.02)';
 
       tbHtml += `
-        <div class="triage-tb-card" style="border: 1px solid ${borderCol}; border-radius: 8px; background: rgba(0,0,0,0.2); overflow: hidden;">
-          <div style="background: ${headerBg}; padding: 0.6rem 0.85rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06);">
-            <div style="display: flex; align-items: center; gap: 0.6rem;">
+        <div class="triage-tb-card" style="border: 1px solid ${borderCol}; border-radius: 8px; background: rgba(0,0,0,0.2); overflow: hidden; min-width: 0;">
+          <div style="background: ${headerBg}; padding: 0.6rem 0.85rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; min-width: 0;">
               <span style="font-size: 13.5px; font-weight: 700; color: #e6edf3;">📚 ${escapeHtml(tb.name)}</span>
               <span style="font-size: 11px; color: var(--text-muted);">(${profCount} Dozenten-Bereiche)</span>
             </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 11.5px;">
+            <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; font-size: 11.5px;">
               ${hasDue ? `
                 <span style="background: rgba(248, 81, 73, 0.15); color: #ff7b72; border: 1px solid rgba(248,81,73,0.3); padding: 0.1rem 0.45rem; border-radius: 12px; font-weight: 700;">
                   ${isSmart ? `${smartDueTb} nötig / ${totalDueToday} fällig` : `${totalDueToday} heute fällig`}
@@ -5055,10 +5057,187 @@ async function loadBacklogTriage(maxCapacity = 350) {
   }
 }
 
-function copyPageTriageQuery() {
-  const query = latestTriageData ? (latestTriageData.budget_combined_anki_query || latestTriageData.urgent_combined_anki_query || 'is:due') : 'is:due';
+function execCommandCopyFallback(text) {
+  try {
+    const el = document.createElement('textarea');
+    el.value = text;
+    el.setAttribute('readonly', '');
+    el.style.position = 'fixed';
+    el.style.top = '0';
+    el.style.left = '-9999px';
+    el.style.opacity = '0';
+    el.style.fontSize = '16px';
+    document.body.appendChild(el);
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '')
+      || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      el.contentEditable = 'true';
+      el.readOnly = false;
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      if (sel) {
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+      el.setSelectionRange(0, text.length);
+    } else {
+      el.focus();
+      el.select();
+    }
+
+    const ok = document.execCommand('copy');
+    document.body.removeChild(el);
+    return Boolean(ok);
+  } catch (e) {
+    return false;
+  }
+}
+
+async function copyTextToClipboardReliable(text) {
+  if (!text) return false;
+  if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      // Fall through to synchronous iOS/legacy textarea copy
+    }
+  }
+  return execCommandCopyFallback(text);
+}
+
+function getActiveTriageQueryAndMeta() {
+  const data = latestTriageData || null;
+  const query = data
+    ? (data.budget_combined_anki_query || data.urgent_combined_anki_query || 'is:due')
+    : 'is:due';
+  const chunks = (data && Array.isArray(data.budget_combined_anki_query_chunks) && data.budget_combined_anki_query_chunks.length > 0)
+    ? data.budget_combined_anki_query_chunks
+    : [query];
+  const limit = data
+    ? (data.deck_build_limit != null
+        ? Number(data.deck_build_limit)
+        : (data.budget_accumulated_cards != null ? Number(data.budget_accumulated_cards) : (currentTriageBudget || 350)))
+    : (currentTriageBudget || 350);
+  const subdeckCount = (data && Array.isArray(data.selected_subdecks)) ? data.selected_subdecks.length : null;
+  return { data, query, chunks, limit, subdeckCount };
+}
+
+async function openTriageDeckHelperModal(customQuery = null, customTitle = null) {
+  const modal = document.getElementById('triageDeckHelperModal');
+  if (!modal) return;
+
+  if (!customQuery && !latestTriageData && typeof loadBacklogTriage === 'function') {
+    await loadBacklogTriage(currentTriageBudget || 350);
+  }
+
+  const meta = getActiveTriageQueryAndMeta();
+  const queryText = customQuery || meta.query;
+  const isCustomSingle = Boolean(customQuery);
+
+  const titleEl = document.getElementById('triageHelperModalTitle');
+  const subEl = document.getElementById('triageHelperModalSub');
+  const limitValEl = document.getElementById('triageHelperLimitVal');
+  const subdeckValEl = document.getElementById('triageHelperSubdeckVal');
+  const limitStepEl = document.getElementById('triageHelperLimitStep');
+  const settingsGridEl = document.getElementById('triageHelperSettingsGrid');
+  const textareaEl = document.getElementById('triageHelperQueryTextarea');
+  const charCountEl = document.getElementById('triageHelperCharCount');
+  const chunksWrapEl = document.getElementById('triageHelperModalChunks');
+  const copyBtnEl = document.getElementById('btnModalCopyTriageQuery');
+
+  if (titleEl) titleEl.textContent = customTitle || '📱 Triage-Deck in Anki erstellen';
+  if (subEl) {
+    subEl.textContent = isCustomSingle
+      ? 'Direkt-Filter zum Kopieren für AnkiMobile (iPhone/iPad) & Desktop'
+      : '1-Klick Kopieren für iPhone / iPad (AnkiMobile) & Desktop';
+  }
+  if (settingsGridEl) settingsGridEl.style.display = isCustomSingle ? 'none' : 'grid';
+  if (limitValEl) limitValEl.textContent = String(meta.limit || 350);
+  if (limitStepEl) limitStepEl.textContent = String(meta.limit || 350);
+  if (subdeckValEl) subdeckValEl.textContent = meta.subdeckCount != null ? String(meta.subdeckCount) : '--';
+  if (textareaEl) textareaEl.value = queryText;
+  if (charCountEl) charCountEl.textContent = `${queryText.length} Zeichen • Tippe in das Feld oder auf den grünen Button zum Kopieren.`;
+  if (copyBtnEl) {
+    copyBtnEl.innerHTML = isCustomSingle ? '📋 Filter jetzt kopieren' : '📋 Triage-Filter jetzt kopieren';
+    copyBtnEl.style.background = '#238636';
+  }
+
+  if (chunksWrapEl) {
+    if (!isCustomSingle && meta.chunks.length > 1) {
+      chunksWrapEl.style.display = 'flex';
+      chunksWrapEl.innerHTML = `
+        <div style="font-size: 11px; font-weight: 700; color: #e3b341;">
+          📱 Lange Suche (${queryText.length} Zeichen) – falls AnkiMobile kürzt, Teil-Filter nutzen:
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+          ${meta.chunks.map((ch, idx) => `
+            <button type="button" onclick="copyPageTriageQueryChunk(${idx}, this)" class="btn-secondary" style="flex: 1 1 130px; min-height: 36px; font-size: 11.5px; color: #79c0ff; border: 1px solid rgba(56,139,253,0.45); background: rgba(31,111,235,0.18); justify-content: center;">
+              📋 Teil ${idx + 1}/${meta.chunks.length} (${ch.length} Z.)
+            </button>
+          `).join('')}
+        </div>
+      `;
+    } else {
+      chunksWrapEl.style.display = 'none';
+      chunksWrapEl.innerHTML = '';
+    }
+  }
+
+  modal.style.display = 'flex';
+}
+
+function closeTriageDeckHelperModal() {
+  const modal = document.getElementById('triageDeckHelperModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function selectAllTriageModalQuery() {
+  const textareaEl = document.getElementById('triageHelperQueryTextarea');
+  if (!textareaEl) return;
+  textareaEl.focus();
+  textareaEl.select();
+  try { textareaEl.setSelectionRange(0, textareaEl.value.length); } catch (e) {}
+}
+
+async function copyTriageModalQuery(btn) {
+  const textareaEl = document.getElementById('triageHelperQueryTextarea');
+  const query = textareaEl ? textareaEl.value : getActiveTriageQueryAndMeta().query;
+  const ok = await copyTextToClipboardReliable(query);
+  if (ok) {
+    if (btn) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '✓ Kopiert! Jetzt in AnkiMobile einfügen';
+      btn.style.background = '#2ea043';
+      setTimeout(() => {
+        btn.innerHTML = orig;
+        btn.style.background = '#238636';
+      }, 2400);
+    }
+    if (typeof showToast === 'function') {
+      showToast('✓ Anki-Filter kopiert! In Anki: Gefilterter Stapel → Einfügen');
+    }
+  } else {
+    selectAllTriageModalQuery();
+    if (typeof showToast === 'function') {
+      showToast('Text markiert – bitte oben kurz auf „Kopieren“ tippen.');
+    }
+  }
+}
+
+async function copyPageTriageQuery() {
+  let neededFetch = false;
+  if (!latestTriageData && typeof loadBacklogTriage === 'function') {
+    neededFetch = true;
+    await loadBacklogTriage(currentTriageBudget || 350);
+  }
+  const { query, limit } = getActiveTriageQueryAndMeta();
   const btn = document.getElementById('btnCopyPageTriageQuery');
-  navigator.clipboard.writeText(query).then(() => {
+  const ok = await copyTextToClipboardReliable(query);
+
+  if (ok) {
     if (btn) {
       const orig = btn.innerHTML;
       btn.innerHTML = '<span>✓ Kopiert!</span>';
@@ -5066,22 +5245,25 @@ function copyPageTriageQuery() {
       setTimeout(() => {
         btn.innerHTML = orig;
         btn.style.background = '#238636';
-      }, 2000);
+      }, 2200);
     }
     if (typeof showToast === 'function') {
-      showToast('Anki-Filter kopiert! In Anki: Taste F (Gefilterter Stapel) ➔ Einfügen');
+      showToast(`✓ Triage-Filter kopiert! (Limit: ${limit}) – In Anki einfügen`);
     }
-  }).catch(() => {
-    prompt('Kopiere diesen Suchbegriff für Anki:', query);
-  });
+  } else {
+    // Seamless iOS fallback: open modal with pre-selected query instead of truncated prompt()
+    await openTriageDeckHelperModal(query, neededFetch ? '📱 Triage-Deck geladen – jetzt kopieren' : '📱 Triage-Filter kopieren');
+    selectAllTriageModalQuery();
+  }
 }
 
-function copyPageTriageQueryChunk(chunkIdx, btn) {
+async function copyPageTriageQueryChunk(chunkIdx, btn) {
   const chunks = (latestTriageData && Array.isArray(latestTriageData.budget_combined_anki_query_chunks))
     ? latestTriageData.budget_combined_anki_query_chunks
     : [];
   const query = chunks[chunkIdx] || (latestTriageData && latestTriageData.budget_combined_anki_query) || 'is:due';
-  navigator.clipboard.writeText(query).then(() => {
+  const ok = await copyTextToClipboardReliable(query);
+  if (ok) {
     if (btn) {
       const orig = btn.textContent;
       btn.textContent = `✓ Teil ${chunkIdx + 1} kopiert!`;
@@ -5092,30 +5274,38 @@ function copyPageTriageQueryChunk(chunkIdx, btn) {
       }, 2000);
     }
     if (typeof showToast === 'function') {
-      showToast(`Anki-Teilfilter ${chunkIdx + 1}/${chunks.length || 1} kopiert!`);
+      showToast(`✓ Anki-Teilfilter ${chunkIdx + 1}/${chunks.length || 1} kopiert!`);
     }
-  }).catch(() => {
-    prompt(`Kopiere Teilfilter ${chunkIdx + 1}:`, query);
-  });
+  } else {
+    await openTriageDeckHelperModal(query, `📱 Anki-Teilfilter ${chunkIdx + 1}/${chunks.length || 1}`);
+    selectAllTriageModalQuery();
+  }
 }
 
 function copyTriageQueryToClipboard() {
   copyPageTriageQuery();
 }
 
-function copyAnkiQuery(encodedQuery, btn) {
+async function copyAnkiQuery(encodedQuery, btn) {
   const query = decodeURIComponent(encodedQuery);
-  navigator.clipboard.writeText(query).then(() => {
-    const origText = btn.textContent;
-    btn.textContent = 'Kopiert!';
-    btn.style.color = '#3fb950';
-    setTimeout(() => {
-      btn.textContent = origText;
-      btn.style.color = '#c9d1d9';
-    }, 2000);
-  }).catch(() => {
-    prompt('Kopiere diesen Suchbegriff für Anki:', query);
-  });
+  const ok = await copyTextToClipboardReliable(query);
+  if (ok) {
+    if (btn) {
+      const origText = btn.textContent;
+      btn.textContent = '✓ Kopiert!';
+      btn.style.color = '#3fb950';
+      setTimeout(() => {
+        btn.textContent = origText;
+        btn.style.color = '#c9d1d9';
+      }, 2000);
+    }
+    if (typeof showToast === 'function') {
+      showToast('✓ Anki-Filter kopiert! In Anki einfügen.');
+    }
+  } else {
+    await openTriageDeckHelperModal(query, '📱 Anki-Filter kopieren');
+    selectAllTriageModalQuery();
+  }
 }
 async function emptyActiveAnkiFilteredDecks(btnEl) {
   const origText = btnEl ? btnEl.textContent : '';
@@ -5169,6 +5359,11 @@ window.copyPageTriageQueryChunk = copyPageTriageQueryChunk;
 window.copyTriageQueryToClipboard = copyTriageQueryToClipboard;
 window.copyAnkiQuery = copyAnkiQuery;
 window.emptyActiveAnkiFilteredDecks = emptyActiveAnkiFilteredDecks;
+window.openTriageDeckHelperModal = openTriageDeckHelperModal;
+window.closeTriageDeckHelperModal = closeTriageDeckHelperModal;
+window.copyTriageModalQuery = copyTriageModalQuery;
+window.selectAllTriageModalQuery = selectAllTriageModalQuery;
+window.copyTextToClipboardReliable = copyTextToClipboardReliable;
 
 // ============================================================================
 // PHASE 5: 14-TAGE RETENTIONS-RADAR & WORKLOAD-VORSCHAU
@@ -5281,7 +5476,7 @@ function renderWorkloadForecast(data) {
       : `${day.formatted_date}: ${cnt} Wiederholungen`;
 
     html += `
-      <div onclick="selectForecastDay(${idx})" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; position: relative; height: 100%;" title="${tooltipText}">
+      <div class="forecast-bar-col" onclick="selectForecastDay(${idx})" style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; cursor: pointer; position: relative; height: 100%;" title="${tooltipText}">
         <span style="font-size: 9.5px; font-weight: 600; color: ${cnt > 0 ? '#e6edf3' : 'var(--text-muted)'}; margin-bottom: 2px;">
           ${cnt > 0 ? cnt : ''}
         </span>
@@ -7715,7 +7910,7 @@ function renderAdvisorHero(lect) {
   if (ts.is_full_skip) {
     tsHeroHtml = `
       <div class="advisor-ts-hero-box" style="border-color: rgba(248, 81, 73, 0.35); background: rgba(248, 81, 73, 0.05);">
-        <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; min-width: 250px;">
+        <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; min-width: min(250px, 100%);">
           
           <div>
             <div style="font-size: 13px; font-weight: 700; color: #f85149; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
@@ -7745,7 +7940,7 @@ function renderAdvisorHero(lect) {
   } else if (ts.is_micro_deep_dive) {
     tsHeroHtml = `
       <div class="advisor-ts-hero-box" style="border-color: rgba(210, 153, 34, 0.45); background: rgba(210, 153, 34, 0.06);">
-        <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; min-width: 250px;">
+        <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; min-width: min(250px, 100%);">
           
           <div>
             <div style="font-size: 13px; font-weight: 700; color: #d29922; display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
@@ -7767,7 +7962,7 @@ function renderAdvisorHero(lect) {
   } else {
     tsHeroHtml = `
       <div class="advisor-ts-hero-box">
-        <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; min-width: 250px;">
+        <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; min-width: min(250px, 100%);">
           <span style="font-size: 24px;">⏱️</span>
           <div>
             <div style="font-size: 13px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
@@ -7804,7 +7999,7 @@ function renderAdvisorHero(lect) {
           const statusClass = isNeeded ? 'needed' : 'skipped';
           return `
             <div class="advisor-chapter-card ${statusClass}">
-              <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; min-width: 220px;">
+              <div style="display: flex; align-items: flex-start; gap: 0.65rem; flex: 1; min-width: min(220px, 100%);">
                 <span class="advisor-chapter-time" title="Klicke zum Kopieren" onclick="copyAnkiFactText('${encodeURIComponent(chap.start + ' - ' + chap.end)}', this)">
                   ⏱️ ${chap.start} – ${chap.end}
                 </span>
@@ -7886,7 +8081,7 @@ function renderAdvisorHero(lect) {
     <div class="advisor-decision-card" style="border-left: 4px solid ${borderColor};">
       
       <div class="advisor-decision-header">
-        <div style="flex: 1; min-width: 260px;">
+        <div style="flex: 1; min-width: min(260px, 100%);">
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
             <span style="font-size: 11px; background: var(--bg-surface-active); color: var(--text-muted); padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 600;">
               ${lect.date}
@@ -8036,10 +8231,11 @@ function renderAdvisorModuleFilters() {
   `).join('');
 }
 
-function copyAnkiFactText(encodedText, btnEl) {
+async function copyAnkiFactText(encodedText, btnEl) {
   const text = decodeURIComponent(encodedText);
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(text).then(() => {
+  const ok = await copyTextToClipboardReliable(text);
+  if (ok) {
+    if (btnEl) {
       const orig = btnEl.textContent;
       btnEl.textContent = '✓ Kopiert!';
       btnEl.style.color = '#3fb950';
@@ -8049,9 +8245,10 @@ function copyAnkiFactText(encodedText, btnEl) {
         btnEl.style.color = '';
         btnEl.style.borderColor = '';
       }, 2000);
-    });
+    }
+    if (typeof showToast === 'function') showToast('✓ In Zwischenablage kopiert!');
   } else {
-    showToast('Kopieren nicht unterstützt');
+    openTriageDeckHelperModal(text, '📋 Text kopieren');
   }
 }
 
@@ -8807,18 +9004,15 @@ function toggleAllDeckTopics(expandAll) {
   });
 }
 
-function copyDeckQueryToClipboard(ankiName) {
+async function copyDeckQueryToClipboard(ankiName) {
   const query = `deck:"${ankiName}"`;
-  if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(query).then(() => {
-      if (typeof showToast === 'function') {
-        showToast(`Anki-Suchstring kopiert: ${query}`);
-      }
-    }).catch(() => {
-      fallbackCopyDeckQuery(query);
-    });
+  const ok = await copyTextToClipboardReliable(query);
+  if (ok) {
+    if (typeof showToast === 'function') {
+      showToast(`✓ Anki-Suchstring kopiert: ${query}`);
+    }
   } else {
-    fallbackCopyDeckQuery(query);
+    openTriageDeckHelperModal(query, '📱 Anki-Deck-Filter kopieren');
   }
 }
 
@@ -9714,7 +9908,7 @@ function renderExamIntelPage() {
               <span>📁 ${escapeHtml(blockName)}</span>
               <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);">${blockDecks.length} Sets in Anki-Reihenfolge</span>
             </div>
-            <div style="padding: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 0.85rem;">
+            <div style="padding: 0.85rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 0.85rem;">
         `;
 
         blockDecks.forEach(d => {

@@ -1,0 +1,1441 @@
+Biochemiepraktikum - Versuchsteil
+Biochemisches Institut der Universit
+urich
+Leitung: Sergio Gloor
+Severine Lobet
+Erika Jordi
+2015
+A6
+	iii
+Grundregeln f
+ur sicheres Arbeiten im biochemischen Labor
+1. Fenster und T
+uren der Arbeitsbereiche sollen w
+ahrend der Arbeit (falls nicht anders
+geregelt) geschlossen sein
+2. Tragen Sie einen Labormantel (zugekn
+opft)
+3. Beim Arbeiten mit S
+auren, Basen und organischen L
+osungsmitteln Schutzbrille tragen
+4. Deponieren Sie Kleider und Taschen an den daf
+ur vorgesehenen Pl
+atzen ausserhalb des
+Labors
+5. In den Arbeitsr
+aumen darf nicht getrunken, gegessen, oder geraucht werden
+6. Pipettieren mit dem Mund ist untersagt
+7. Nach Abschluss der Versuche soll der Arbeitsbereich aufger
+aumt und gereinigt werden.
+Entsorgen Sie problematische Reagenzien (z.B. L
+osungsmittel) oder Glasabf
+alle gem
+ass
+Anweisung der Assistierenden
+8. Den Anordnungen der Kursleiter und Assistierenden ist Folge zu leisten
+9. Als nicht-harmlos bezeichnete Substanzen sind gem
+ass den Anordnungen der Assistie-
+renden zu behandeln
+10. Wenn Sie f
+ur ein Experiment Handschuhe tragen m
+ussen, vermeiden Sie, Stellen zu
+ber
+uhren, die von anderen Personen ohne Handschuhe ber
+uhrt werden m
+ussen (Labor-
+ger
+ate, T
+urklinken, Computertastatur, Schreibutensilien etc.)
+Inhaltsverzeichnis
+6 Enzymaktivit
+aten 1
+6.1 6.2 6.3 Aktivit
+at von Kreatinkinase im Serum . . . . . . . . . . . . . . . . . . . . . . 2
+Messung der Pyruvatkonzentration mit LDH . . . . . . . . . . . . . . . . . . 3
+Bestimmung der Gleichgewichtskonstante . . . . . . . . . . . . . . . . . . . . 5
+10 SDS-PAGE 9
+10.1 SDS-PAGE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+12 H
+amoglobin 13
+12.1 Katalase im Blut . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12.2 Pu
+erwirkung von Blutproteinen . . . . . . . . . . . . . . . . . . . . . . . . . 12.3 Absorptionsspektrum von H
+amoglobin . . . . . . . . . . . . . . . . . . . . . . 12.4 Bestimmung von Meth
+amoglobin im Blut . . . . . . . . . . . . . . . . . . . . 12.5 Berechnung der pH Werte bei einem Bicarbonat Pu
+ersystem . . . . . . . . . 14
+15
+16
+18
+19
+13 Verdauung 21
+13.1 Verdauung von Eieralbumin durch Pepsin . . . . . . . . . . . . . . . . . . . . 13.2 Substratspezifit
+at von Trypsin und Chymotrypsin . . . . . . . . . . . . . . . . 13.3 Aktivierung von Chymotrypsinogen . . . . . . . . . . . . . . . . . . . . . . . . 13.4 Verdauung von Triacylglycerinen mit Lipase . . . . . . . . . . . . . . . . . . . 21
+23
+24
+26
+vi INHALTSVERZEICHNIS
+AC
+Versuch 6
+Enzymaktivit
+aten
+Enzyme nehmen in Biologie und Biochemie aus verschiedenen Gr
+unden eine Schl
+usselrolle
+ein. Praktisch alle Reaktionen im Organismus werden durch Enzyme katalysiert; eine enzy-
+matische Fehlfunktion kann somit einen dramatischen Einfluss auf den gesamten Organis-
+mus haben. Als Katalysatoren kommen Enzyme in der Regel nur in geringen Mengen vor;
+ihre Gewinnung in ben
+otigten Mengen ist somit h
+aufig nur mit rekombinanten Methoden
+m
+oglich. Enzyme sind die Zielmolek
+ur Arzneimittel; eine genaue Kenntnis der kineti-
+schen Eigenschaften eines Enzyms ist eine unerl
+assliche Voraussetzung bei der Entwicklung
+hochspezifischer Wirksto
+e.
+Eine Schwierigkeit bei der Bestimmung von Enzymaktivit
+aten ist, dass die Produktbildung
+nicht immer direkt messbar ist. Oft sind an Reaktionen jedoch Kofaktoren st
+ochiometrisch
+beteiligt die quantifizierbar sind, z.B. NADox bzw. NADred. Reaktionen, an denen NADred
+und NADox nicht direkt beteiligt sind, k
+onnen via Hilfsreaktionen mit den photometrisch
+messbaren Redoxreaktionen gekoppelt werden (gekoppelter Enzymessay im Exp. 6.1). Auf
+diese Weise lassen sich sehr viele enzymatische Reaktionen quantifizieren.
+Mit den Experimenten sollen folgende Ziele erreicht werden:
+Enzymaktivit
+aten richtig berechnen k
+Die Voraussetzungen kennen, damit ein gekoppelter Assay zur Bestimmung einer En-
+zymaktivit
+at eingesetzt werden kann
+Theoretische Grundlagen
+Enzymreaktionen
+Nukleins
+auren (UV Spektren der Cofaktoren NADred und NADox)
+2 VERSUCH 6. ENZYMAKTIVIT
+ATEN
+6.1 Aktivit
+at von Kreatinkinase im Serum
+Prinzip
+Die Kreatinkinase katalysiert folgende Reaktion:
+Kreatin+ ATPGGGB
+FGGG Kreatinphosphat+ ADP (S1)1
+Die Reaktion von rechts nach links dient der Bereitstellung von ATP f
+ur die Muskelkontrakti-
+on. Die Kreatinkinase kommt im Herz- und Skelettmuskel in hoher Konzentration vor.
+In diesem Experiment wird die Aktivit
+at der Kreatinkinase aus der Geschwindigkeit der
+Bildung von ADP gemessen (Reaktion S1 von links nach rechts). Da die Geschwindigkeit der
+Bildung von Kreatinphosphat und ADP nicht direkt mit einer optischen Methode bestimmt
+werden kann, wird die Reaktion S2 mit den Hilfsreaktionen S3 und S4 gekoppelt:
+Kreatin+ ATPGGGB
+FGGG Kreatinphosphat+ ADP (S2)
+ADP + PhosphoenolpyruvatGGGB
+FGGG ATP + Pyruvat (S3)
+Pyruvat+ NADred + H+ GGGB
+FGGG Lactat+ NADox (S4)
+Gesamtreaktion:
+Kreatin+ Phosphoenolpyruvat+ NADred GGGB
+FGGG Kreatinphosphat+ Lactat+ NADox (S5)
+Reaktion (S3) wird durch Pyruvatkinase, Reaktion (S4) durch Lactatdehydrogenase kata-
+lysiert. Die Geschwindigkeit der Reaktion (S4) kann photometrisch aus der Abnahme der
+Absorption bei 340 nm gemessen werden. Die gesuchte Geschwindigkeit der Reaktion (S2)
+ist gleich der gemessenen Geschwindigkeit der Reaktion (S4), sofern die gekoppelten Hilfsre-
+aktionen (S3) und (S4) viel schneller als die Reaktion (S2) ablaufen und ihre Gleichgewichte
+rechts liegen. Die Enzyme der Hilfsreaktionen sowie die im System nicht erzeugten Substrate
+m
+ussen selbstverst
+andlich dem Ansatz zugef
+ugt werden.
+L
+osungen
+1) Kreatinkinase enthaltendes Serum
+2) NADred (0.5 mM), ATP (6 mM), Phosphoenolpyruvat (2 mM) in Glycinpu
+er (2 M),pH 9
+3) Lactatdehydrogenase (2 mg/ml), Pyruvatkinase (2 mg/ml)
+4) Kreatin (63 mM) in Glycinpu
+er (0.1 M), pH 9
+1Die Formeln im Versuchsteil sind von S1 bis SX nummeriert, die Formeln im Theorieskript von T1 bis TX
+VERSUCH 6. ENZYMAKTIVIT
+ATEN 3
+Ausf
+uhrung
+Im SmartStart Menu des Photometers, Test Versuch 6.1 PCX ausw
+ahlen (Anleitung beim
+Photometer befolgen)
+Taste Run Test dr
+ucken.
+Leerprobe mit leerer K
+uvette im Lichtweg einstellen (Taste Measure blank dr
+ucken).
+L
+osungen gem
+ass Schema der Reihe nach in eine K
+uvette pipettieren:
+L
+osung 1 Serum 0.50 ml
+L
+osung 2 NADred 0.70 ml
+L
+osung 3 LDH/PK 0.05 ml
+K
+uvette in Photometer stellen, Zugabe L
+osung 4
+L
+osung 4 Kreatin 1.75 ml
+Totalvolumen 3.00 ml
+Sofort nach Zugabe von L
+osung 4 K
+uvetteninhalt mischen (sorgf
+altig 3-4 mal mit der Pipette
+hochziehen), Klappe sorf
+allig schliessen und Taste Measure sample dr
+ucken.
+Die Resultate werden auf dem Bilschirm angezeigt und k
+onnen ausgedruckt werden (siehe
+Anleitung beim Drucker)
+Auswertung
+Absorptions
+anderung pro Minute (
+E/min) aus der Steigung im linearen Bereich der Kurve
+bestimmen. Daraus die Enzymaktivit
+at als Anzahl U (1 U entspricht 1 µmol Substratum-
+satz pro Minute) pro ml im Serum und die Konzentration der Kreatinkinase im Serum in
+mg/ml berechnen. Der molare Absorptionskoe
+zient von NADred bei 340 nm betr
+agt 6220
+M
+1. Die spezifische Aktivit
+at reiner Kreatinkinase betr
+agt unter den hier verwendeten
+Versuchsbedingungen 8 U/mg.
+6.2 Messung der Pyruvatkonzentration mit LDH
+Prinzip
+Lactatdehydrogenase katalysiert folgende Reaktion:
+Pyruvat+ NADred + H+ GGGB
+FGGG Lactat+ NADox (S6)
+Unter den gew
+ahlten Bedingungen liegt das Gleichgewicht stark rechts, d.h. nach Zugabe des
+Enzyms werden Pyruvat und NADred nahezu vollst
+andig in Lactat und NADox umgewandelt.
+Die Abnahme von im
+Uberschuss vorhandenem NADred ist deshalb ein Mass f
+ur die Menge
+des vorhandenen Pyruvats.
+4 VERSUCH 6. ENZYMAKTIVIT
+ATEN
+L
+osungen
+3.75 mM NADred
+Pu
+er: 50 mM Tris-HCl, pH 7.6
+Substrat: Natriumpyruvat, unbekannte Konzentration
+ca. 100 µg/ml Lactatdehydrogenase
+Ausf
+uhrung
+Im SmartStart Menu des Photometers, Test Versuch 6.2 PCX ausw
+ahlen (Anleitung beim
+Photometer befolgen)
+Taste Run Test dr
+ucken.
+Leerprobe mit leerer K
+uvette im Lichtweg einsteillen (Taste Measure blank dr
+ucken).
+Die Komponenten in der unten angegebenen Reihenfolge und Menge in die K
+uvette pipettieren
+und mischen:
+NADred 0.1 ml
+Pu
+er 2.29 ml
+Substrat 0.1 ml
+Testk
+uvette in den Lichtweg stellen und Probe Messung starten. Die Messwerte werden
+uber
+20 Minuten alle 20 Sekunden gemessen.
+Sobald die Messung l
+auft 10 µl Enzyml
+osung auf R
+abchen pipettieren. Wenn das Ger
+at
+die Messung bei 60 Sekunden gemacht hat, die Reaktion durch 3-maliges Eintauchen des
+St
+abchens in die K
+uvette ausl
+osen.
+Anfangs- und Endwert der Absorption in der Tabelle (Taste Tabular dr
+ucken)direkt able-
+sen.
+E340 aus Anfangs- und Endwert bestimmen.
+Berechnung der Pyruvatkonzentration Aus
+E340 die umgesetzte Pyruvat-Menge in
+der Messk
+uvette berechnen (
+6220 M
+1), dann die millimolare Pyruvatkonzen-
+tration in der untersuchten L
+osung berechnen und in mg/ml umrechnen (MW 88 D).
+Pyruvatkonzentration: ............ mmol/l, ............ mg/ml
+Fragen
+Welche Voraussetzungen m
+ussen erf
+ullt sein, damit der optische Test zur Konzentrations-
+bestimmung von Substraten verwendet werden kann
+In welcher Weise beeinflusst der pH-Wert das Gleichgewicht der Lactatdehydrogenase-Reaktion
+Wie beeinflusst die zugegebene Enzymmenge den Verlauf der Kurve
+onnen Lactatkonzentrationen mit Hilfe dieser Reaktion bestimmt werden
+VERSUCH 6. ENZYMAKTIVIT
+ATEN 5
+6.3 Bestimmung der Gleichgewichtskonstante
+Bei der Pyruvatbestimmung in Experiment 6.2. wurde die Annahme gemacht, dass das ther-
+modynamisch gegebene Gleichgewicht der Reaktion von Pyruvat zu Lactat unter den gegebe-
+nen Bedingungen ganz rechts liegt (siehe Reaktionsgleichung Exp. 6.2). Dies wird nun durch
+die Bestimmung der Gleichgewichtskonstanten nachgewiesen.
+Prinzip
+Da die Reaktion von Pyruvat zu Lactat reversibel ist, wird bei gen
+ugend hohen Konzen-
+trationen von Lactat und NADox Pyruvat und NADred in messbaren
+aquimolaren Mengen
+gebildet. Das gebildete NADred wird durch Messung der Absorption bei 340 nm bestimmt.
+Die Reaktion wird bis zum Erreichen des Gleichgewichts verfolgt, d.h. bis die Absorption kon-
+stant bleibt. Bei bekannten Anfangskonzentrationen der Substrate und bei konstant gehalte-
+ner H+-Konzentration k
+onnen die Konzentrationen aller Reaktionspartner im Gleichgewicht
+berechnet werden. Die Gleichgewichtskonstante ist:
+Keq
+Lactat
+Pyruvat
+NADred
+(S7)
+L
+osungen
+Natriumlactat, 250 mM, in Na-Phosphat Pu
+er, pH 8.0
+NADox, 4 mM, in Na-Phosphat, pH 8.0
+Na-Phosphat Pu
+er (50 mM), pH 8.0
+Lactatdehydrogenase (LDH, ca. 100 µg/ml)
+Wasser
+Ausf
+uhrung
+In zwei K
+uvetten die folgenden L
+osungen pipettieren (ml):
+L
+osung Kontrolle Probe
+250 mM Na-Lactat 2.0 2.0
+4 mM NADox 0.2 0.2
+Na-Phosphat pH 8.0 0.25 0.25
+H2O 0.05 -
+LDH - 0.05
+Gut mischen und mit Kontrolle sofort Absorption bei 340 nm auf Null abgleichen (Anleitung
+beim Photometer befolgen). Zuerst die Kontrolle ansetzen, erst dann die Probe.
+6 VERSUCH 6. ENZYMAKTIVIT
+ATEN
+Die K
+uvetten mit Testansatz und Kontrolle K
+uvettenhalter des thermostatisierten Heizblocks
+(20
+C) stellen. 10 - 15 Minuten inkubieren lassen, dann die Absorption bei 340 nm gegen
+den Blindwert (Kontrollek
+uvette) abgelesen. Die K
+uvetten mit Testansatz und Kontrolle in
+K
+uvettenhalter des thermostatisierten Heizblocks (20
+C) stellen. 5 Minuten inkubieren lassen,
+und Absorbtion erneut ablesen. Im Gleichgewichtszustand wird die Absorption nicht mehr
+steigen.
+Der molare Absorptionskoe
+zient von NADred bei 340 nm betr
+agt 6220 M
+1. Zuerst die
+Anfangskonzentrationen aller Reaktionspartner in der K
+uvette berechnen. Nach Erreichen des
+Gleichgewichts aus der Absorptionszunahme bei 340 nm die Konzentration von gebildetem
+NADred bestimmen und daraus und aus den Anfangskonzentrationen die Konzentrationen
+von Pyruvat, NADox und Lactat berechnen. Durch den Pu
+er wird der pH-Wert konstant
+gehalten. Aus den Werten die Gleichgewichtskonstante nach (S7) berechnen.
+Die Ans
+atze in den beiden K
+uvetten werden im n
+achsten Versuch weiterverwendet
+Konzentration
+Lactat
+Pyruvat
+NADred
+(M) (M) (M) (M)
+(M) Anfang ..... ..... ..... 0 10
+8
+Im Gleichgewicht ..... ..... ..... ..... .....
+Keq
+..............
+Fragen
+Typische Konzentrationen im Erythrozyt sind 2.9 mM f
+ur Lactat, 0.05 mM f
+ur Pyruvat und
+der intrazellul
+are pH-Wert ist rund 7.2. Da der Erythrozyt gen
+ugend LDH enth
+alt, um die
+Konzentrationen der Reaktionspartner sehr nahe am Reaktionsgleichgewicht (Keq ) zu halten,
+l
+asst sich das Verh
+altnis von NADox/NADred im Erythrozyt absch
+atzen. Wieviel kann dieses
+betragen
+Temperaturabh
+angigkeit der Gleichgewichtskonstanten Die K
+uvetten mit Testan-
+satz und Kontrolle vom vorangegangenen Versuch in den K
+uvettenhalter des thermostatisier-
+ten Heizblocks (25
+C) stellen. 15 Minuten inkubieren lassen, dann die Absorption bei 340 nm
+gegen den Blindwert (Kontrollek
+uvette) abgelesen, 5 Minuten sp
+ater den Gleichgewichtszu-
+stand kontrollieren und Absorption im neuen Zustand in der folgenden Tabelle festhalten.
+Kontrollieren, dass keine Luftbl
+aschen in den K
+uvetten vorhanden sind; diese sonst mit Hilfe
+des R
+abchens entfernen. Den ganzen Vorgang bei den Temperaturen 35
+C und 45
+C
+wiederholen.
+VERSUCH 6. ENZYMAKTIVIT
+ATEN 7
+Temperatur (
+C) E340nm pH (berechnet
+K
+uvette 8.00 - 0.002 pro (
+C)
+20 ..... 8
+25 ..... .....
+35 ..... .....
+45 ..... .....
+Wie zuvor wird aus den gemessenen Absorptionen die Gleichgewichtskonstante bei jeder Tem-
+peratur berechnet.
+Es ist zu ber
+ucksichtigen, dass der anf
+angliche durch Na-Phosphatpu
+er eingestellte pH-Wert
+8.00 bei 20
+C mit zunehmender Temperatur um 0.002 pro
+C abnimmt (f
+ur Tris-Pu
+er ist
+die Abnahme in diesem Temperaturbereich rund 0.030 pro
+). Die pH-Werte bei den
+verschiedenen K
+uvettentemperaturen berechnen und in obiger Tabelle einf
+ugen.
+Die Beziehung zwischen der Temperatur und der Gleichgewichtskonstanten ergibt sich aus
+folgender Beziehung (siehe auch Vorlesungen Physikalische Chemie und Biochemie I, Voet
+Kapitel 3.4):
+RTlnKeq (S8)
+S0 (S9)
+somit gilt:
+RTlnKeq (S10)
+Aufl
+osen nach LnKeq :
+H0
+1
+T +
+S0
+R (S11)
+lnKeq
+R
+R: die Gaskonstante (8.3145 J x mol
+1)
+T: die absolute Temperatur
+H: die Reaktionsenthalpie
+G: die freie Energie
+S: die Reaktionsentropie
+Die Resultate werden als sogenannte van
+Darstellung aufgetragen. Gleichung (S11)
+beschreibt den Zusammenhang zwischen der Reaktionstemperatur (T) und der Lage des
+Gleichgewichts (Keq ) der Reaktion. Es besteht eine lineare Beziehung zwischen 1/T und lnKeq ,
+wobei die Steigung der Geraden
+H0/R ist.
+8 VERSUCH 6. ENZYMAKTIVIT
+ATEN
+Die numerische Auswertung und graphische Darstellung wird mit einer vorbereiteten Excel-
+Tabelle durchgef
+uhrt (Excel-Datei vom Desktop des bereitgestellten Computers starten).
+Die Enthalpie
+anderung
+H0 dieser Reaktion aus den erhaltenen Werten berechnen.
+.............
+Fragen
+Bei exothermen Reaktionen ist die
+0, d.h. die Steigung der Geraden -
+H0/R wird
+positiv. Bei endothermen Reaktionen ist
+0, d.h. die Steigung der Geraden -
+H0/R
+wird negativ. Wie verh
+alt sich die Gleichgewichtskonstante bei zunehmender Temperatur f
+ur
+exotherme bzw. endotherme Reaktionen
+Warum k
+uhlt sich das Reaktiongef
+ass eine endotherme Reaktion ab
+Wie kann die Ausbeute einer endothermen Reaktion verbessert werden
+H
+Versuch 10
+SDS-PAGE
+Bei der experimentellen Arbeit mit Proteinen werden analytische Methoden ben
+otigt, um
+Menge, Masse, sowie Reinheit eines Proteins reproduzierbar bestimmen zu k
+onnen. Die Po-
+lyacrylamid Gelelektrophorese (SDS-PAGE) geh
+ort zu den wichtigsten und am h
+aufigsten
+verwendeten Techniken, um vor allem Masse und Reinheit eines Proteins zu bestimmen.
+Prinzip
+Mit Acrylamid und Bisacrylamid wird ein por
+oses Gel hergestellt (Polyacrylamid Gel). Da-
+mit Proteine in diesem Gel nach Gr
+osse aufgetrennt werden k
+onnen, m
+ussen sie mehrere
+Voraussetzungen erf
+ullen. Die Proteine m
+ussen eine einheitliche geometrische Form haben
+(gestreckte Aminos
+aurekette). Die Proteine m
+ussen eine einheitliche negative Ladung haben.
+Diese Voraussetzungen werden erreicht, indem Proteine durch Hitze in Anwesenheit eines Re-
+duktionsmittels und eines anionischen Detergens (SDS
+Natriumdodecylsulfat) irreversibel
+denaturiert werden. Wird
+uber das Gel ein elektrisches Feld angelegt, passieren derart dena-
+turierte Proteine die Poren eines Polyacrylamid Gels in Richtung der Anode (positiv geladen),
+wobei die Passagegeschwindigkeit von der Masse des Proteins abh
+angig ist (je tiefer die Masse
+umso schneller).
+Die Proteine werden im Gel sichtbar gemacht. Dazu werden sie zuerst fixiert, um Di
+usion
+zu verhindern, dann werden sie gef
+arbt, z.B. mit Coomassie blue (vgl. Bradford Proteinquan-
+tifizierung in Versuch 1).
+Mit den Experimenten sollen folgende Ziele erreicht werden:
+Trennprinzip von SDS-PAGE kennen
+Die Aussagekraft einer SDS-PAGE Analyse kennen
+Theoretische Grundlagen
+Elektrophorese
+F
+AI
+
+10 VERSUCH 10. SDS-PAGE
+10.1 SDS-PAGE
+L
+osungen
+30% Acrylamid/Bisacrylamid (29:1)
+4x oberer Gelpu
+er: 0.5M Tris-Cl pH 6.8, 0.4% SDS
+4x unterer Gelpu
+er: 1.5M Tris-Cl pH 8.8, 0.4% SDS
+10x-Laufpu
+er: 0.25M Tris, 1.92M Glycin, 1% SDS
+5x-Ladepu
+er (5xLP-DTT): 50% Glycerol, 125 mM Tris-HCl pH 6.8, 10% SDS,
+0.005% Bromphenolblau
+5x-Ladepu
+er mit 100 mM DTT (5xLP+DTT)
+10% (w/v) Ammoniumpersulfat
+TEMED: Tetraethylmethylendiamid
+F
+osung Coomassie brillant blue: 0.25% Coomassie, 25% Ethanol, 7.5% Essigs
+aure
+BSA 0.5 mg/ml
+IgG 0,5 mg/ml
+Molekulargewichtsmarker f
+ur Proteine
+Drei Trenngele (10%) werden unter Anleitung hergestellt.
+H2O 2.5 ml
+4x unterer Pu
+er 1.5 ml
+30% Acrylamid/Bisacrylamid 2.0 ml
+TEMED 10 µl
+10% Ammoniumpersulfat 40 µl
+Das Trenngel wird mit Isopropanol
+uberschichtet.
+W
+ahrend der Polymerisation (ca. 20-30 min) bereiten die Kursteilnehmer die Proben f
+ur die
+Elektrophorese vor:
+Vier 1.5 ml Eppendorfgef
+asse mit 1-4 beschriften und folgende Komponenten zugeben (Nr. 5
+mit Marker ist bereits abgef
+ullt):
+1 2 3 4 5
+BSA 16 µl - 16 µl - -
+IgG - 16 µl - 16 µl -
+5xLP+DTT 4 µl 4 µl - - -
+5xLP-DTT - - 4 µl 4 µl -
+Marker - - - - 12 µl
+Alle Proben durch mehrmaliges Hochziehen mit der Pipette gut mischen.
+Alle Proben f
+ur 3 min ins 95
+C-Heizblock stellen. Die Proteine werden hitzedenaturiert.
+AM
+VERSUCH 10. SDS-PAGE 11
+In Anwesenheit des Reduktionsmittels Dithiothreitol werden im Protein vorhandene Disul-
+fidbr
+ucken reduziert.
+Die Proben kurz zentrifugieren und bei Raumtemperatur lagern.
+Die Studenten stellen das Sammelgel her und bereiten die Apparatur f
+ur die Elektrophorese
+vorbereitet.
+H2O 1.4 ml
+0.55 ml
+30% Acrylamid/Bisacrylamid 0.30 ml
+10 µl
+10 µl
+4x oberer Pu
+er TEMED 10% Ammoniumpersulfat Nach der Polymerisation (ca. 20 min) werden die Gele f
+ur die Elektrophorese vor.
+Von jeder Probe 1-5 10 µl in folgender Reihenfolge laden:
+1, 2, leere Spur, 3, 4, 5
+Die Elektrophorese bei 30 mA konstanter Stromst
+arke durchf
+uhren bis Bromphenolblau ca.
+0.5 cm oberhalb des unteren Gelrandes ist (ca. 30 min). Stromzufuhr unterbrechen.
+Das Gel von den Glasplatten entfernen und in die F
+osung legen (Assistent instruiert
+zuerst).
+Das Gel in der F
+osung im Mikrowellenofen 60 s erw
+armen, dann 5 min bei Raum-
+temperatur im Abzug zugedeckt sch
+utteln. Die F
+osung in das Vorratsgef
+ass giessen.
+Entf
+osung zugeben und wie zuvor im Mikrowellenofen erhitzen. 2 min sch
+utteln, L
+osung
+in das Sammelgef
+ass giessen und den Entf
+arbeschritt 1-2 mal wiederholen (die Proteinbanden
+werden in der Regel nach der zweiten Entf
+arbung sichtbar.)
+Auswertung
+Masse der aufgetrennten Proteine in kDa absch
+atzen und festhalten:
+Masse(n) in kDa
+BSA mit DTT
+BSA ohne DTT
+IgG mit DTT
+IgG ohne DTT
+Fragen
+Wie lassen sich die Massenunterschiede und Bandenmuster erkl
+Wozu dient Bisacrylamid
+12 VERSUCH 10. SDS-PAGE
+Wie hoch sind die Acrylamid/Bisacrylamidkonzentrationen in Trenn- und Sammelgel
+Was sind die zwei wesentlichen Unterschiede zwischen Trenn- und Sammelgel
+Wozu dienen diese zwei Unterschiede
+G
+Versuch 12
+H
+amoglobin
+Eine Folge des aeroben Sto
+wechsels ist die Bildung von Peroxiden und Sauersto
+radikalen.
+Haupts
+achlich sind Oxidasen, die Sauersto
+als Oxidationsmittel ben
+utzen, und elektronen-
+transportierende Enzyme f
+ur die Bildung solcher Produkte verantwortlich. Wassersto
+peroxid
+(H2O2), ein Oxidationsmittel, wird durch Superoxid-Dismutase, Aminos
+aure-Oxidase und
+NADred-Oxidase produziert. F
+ur die Beseitigung von H2O2 sind die
+uberall vorkommende
+Katalase und die Glutathionperoxidase verantwortlich. In wenigen F
+allen k
+onnen Enzyme den
+oxidativen Schaden beheben: Fe3+ in Meth
+amoglobin wird durch die Meth
+amoglobinreduktase
+zu Fe2+ reduziert.
+Wichtige Pu
+ersysteme des menschlichen Organismus sind das Dihydrogenphosphat-/Hydro-
+genphosphat-System (pKa 7.2), das Kohlendioxid-/Hydrogencarbonat-System (pKa 6.1), so-
+wie Proteine, insbesondere H
+amoglobin.
+Verschiedene Liganden des H
+am-Eisens beeinflussen das Absorptionsspektrum der H
+amgruppe
+im sichtbaren Bereich. Allgemein bekannt ist der von Auge erkennbare Farbunterschied zwi-
+schen Oxyh
+amoglobin im hellroten arteriellen Blut und Desoxyh
+amoglobin im
+blauen
+osen Blut. Die Unterschiede der Spektren von Oxy- und Desoxyh
+amoglobin k
+onnen aus-
+gen
+utzt werden, um die Sauersto
+attigung im Blut spektralphotometrisch zu bestimmen.
+Mit den Experimenten sollen folgende Ziele erreicht werden:
+pH Berechnungen durchf
+uhren k
+Unterschied zwischen o
+enem und geschlossenem Pu
+ersystem erkl
+aren k
+Absorptionsspektren f
+ur Konzentrationsbestimmungen richtig einsetzen k
+onnen
+Theoretische Grundlagen
+pH-Messung und Titration
+Photometrie
+14 VERSUCH 12. H
+AMOGLOBIN
+12.1 Katalase im Blut
+In dem Versuch wird gezeigt, dass die Katalase die Oxidation des H
+ameisens durch H2O2
+verhindert.
+Prinzip
+H2O2 oxidiert Fe2+ im H
+amoglobin (rot) zu Fe3+ im Meth
+amoglobin (braun). Die Katalase
+katalysiert die Zerlegung von H2O2 zu H2O und O2. Die Katalase hat eine sehr hohe moleku-
+lare Aktivit
+at von 5
+000 min
+1. Die Katalase wird durch Natriumazid gehemmt.
+L
+osungen
+3% H2O2
+0.1 M Phosphatpu
+er pH 7.0
+0.1 M Natriumazid (toxisch, N
+3 bindet an Fe3+ der H
+amgruppe der Katalase) Citratblut
+Ausf
+uhrung
+3 RG vorbereiten
+A B C
+H2O 3 ml 3 ml 4 ml
+Citratblut 3 Tropfen 3 Tropfen 3 Tropfen
+Natriumazid - 3 Tropfen 3 Tropfen
+Phosphatpu
+er 1 ml 1 ml 1 ml
+3% H2O2 1 ml 1 ml -
+Nach jeder Zugabe mischen.
+Die Ver
+anderungen w
+ahrend etwa 5 min. beobachten und notieren.
+Auswertung
+Erkl
+aren Sie die Farbunterschiede.
+Fragen
+Wie kann H2O2 im Organismus entstehen
+onnen andere reaktive Sauersto
+-Spezies entstehen
+Was passiert mit Superoxid Radikalen
+VERSUCH 12. H
+AMOGLOBIN 15
+Welche Schutzmechanismen gegen reaktive Sauersto
+-Spezies gibt es (Beispiele)
+12.2 Pu
+erwirkung von Blutproteinen
+Prinzip
+H
+amoglobin ist nach dem Bicarbonat-Pu
+ersystem der wichtigste Pu
+er im Blut. Die Titra-
+tionskurve der H
+amoglobinl
+osung wird im Bereich von pH 9 - pH 5 aus dem Verbrauch von
+HCl ermittelt. Aus dem Verlauf der Titrationskurve wird die Pu
+erkapazit
+at von H
+amoglobin
+ersichtlich. Die Pu
+erkapazit
+at gibt die Leistungsf
+ahigkeit eines Pu
+ersystems an. Sie wird
+allgemein angegeben als Menge H+ (bzw. OH
+)-Ionen, die bei einem Liter Pu
+osung eine
+pH-
+Anderung von 1.0 bewirken. Bei Proteinl
+osungen wird analog verfahren.
+L
+osungen
+0.23 mM H
+amoglobin (15 mg/ml) in 150 mM NaCl, pH auf ca. 11 eingestellt
+(entspricht ungef
+ahr 1/10 der physiologischen Konzentration)
+0.067 mM IgG (10 mg/ml) in 150 mM NaCl, pH auf 11 eingestellt
+(entspricht ungef
+ahr der physiologischen Konzentration)
+0.58 mM Albumin (40 mg/ml) in 150 mM NaCl. pH auf 11 eingestellt
+(entspricht ungef
+ahr der physiologischen Konzentration)
+0.2 M HCl
+150 mM NaCl
+Ausf
+uhrung
+Vor Versuchsbeginn Bedienungsanleitung des pH-Meters lesen und pH-Meter mit der auf-
+gestellten Eichl
+osung eichen. Die vier verschiedenen Titrationen auf Arbeitsgruppen vertei-
+len.
+Titration mit H
+amoglobin-, Albumin-, IgG-l
+osung:
+Magnetr
+abchen in 50 ml Becherglas legen und 20 ml der L
+osung zugeben. Magnetr
+uhrer
+abschalten.
+Mit Wasser abgesp
+ulte Elektrode vorsichtig eintauchen (darf R
+abchen nicht ber
+uhren)
+und pH-Wert ablesen. Magnetr
+uhrer wieder einschalten.
+Titration durch portionenweise Zugabe von 100 µl HCl (0.2 M) durchf
+uhren bis pH ca. 5
+erreicht ist. Nach jeder Zugabe pH-Wert notieren.
+Die pH-Werte als Funktion des S
+aureverbrauchs aufzeichnen.
+Titration mit 20 ml des L
+osungsmittels (
+150 mM NaCl) wiederholen (pH 11 mit verd
+unnter
+NaOH einstellen). Portionenweise 50 µl HCl (0.2 M) zugeben, insgesamt 2 ml. Die pH-Werte
+als Funktion des S
+aureverbrauchs aufzeichnen.
+16 VERSUCH 12. H
+AMOGLOBIN
+Zwischen pH 7.5 und pH 6.5 den HCl Verbrauch bestimmen und daraus die Pu
+erkapazit
+at
+berechnen (S
+auremenge pro Liter, um den pH-Wert um eine Einheit zu erniedrigen). Dazu
+ber
+ucksichtigen, dass bei Albumin und IgGs L
+osungen mit physiologisch richtiger Protein-
+konzentration verwendet wurden. Die physiologische Konzentration von H
+amoglobin ist 10x
+h
+oher.
+Pu
+erkapazit
+amoglobin: ..........................mol/L
+Pu
+erkapazit
+at Albumin: ..........................mol/L
+Pu
+erkapazit
+at IgG: ..........................mol/L
+Fragen
+In welchem Bereich pu
+amoglobin gut
+Welche chemische Gruppe ist an der Pu
+erung im physiologischen pH-Bereich beteiligt
+Wie gut ist die Pu
+erwirkung von Albumin bzw. IgGs im Vergleich zu H
+amoglobin
+12.3 Absorptionsspektrum von H
+amoglobin
+Prinzip
+Das Absorptionsspektrum von Oxyh
+amoglobin wird ausgemessen und mit den abgebildeten
+Spektren von CO-H
+amoglobin (HbCO), Meth
+amoglobin (MetHb, Fe3+ im H
+am) quantitativ
+verglichen.
+Oxyh
+amoglobin kann durch Entfernung des Sauersto
+s aus der L
+osung in Desoxyh
+amoglobin
+ubergef
+uhrt werden. Experimentell wird dies durch Reduktion des in der L
+osung vorhandenen
+Sauersto
+s mit Natriumdithionit (Na2S2O4) erreicht.
+L
+osungen
+0.01 M Natriumphosphatpu
+er pH 6.5
+H
+amoglobin in Phosphatpu
+er pH 6.5
+Natriumdithionit (Na2S2O4).
+Ausf
+uhrung
+Oxyh
+amoglobinl
+osung:
+0.5 ml Oxyh
+amoglobinl
+osung zu 40 ml 0.01 M Natriumphosphatpu
+er geben, den Messzylin-
+der mit Parafilm verschliessen und die L
+osung gut mischen.
+Die verd
+unnte Oxyh
+amoglobinl
+osung in K
+uvette (Schichtdicke 1 cm) einf
+ullen.
+VERSUCH 12. H
+AMOGLOBIN 17
+Phosphatpu
+er als Referenz in andere K
+uvette geben.
+Zuerst die Basislinie der Referenz am Spektrophotometer aufnehmen. Das Photometer ist so
+eingestellt, dass es die Absorptionen in Intervallen von 5 nm zwischen 450 nm und 630 nm
+misst. Basiswerte werden automatisch gespeichert. (Anleitung beim Photometer befolgen)
+Anschliessend die K
+uvette mit der Oxyh
+amoglobinl
+osung in den Lichtweg stellen und das
+Spektrum messen (siehe Anleitung beim Photometer).
+Das Ger
+at zieht automatisch bei allen Absorptionswerten den zugeh
+origen Basiswert ab.
+Die Liste mit den Absorptionswerten ausdrucken.
+Die millimolare Konzentration der Oxyh
+amoglobinl
+osung berechnen mit Hilfe des Beer-Lambert
+Gesetzes. Dazu den molaren Absorptionskoe
+zienten bei 540 nm (59000 M
+1) verwen-
+den.
+Desoxyh
+amoglobinl
+osung:
+K
+uvette mit der Oxyh
+amoglobinl
+osung aus dem Photometer nehmen, eine Spatelspitze Di-
+thionit zugeben und mit dem R
+abchen mischen. (Wegen Korrosionsgefahr darf kein
+Dithionit aussen an der K
+uvette haften
+)
+Wie zuvor Spektrum zwischen 450 und 630 nm aufnehmen.
+2Na2S2O4 + 4H2O+ O2GGGA4NaHSO3 + 2H2O (S12)
+Die millimolare Konzentration der Desoxyh
+amoglobinl
+osung berechnen. Dazu den molaren
+Absorptionskoe
+zienten bei 540 nm (57000 M
+1) verwenden.
+Fragen
+Wo binden CO und CO2
+Was ist fetales H
+amoglobin
+Andert sich der Oxidationszustand von Fe2+ durch die reversible O2-Bindung
+Was bewirkt 2,3-Biphosphoglycerat
+Abbildung 12.1: Absorptionsspektren von CO-, CN- und Meth
+amoglobin
+18 VERSUCH 12. H
+AMOGLOBIN
+12.4 Bestimmung von Meth
+amoglobin im Blut
+Im Erythrocyten kann Meth
+amoglobin durch Oxidationsmittel wie H2O2 oder oxidativ wir-
+kende Medikamente entstehen. In geringer Menge entsteht Meth
+amoglobin durch den am
+H
+am-Eisen gebundenen Sauersto
+. Die in den Erythrozyten vorhandene NADred-abh
+angige
+Meth
+amoglobinreduktase bewirkt, dass die Meth
+amoglobinkonzentration im allgemeinen 2%
+nicht
+uberschreitet. Ein Mangel bei der famili
+aren Meth
+amoglobin
+amie f
+uhrt zu einem erh
+ohten
+Meth
+amoglobingehalt im Blut und bei gleichzeitiger Belastung mit oxidativ wirkenden Me-
+dikamenten im Blut kann dies zu einer erheblichen Beeintr
+achtigung der Sauersto
+transport-
+kapazit
+uhren.
+Prinzip
+Meth
+amoglobin (MetHb) hat ein charakteristisches Absorptionsmaximum bei 630 nm, wel-
+ches bei der Bildung von Cyanmeth
+amoglobin (CNMet-Hb) verschwindet (das Cyanid-Anion
+bindet an Fe3+ im MetHb). Die Absorptions
+anderung bei 630 nm ist proportional zur MetHb-
+Konzentration.
+In h
+amolysiertem und bereits verd
+unntem Pferdeblut wird die Absorption bei 630 nm vor
+(A1) und nach (A2) Zugabe von Kaliumcyanid (KCN) gemessen. In einem zweiten Ansatz
+wird zuerst s
+amtliches H
+amoglobin durch Zugabe von Kaliumhexacyanoferrat(III) zu MetHb
+oxidiert und anschliessend die Absorption wieder vor (B1) und nach (B2) Zugabe von KCN
+gemessen.
+%MetHb
+A2)/(B1
+100 (S13)
+L
+osungen
+Verd
+unntes H
+amolysat
+Kaliumhexacyanoferrat(III) (K3Fe(CN)6)
+Kaliumcyanid (KCN, wird von Assistierenden abgegeben, sehr giftig
+)
+Ausf
+uhrung
+Am Photometer Kontrollwert (Wasser) auf E
+0.0 bei 630 nm einstellen. Zwei K
+uvetten A,
+B mit Hb-L
+osung vorbereiten. Zu B einige Kristalle Kaliumhexacyanoferrat(III) zugeben (
+alles Hb zu MetHb oxidiert). K
+uvette mit Parafilm verschliessen, mehrmals kippen.
+Die Absorption von A und B bei 630 nm ablesen.
+E630nm
+A1: ...................... B1:......................
+In beide K
+uvetten einige K
+ornchen KCN zugeben und mischen.
+VERSUCH 12. H
+AMOGLOBIN 19
+E630nm
+A2: ...................... B2:......................
+Aus den Messwerten den Gehalt an MetHb berechnen.
+Probe: ...................... % MetHb
+Erkl
+aren Sie wozu die Ans
+atze A1, A2, B1 und B2 dienen.
+12.5 Berechnung der pH Werte bei einem Bicarbonat Pu
+er-
+system
+Prinzip
+In Salzl
+osungen mit physiologischen Mengen an NaCl (ca. 150 mM) und HCO
+3 (24 mM)
+werden durch Begasung unterschiedliche Mengen CO2 gel
+ost. Die daraus resultierenden pH-
+Werte werden berechnet.
+Theorethische Ausf
+uhrung
+4 Reagenzgl
+aser (A, B, C und D) erhalten 5 ml 24 mM NaHCO3. R
+ohrchen A, B und C
+werden mit 5%, 10% und 20% CO2 begast. R
+ohrchen D wirkt als Kontrolle und wird nicht
+begast.
+Berechnung der pH Werte
+Der pH-Wert berechnet sich aus der Henderson-Hasselbalch Gleichung:
+pH
+pKaKohlens
+3
+aure + logHCO
+CO2
+(S14)
+Physiologische Konzentration von:
+HCO
+3 : 24 mM
+CO2: 1.2 mM
+pKaKohlens
+6.1
+Der berechnete pH Wert einer L
+osung mit dieser HCO
+3 bzw. CO2-Konzentration lautet somit:
+pH
+............
+Um die pH-Berechnung f
+ur die L
+osungen A, B, C durchf
+uhren zu k
+onnen, ben
+otigen Sie die
+Angabe
+uber die L
+oslichkeit von CO2:
+20 VERSUCH 12. H
+AMOGLOBIN
+kH,cp (S15)
+mit kH,cp die Henry Konstante:
+kH,cp
+5 mol
+L
+mmHg
+Den Partialdruck von CO2 berechnen Sie nach folgender Gleichung:
+pCO2
+760mmHg
+vol%CO2
+100 (S16)
+Durch Einsetzen der Gleichungen (S16) und (S15) in (S14) k
+onnen Sie nun die pH Werte der
+L
+osungen A, B, C berechnen.
+(Zur Vereinfachung wird die HCO
+3 -Konzentration in (S14) als konstant betrachtet.)
+Frage
+Warum sinkt der pH-Wert bei steigender Menge an gel
+ostem CO2
+Warum pu
+ert das CO2/HCO
+3 System gut, obwohl der pKa-Wert mehr als eine pH-Einheit
+vom pH-Wert des Blutes entfernt ist
+5
+
+Versuch 13
+Verdauung
+Verdauungsenzyme katalysieren die Hydrolyse chemischer Bindungen zwischen Bausteinen
+von N
+ahrsto
+en. Peptidasen hydrolysieren die Peptidbindung zwischen Aminos
+auren in Prote-
+inen; Lipasen hydrolysieren die Esterbindung zwischen Fetts
+auren und Glycerin in Triacylgly-
+cerinen; Glycosidasen hydrolysieren die glycosidische Bindung zwischen aufeinander folgenden
+Zuckern in Kohlehydraten. In diesem Versuch wird die Aktivit
+at von Verdauungsenzymen mit
+einfachen Experimenten aufgezeigt. Die Experimente zeigen, dass Enzymreaktionen anhand
+der Abnahme der Substratkonzentration oder der Zunahme der Produktkonzentration ver-
+folgt werden k
+onnen, sofern entweder artifizielle chromogene Substrate verf
+ugbar sind, oder
+die Substratmenge bzw. Produktmenge mit einer Hilfsreaktion quantifizierbar ist.
+Mit diesen Experimenten sollen folgende Ziele erreicht werden:
+Hydrolysereaktion von Verdauungsenzymen kennen
+Aussagekraft einer in vitro Enzymanalyse kennen
+Theoretische Grundlagen
+Enzymaktivit
+Lipide
+Aminos
+auren und Proteine
+13.1 Verdauung von Eieralbumin durch Pepsin
+Prinzip
+Schwerl
+osliches, hitzekoaguliertes Eieralbumin wird durch Pepsin in l
+osliche Peptide aufge-
+spalten. Diese werden im
+Uberstand nach Abzentrifugieren von noch ungel
+ostem Eieralbumin
+mit dem Biuret-Test nachgewiesen.
+22 VERSUCH 13. VERDAUUNG
+L
+osungen
+Pepsin (4 mg/ml) in 0.1 M HCl
+0.1 M HCl
+Biuret-Reagens (siehe Exp. 1.3)
+Ausf
+uhrung
+2 vorbereitete RG, die je 70 mg hitzekoaguliertes Eieralbumin enthalten, mit I und II be-
+schriften:
+Ans
+atze I II
+Eieralbumin 70 mg 70 mg
+0.1 M HCl 5 ml -
+Pepsinl
+osung in 0.1 M HCl - 5 ml
+Sofort gut mischen und 30 min ins 40
+C-Wasserbad stellen. Alle 10 min RG sch
+utteln. Menge
+unl
+osliches Eieralbumin absch
+atzen (0 bis ++++).
+Resultat
+Beide RG in der Tischzentrifuge bei h
+ochster Tourenzahl 10 min zentrifugieren.
+2 ml
+Uberstand in ein neues RG pipettieren.
+Zum Nachweis l
+oslicher Peptide 4 RG beschriften und folgende L
+osungen zugeben:
+Ans
+atze A B C D
+0.1 M HCl (Kontrolle f
+ur B) 1 ml - - -
+Uberstand aus I - 1 ml - -
+Pepsinl
+osung (Kontrolle f
+ur D) - - 1 ml -
+Uberstand aus II - - - 1 ml
+Biuret Reagens 5 ml 5ml 5 ml 5 ml
+Inhalt mischen und RG 5 min stehenlassen. Absorption bei 546 nm messen (Nullwert mit
+Luft abgleichen) und in folgende Tabelle eintragen:
+Ans
+atze A B C D
+E546
+E546 - E546 Kontrolle - -
+Erkl
+aren Sie die Resultate qualitativ.
+VERSUCH 13. VERDAUUNG 23
+Fragen
+Was k
+onnen Sie
+uber die Gr
+osse der hydrolysierten Peptide in Ansatz D aussagen
+Warum ist der pH-Wert im Magen tief
+Wie entsteht der tiefe pH-Wert
+13.2 Substratspezifit
+at von Trypsin und Chymotrypsin
+Chymotrypsin und Trypsin sind Endopeptidasen. F
+ur die katalytische Aktivit
+at dieser Pepti-
+dasen ist eine Serin-Aminos
+aure in der aktiven Tasche verantwortlich. Man bezeichnet diese
+Peptidasen deshalb auch als Serin-Peptidasen. Trypsin und Chymotrypsin haben aufgrund ei-
+ner
+ahnlichen Aminos
+auresequenz auch eine sehr
+ahnliche 3D-Struktur. Trotzdem bevorzugen
+beide Peptidasen unterschiedliche Substrate. W
+ahrend Trypsin bevorzugt die Hydrolyse von
+Peptidbindungen nach Lysin und Arginin katalysiert, katalysiert Chymotrypsin die Hydro-
+lyse von Peptidbindungen nach grossen, hydrophoben Aminos
+auren (Tyrosin, Tryptophan,
+Phenylalanin). Die unterschiedliche Substratspezifit
+at kann anhand der dreidimensionalen
+Struktur erkl
+art werden: Die Seitenkette der Aminos
+aure nach welcher die Peptidbindung
+hydrolysiert wird, passt in eine Tasche des Enzymes (P1 Tasche). Bei Trypsin befindet sich
+am unteren Ende der Tasche die Seitenkette der Aminos
+aure Aspartat, d. h. eine negative
+Ladung. Bei Chymotrypsin wird die Tasche durch hydrophobe Seitenketten gebildet.
+Prinzip
+Peptidasen k
+onnen anstelle der Peptidbindung auch eine Esterbindung spalten. Die Spezifit
+at
+von Trypsin und Chymotrypsin wird mit den beiden Substraten N-Benzoyl-L-argininethylester
+und N-Benzoyl-L-tyrosinethylester bestimmt. Die entstehende Carbons
+auren N-Benzoyl-L-
+arginin bzw. N-Benzoyl-L-tyrosin werden mit einem pH-Indikator nachgewiesen.
+L
+osungen
+4 mM Tris-HCl pH 9.0 (Tris
+Tris-(hydroxymethyl)aminomethan, eine Pu
+ersubstanz f
+ur
+den pH-Bereich 7 - 9)
+8 mM N-Benzoyl-L-argininethylester in 50 % Methanol (
+N-B-Arg)
+8 mM N-Benzoyl-L-tyrosinethylester in 50 % Methanol (
+N-B-Tyr)
+Phenolrot als Indikator (sauer: gelb; alkalisch: rot; pKa
+7.9)
+20 µg/ml Peptidasen-L
+osung I
+20 µg/ml Peptidasen-L
+osung II
+Ausf
+uhrung
+4 RG vorbereiten und folgende Komponenten zugeben:
+AC
+
+24 VERSUCH 13. VERDAUUNG
+Ans
+atze A B C D
+Tris-HCl 1 ml 1 ml 1 ml 1 ml
+N-B-Argininester 1 ml - 1 ml -
+N-B-Tyronsinester - 1 ml - 1 ml
+Phenolrot 1 Tr. 1 Tr. 1 Tr. 1 Tr.
+Proben m
+ussen am Anfang r
+otlich gef
+arbt sein,
+andernfalls muss der Versuch mit frischer Tris-L
+osung wiederholt werden.
+Peptidasen L
+osung I 0.5 ml 0.5 ml - -
+Peptidasen L
+osung II - - 0.5 ml 0.5 ml
+Inhalt gut mischen; RG ins 40
+C-Wasserbad stellen und Farb
+anderungen beobachten. Farbe
+nach Ablauf von etwa 5 min feststellen und Ergebnisse in Tabelle eintragen.
+Peptidasen I Peptidasen II
+N-B-Argininester (A) (C)
+N-B-Tyrosinester (B) (D)
+Peptidasen I
+Peptidasen II
+Fragen
+Wozu dient die Benzoylgruppe im Modellsubstrat
+Welche Spezifit
+aten zeigen Trypsin und Chymotrypsin in vivo
+Was macht ein Enzym bez
+uglich Geschwindigkeit und Gleichgewicht einer Reaktion
+Warum k
+onnen Peptidasen mehr oder weniger spezifisch sein
+Welche anderen Peptidasen Klassen kennen Sie
+Wo kommen Peptidasen ausser in der Verdauung vor
+13.3 Aktivierung von Chymotrypsinogen
+Prinzip
+Trypsin aktiviert Chymotrypsinogen durch spezifische Proteolyse zu Chymotrypsin. Das akti-
+vierte Chymotrypsin katalysiert die Hydrolyse des Modellsubstrates N-Benzoyl-L-tyrosinethyl-
+ester. Die entstehende Carbons
+aure N-Benzoyl-L-tyrosin wird mit einem pH-Indikator nach-
+gewiesen.
+VERSUCH 13. VERDAUUNG 25
+Abbildung 13.1: Benzoyl-Gruppe
+L
+osungen
+4 mM Tris-HCl pH 9.0 (Tris
+Tris-(hydroxymethyl)aminomethan, eine Pu
+ersubstanz f
+ur
+den pH-Bereich 7 - 9)
+8 mM N-Benzoyl-L-tyrosinethylester in 50 % Methanol (N-B-Tyr)
+Phenolrot als Indikator (sauer: gelb; alkalisch: rot; pKa
+7.9)
+20 µg/ml Chymotrypsinogen
+20 µg/ml Trypsin
+Ausf
+uhrung
+4 RG vorbereiten und folgende Komponenten zugeben:
+Ans
+atze A B C D
+Tris-HCl 1 ml 1 ml 1 ml 1 ml
+N-B-Tyrosinester 1 ml 1 ml 1 ml 1 ml
+Wasser 1 ml 0.5 ml 0.5 ml -
+Phenolrot 1 Tr. 1 Tr. 1 Tr. 1 Tr.
+Chymotrypsinogen - 0.5 ml - 0.5 ml
+Trypsin - - 0.5 ml 0.5 ml
+Inhalt gut mischen; RG ins 40
+C-Wasserbad stellen und Farb
+anderungen beobachten. (Pro-
+ben m
+ussen am Anfang r
+otlich gef
+arbt sein, andernfalls muss der Versuch mit frischer Tris-
+L
+osung wiederholt werden.) Farbe nach Ablauf von 5 min feststellen und Ergebnisse in Tabelle
+eintragen. Allf
+allige sp
+atere Farbver
+anderungen beobachten und notieren.
+26 VERSUCH 13. VERDAUUNG
+A Kontrolle ................
+B Chymotrypsinogen ................
+C Trypsin ................
+D Chymotrypsinogen
++ Trypsin ................
+Fragen
+Warum werden Enzyme als Zymogene synthetisiert
+Welche M
+oglichkeiten k
+onnte es f
+ur die Aktivierung eines ersten Zymogens einer Enzymkas-
+kade geben
+Warum wird die Aktivit
+at von Peptidasen mit Estersubstraten getestet
+13.4 Verdauung von Triacylglycerinen mit Lipase
+Pankreas-Lipase katalysiert die partielle Hydrolyse von Triacylglycerinen. Die entstehenden
+freien Fetts
+auren werden mit einem pH-Indikator nachgewiesen. Tetrahydrolipstatin hemmt
+die Pankreas-Lipase (Wirksto
+des Medikaments Xenical).
+L
+osungen
+0.46 M Na-Cholat
+1 mg/ml TH-Lipstatin in 98% Ethanol
+98% Ethanol
+Oliven
+ol
+Phenolrot (sauer: gelb; alkalisch: rot; pKa
+7.9)
+0.025 M NaOH
+Lipasel
+osung
+Ausf
+uhrung
+Die Lipase wird mit oder ohne Tetrahydrolipstatin bei Raumtemperatur vorinkubiert. Zu
+diesem Zweck drei kleine Plastikr
+ohrchen vorbereiten:
+AG
+
+VERSUCH 13. VERDAUUNG 27
+Vorans
+atze A1 B1 C1
+Na-Cholat in Wasser 0.2 ml 0.2 ml 0.2 ml
+Ethanol 0.2 ml - 0.4 ml
+TH-Lipstatin in Ethanol - 0.2 ml -
+Lipase (Pankreas-Extrakt) 0.2 ml 0.2 ml -
+Inhalt mischen und R
+ohrchen 5 Minuten stehen lassen. In dieser Zeit 3 grosse RG f
+ur die
+Verdauung vorbereiten:
+Verdauungsans
+atze A2 B2 C2
+Ethanol 2 ml 2 ml 2 ml
+Oliven
+ol 1 Tr. 1 Tr. 1 Tr.
+RG mit Parafilm verschliessen und mit Sch
+uttelmischer
+gut mischen (Bildung einer Emulsion).
+Wasser 2 ml 2 ml 2 ml
+Phenolrot 2 Tr. 2 Tr. 2 Tr.
+0.025 M NaOH 50-100 µl 50-100 µl 50-100 µl
+Sauer: gelb, alkalisch: rot; pKa
+7.9, NaOH in kleinen Portionen zugeben (10-20 µl) bis die
+L
+osung rot wird.
+RG mit Parafilm verschliessen und auf Sch
+uttelmischer gut mischen.
+Die Vorans
+atze zu den entsprechenden Verdauungsans
+atzen zugeben (A1 zu A2, etc.), mi-
+schen.
+RG ins Wasserbad stellen (40
+C) und Farb
+anderungen nach 20-30 Minuten beobachten.
+Ans
+atze A B C
+Farbe
+Beurteilung des Reaktionsverlaufs durch D
+unnschichtchromatographie Analyse
+Die w
+ahrend der Verdauung mit pankreatischer Lipase entstandenen Produkte k
+onnen durch
+D
+unnschichtchromatographie (DC) aufgetrennt und analysiert werden (analog zu Exp. 5.1
+mit Laufmittel A). Das Resultat einer solchen DC Auftrennung ist in Abbildung 13.2 darge-
+stellt.
+28 VERSUCH 13. VERDAUUNG
+1: 2: 4: 5: Freie Fetts
+aure (
+Referenz)
+Mono- und Diacylglycerin (
+Referenz)
+3: Triacylglycerin (
+Referenz)
+Verdau nach ca. 5 Minuten
+Verdau nach ca. 100 Minuten
+Abbildung 13.2: DC Analyse
+Werten Sie das Ergebnis der Spuren 4 und 5 qualitativ aus.
+Fragen
+Was ist die Funktion der Gallensalze
+Wozu dient Na-Cholat im experimentellen Ansatz
+Was ist eine Emulsion
+Weshalb wird
+Ols
+aure und nicht Stearin- oder Palmitins
+aure als Referenzsubstanz f
+ur Fetts
+aure
+in der D
+unnschichtchromatographie in diesem Experiment verwendet
+Welches sind die haupts
+achlichen Endprodukte bei der Verdauung von Triacylglycerinen mit
+pankreatischer Lipase

@@ -63,6 +63,16 @@
       "size_kb": 10661.0
     },
     {
+      "filename": "UZH_Probepruefung_3_Semester_MC_Humanbiologie_1.pdf",
+      "relative_path": "Desktop\\UNI sem app\\Probeprüfungen\\UZH_Probepruefung_3_Semester_MC_Humanbiologie_1.pdf",
+      "cluster": "Allgemein",
+      "professor": null,
+      "is_high_emphasis": false,
+      "emphasis_cues": [],
+      "modified": "2026-12-17 14:43",
+      "size_kb": 688.6
+    },
+    {
       "filename": "Sommer_HerzGefaessentwicklung-VAM.pdf",
       "relative_path": "Desktop\\UNI sem app\\TB herz-Kreislauf\\Archive_1\\Anatomie\\Sommer_HerzGefaessentwicklung-VAM.pdf",
       "cluster": "TB Herz-Kreislauf",
@@ -501,16 +511,6 @@
       "emphasis_cues": [],
       "modified": "2026-11-05 23:18",
       "size_kb": 104.5
-    },
-    {
-      "filename": "POL Kurs Merkblatt_ 2026_1_FINAL.pdf",
-      "relative_path": "alles\\Studium\\POL\\POL Kurs Merkblatt_ 2026_1_FINAL.pdf",
-      "cluster": "Allgemein",
-      "professor": null,
-      "is_high_emphasis": false,
-      "emphasis_cues": [],
-      "modified": "2026-11-04 08:35",
-      "size_kb": 317.7
     }
   ],
   "cross_match_summary": "75 Vorlesungsfolien erfolgreich mit 2. SJ Anki-Themen synchronisiert."

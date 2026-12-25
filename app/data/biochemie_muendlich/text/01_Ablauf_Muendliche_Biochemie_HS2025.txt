@@ -1,0 +1,130 @@
+Ablauf der mündlichen Biochemieprüfung (HS 2025)
+Vor der Prüfung
+Nach dem Betreten des Biochemie-Trakts befindet sich ein Schild mit der Aufschrift
+Die
+Studierenden werden hier abgeholt
+. Daneben stehen zwei Tische mit Stühlen, an
+denen man warten kann.
+Zum angegebenen Zeitpunkt der Besammlungszeit erscheint eine aufsichtsführende
+Person und führt die drei Studierenden, die ihre Prüfung gleichzeitig absolvieren, vor das
+Büro Y44-H30.
+Den drei Studierenden wurde bereits im Voraus eine Farbe (blau, grün oder rot) zugeteilt.
+Jede
+r Studierende zieht aus einem Ablagekorb der entsprechenden Farbe ein
+Mäppchen, das auch der jeweils zugewiesenen Farbe entspricht. Insgesamt stehen
+etwa zehn Mäppchen zur Verfügung. Zusätzlich erhält jede Person ein liniertes
+Notizblatt, auf dem der eigene Name bereits vermerkt ist.
+Anschließend werden die Studierenden von der ausfischtsführende Person in ein
+Vorbereitungszimmer geführt.
+Vorbereitungsraum (30 Minuten)
+Im Raum befindet sich sehr wahrscheinlich bereits eine Person aus der vorherigen
+Dreiergruppe mit derselben zugeteilten Farbe. Nach dem Platznehmen liegen auf dem
+Tisch ein Kugelschreiber, ein Bleistift, ein Radiergummi, ein Taschenrechner, das
+Mäppchen, das linierte Notizblatt sowie eine kleine digitale Uhr bereit. Zusätzlich steht
+im Raum ein Block mit Millimeterpapier zur Verfügung, der je nach Versuch und
+Auswertung benötigt werden kann. Dieser ist für beide Studierenden zugänglich.
+Nach einiger Zeit wird die andere Person aus dem Vorbereitungsraum vom
+Prüfungspersonal abgeholt. Man bleibt dann für kurze Zeit allein im Raum, bis eine
+Person aus der nächsten Dreiergruppe mit derselben Farbe dazukommt.
+Sobald die eigentliche Prüfungszeit beginnt, wird man von einer der beiden prüfenden
+Personen abgeholt und verlässt das Vorbereitungszimmer.
+Inhalt des Mäppchens
+(Dieser Abschnitt basiert auf meiner persönlichen Erfahrung. Andere Studierende
+können andere Daten oder Auswertungsfragen erhalten.)
+In jedem Mäppchen befinden sich zwei Teilversuche. In meinem Fall handelte es sich
+um die Erstellung einer Wachstumskurve sowie um die pH-Abhängigkeit der
+Trypsinaktivität. Es ist jedoch auch möglich, zwei inhaltlich zusammenhängende
+Teilversuche zu erhalten, beispielsweise 2 Teilversuche von SDS-PAGE oder PCR
+Restriktion. (Nicht durchgeführte Versuche kommen natürlich auch vor)
+aAJ
+
+Mein erster Teilversuch sah in etwa so aus:
+Erstellen einer Wachstumskurve
+Chemikalien und Lösungen
+Konzentration
+E. coli Vorkultur in LB-Medium
+20 mL LB-Medium (enthält Hefeextrakt, Trypton und NaCl)
+OD600
+1.5
+Durchführung
+- Hier wurde nur wenig dokumentiert. Festgehalten ist lediglich, dass alle 30
+Minuten (nicht alle 25 Minuten) jeweils 1 mL gemessen wurde sowie
+allgemeine Hinweise zur Inkubation. Aktive Labortätigkeiten wurden nicht
+erwähnt, was jedoch nachvollziehbar ist, da diese voraussichtlich nicht
+abgefragt werden (z. B. das Schließen der Fenster oder die genaue
+Bedienung des Photometers).
+Messwert effektive Zeit OD600 Zellzahl
+T0 0 Minuten 0.12 9.6
+T1 30 Minuten 0.19 1.5
+T2 60 Minuten 0.28 2.2
+T3 90 Minuten 0.40 3.2
+T4 120 Minuten 0.59 4.7
+T5 150 Minuten 0.88 7.0
+T6 180 Minuten 0.75
+(1:2 Verdünnung) 1.2
+Da der OD-Wert über 1 ist wurde die 1mL Vorkultur mit 1mL LB-Medium verdünnt
+Auswertung
+- Tragen Sie die Werte auf ein Millimeterpapier auf und erstellen Sie eine
+Wachstumskurve
+- Bestimmen Sie die Teilungsrate und die Generationszeit.
+- Nennen sie zwei Faktoren, welche die Generationszeit beeinflussen könnten.
+Mein zweiter Teilversuch war ebenfalls stark gekürzt. Das Molekül BAPNA war zwar
+abgebildet, die Reaktion mit Trypsin jedoch nicht dargestellt. Auch die Durchführung
+beschränkte sich auf das Wesentliche. Die gemessenen Absorptionen waren bereits
+angegeben, und das
+A war vorgängig berechnet.
+Zu den Auswertungsaufgaben gehörte das Zeichnen einer Kurve auf Millimeterpapier,
+wobei der pH-Wert als Funktion von
+A dargestellt werden sollte, das Einzeichnen der
+Reaktionsprodukte von BAPNA mit Trypsin sowie eine weitere, dritte Frage.
+Das Notizpapier wird am Ende der Prüfung mit allen zusätzlichen Blättern abgegeben;
+daher sollte mit Bedacht darauf geschrieben werden. In das Mäppchen darf nicht
+geschrieben werden.
+Prüfungsraum (20 Minuten
+10 pro Teilversuch)
+Nach den 30 Minuten Vorbereitungszeit, in denen sich der
+die Studierende intensiv mit
+den Aufgaben und dem Thema auseinandergesetzt hat, wird er bzw. sie
+wie bereits
+erwähnt
+von einer der beiden prüfenden Personen abgeholt und in das
+Prüfungszimmer geführt, das sich in der Regel direkt neben dem Vorbereitungsraum
+befindet.
+Im Prüfungszimmer sitzt normalerweise bereits die zweite prüfende Person. Bei den
+Prüfenden handelt es sich um Professor
+innen und Dozierende des Biochemischen
+Instituts, beispielsweise jene, die die Biochemie-Vorlesungen zu den Themen Blut,
+Verdauung oder Endokrinologie gehalten haben.
+Zu Beginn der Prüfung wird der
+die Studierende in der Regel gefragt, mit welchem
+Teilversuch er oder sie starten möchte. Anschließend beginnt die Befragung.
+Einige Fragen bei mir zum ersten Teilversuch
+Können Sie erklären, was hier untersucht bzw. durchgeführt wurde
+Warum haben Sie hier (y-Achse der Kurve) die Zellzahl und nicht die OD
+dargestellt
+Gibt es alternative Methoden zur Bestimmung der Zellzahl
+Theoretisch beträgt die Generationszeit von E. coli etwa 20 Minuten. Warum ist
+sie in Ihrem Experiment deutlich länger
+Wie würde sich die Kurve weiterentwickeln, wenn das Experiment fortgesetzt
+würde
+Einige Fragen bei mir zum zweiten Teilversuch
+Können Sie erklären, was hier untersucht wurde
+Wo liegt das pH-Optimum von Trypsin
+Ist dieses pH-Optimum biologisch sinnvoll
+Warum hat Trypsin genau bei diesem pH-Wert sein Aktivitätsoptimum
+Wo spaltet Pepsin
+Zeigen Sie dies anhand der Strukturformel von BAPNA.
+Warum wird Benzoyl benötigt
+Ist BAPNA ein natürlich vorkommendes Substrat
+Wie spaltet Trypsin allgemein
+usw.
+Zusätzliche Fragen (je nach verbleibender Zeit)
+Warum besitzen Enzyme ein pH-Optimum
+In welchen Körperregionen herrschen welche pH-Werte
+Wie wird der pH-Wert im Körper konstant gehalten
+Was sorgt für einen stabilen
+pH im Blut
+Wie lautet der medizinische Fachbegriff für einen zu niedrigen pH-Wert
+Was passiert, wenn der pH-Wert im Blut zu stark absinkt
+usw.
+Ende der Prüfung.
